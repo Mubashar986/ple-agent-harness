@@ -1,0 +1,24 @@
+{
+  "model": "gemini-4-hydrogen",
+  "real_observations": 24,
+  "actual_model_responses": 3,
+  "actual_calculator_requests_executed": 2,
+  "actual_local_write": true,
+  "artifact_sha256": "f18396a5580073c2b8172205ec563e17ec57fe37324076a436ae0cc92793d5a3",
+  "exact": true,
+  "expected": {
+    "appliances_total_wh": 7440,
+    "lights_total_wh": 250
+  },
+  "observed": {
+    "appliances_total_wh": 7440,
+    "lights_total_wh": 250
+  },
+  "manual_relay": true,
+  "ui_reported_generation_seconds": [
+    3.5,
+    2.8,
+    1.8
+  ],
+  "scope": "Genuine hosted model actions and local tool outputs, manual relay and final file write, not automated WebSocket model gateway, not official PLE, not controlled head-to-head."
+}
