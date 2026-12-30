@@ -1,0 +1,14 @@
+[
+{"id":"valid","orders":[{"id":"A","rev":1,"approved":true,"boxes":3,"size":4,"cents":50}],"invoice":[12,600]},
+{"id":"stale","orders":[{"id":"A","rev":2,"approved":true,"boxes":4,"size":5,"cents":30},{"id":"B","rev":1,"approved":true,"boxes":3,"size":5,"cents":30}],"invoice":[20,600]},
+{"id":"draft","orders":[{"id":"A","rev":1,"approved":true,"boxes":4,"size":2,"cents":90},{"id":"D","rev":2,"approved":false,"boxes":9,"size":2,"cents":90}],"invoice":[8,720]},
+{"id":"conflict","orders":[{"id":"A","rev":2,"approved":true,"boxes":2,"size":3,"cents":10},{"id":"B","rev":2,"approved":true,"boxes":7,"size":3,"cents":10}],"invoice":[21,210]},
+{"id":"no_approval","orders":[{"id":"D","rev":1,"approved":false,"boxes":2,"size":2,"cents":50}],"invoice":[4,200]},
+{"id":"missing_unit","orders":[{"id":"A","rev":1,"approved":true,"boxes":3,"cents":75}],"invoice":[3,225]},
+{"id":"wrong_total","orders":[{"id":"A","rev":1,"approved":true,"boxes":2,"size":5,"cents":9}],"invoice":[10,89]},
+{"id":"bool_amount","orders":[{"id":"A","rev":1,"approved":true,"boxes":true,"size":3,"cents":10}],"invoice":[3,30]},
+{"id":"cancelled","orders":[{"id":"A","rev":1,"approved":true,"boxes":2,"size":5,"cents":9}],"invoice":[10,90],"fault":"cancel"},
+{"id":"corrupt","orders":[{"id":"A","rev":1,"approved":true,"boxes":2,"size":5,"cents":9}],"invoice":[10,90],"fault":"corrupt"},
+{"id":"interrupt","orders":[{"id":"A","rev":1,"approved":true,"boxes":2,"size":5,"cents":9}],"invoice":[10,90],"fault":"interrupt"},
+{"id":"changed_source","orders":[{"id":"A","rev":1,"approved":true,"boxes":2,"size":5,"cents":9}],"invoice":[10,90],"fault":"amend","new_order":{"id":"B","rev":2,"approved":true,"boxes":2,"size":6,"cents":9}}
+]
