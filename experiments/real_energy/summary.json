@@ -1,0 +1,22 @@
+{
+  "direct": {
+    "correct": 0,
+    "wrong": 3,
+    "invalid_output": 9,
+    "inference_error": 0,
+    "attempted": 12,
+    "actual_responses": 12,
+    "median_seconds": 2.6341515239996625,
+    "completion_tokens": 90
+  },
+  "tool": {
+    "correct": 12,
+    "wrong": 0,
+    "invalid_output": 0,
+    "inference_error": 0,
+    "attempted": 12,
+    "actual_responses": 12,
+    "median_seconds": 3.1094415825000397,
+    "completion_tokens": 216
+  }
+}
