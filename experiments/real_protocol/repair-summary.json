@@ -1,0 +1,20 @@
+{
+  "real_observations": 24,
+  "source_start": 3000,
+  "expected": {
+    "appliances_total_wh": 7440,
+    "lights_total_wh": 250
+  },
+  "observed": null,
+  "actual_report_exists": false,
+  "task_exact": false,
+  "actual_usage_reports": 5,
+  "actual_read_requests": 3,
+  "actual_write_requests": 0,
+  "elapsed_seconds": 25.345924049000132,
+  "terminal": {
+    "type": "done",
+    "final_message": "INCOMPLETE: no requested output file has a verified write. Model summary is not evidence of delivery.\nVerified current file bytes (not semantic approval): []"
+  },
+  "scope": "Actual local WebSocket/file/model execution on UCI data, not official PLE evaluator."
+}
