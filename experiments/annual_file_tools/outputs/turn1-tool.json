@@ -1,0 +1,236 @@
+[
+  {
+    "action": {
+      "tool": "station_summary",
+      "args": {
+        "station": "USW00094728"
+      }
+    },
+    "result": {
+      "station": "USW00094728",
+      "source_sha256": "c4f8b3534d95bbac2999fb2d6676e3fc26213bc1c59bc610c8156921b8230803",
+      "annual": {
+        "days": 365,
+        "cdd18": 733.15,
+        "precip_mm": 1006.1,
+        "wet_days": 96,
+        "trace_days": 35
+      },
+      "monthly": [
+        {
+          "month": 1,
+          "days": 31,
+          "cdd18": 0.0,
+          "precip_mm": 15.5,
+          "wet_days": 4,
+          "trace_days": 3
+        },
+        {
+          "month": 2,
+          "days": 28,
+          "cdd18": 0.0,
+          "precip_mm": 66.1,
+          "wet_days": 9,
+          "trace_days": 2
+        },
+        {
+          "month": 3,
+          "days": 31,
+          "cdd18": 0.0,
+          "precip_mm": 140.3,
+          "wet_days": 6,
+          "trace_days": 3
+        },
+        {
+          "month": 4,
+          "days": 30,
+          "cdd18": 11.25,
+          "precip_mm": 82.6,
+          "wet_days": 10,
+          "trace_days": 3
+        },
+        {
+          "month": 5,
+          "days": 31,
+          "cdd18": 23.2,
+          "precip_mm": 167.1,
+          "wet_days": 14,
+          "trace_days": 5
+        },
+        {
+          "month": 6,
+          "days": 30,
+          "cdd18": 155.0,
+          "precip_mm": 62.6,
+          "wet_days": 8,
+          "trace_days": 3
+        },
+        {
+          "month": 7,
+          "days": 31,
+          "cdd18": 259.5,
+          "precip_mm": 102.5,
+          "wet_days": 7,
+          "trace_days": 8
+        },
+        {
+          "month": 8,
+          "days": 31,
+          "cdd18": 162.55,
+          "precip_mm": 56.2,
+          "wet_days": 5,
+          "trace_days": 2
+        },
+        {
+          "month": 9,
+          "days": 30,
+          "cdd18": 104.15,
+          "precip_mm": 70.2,
+          "wet_days": 8,
+          "trace_days": 1
+        },
+        {
+          "month": 10,
+          "days": 31,
+          "cdd18": 17.5,
+          "precip_mm": 103.9,
+          "wet_days": 6,
+          "trace_days": 0
+        },
+        {
+          "month": 11,
+          "days": 30,
+          "cdd18": 0.0,
+          "precip_mm": 53.1,
+          "wet_days": 11,
+          "trace_days": 3
+        },
+        {
+          "month": 12,
+          "days": 31,
+          "cdd18": 0.0,
+          "precip_mm": 86.0,
+          "wet_days": 8,
+          "trace_days": 2
+        }
+      ]
+    }
+  },
+  {
+    "action": {
+      "tool": "station_summary",
+      "args": {
+        "station": "USW00094789"
+      }
+    },
+    "result": {
+      "station": "USW00094789",
+      "source_sha256": "9ece3d2807e848d289554975f1e3741754de0ecdb36d1c232a518b5851867e32",
+      "annual": {
+        "days": 365,
+        "cdd18": 670.65,
+        "precip_mm": 866.2,
+        "wet_days": 99,
+        "trace_days": 37
+      },
+      "monthly": [
+        {
+          "month": 1,
+          "days": 31,
+          "cdd18": 0.0,
+          "precip_mm": 16.5,
+          "wet_days": 4,
+          "trace_days": 4
+        },
+        {
+          "month": 2,
+          "days": 28,
+          "cdd18": 0.0,
+          "precip_mm": 80.7,
+          "wet_days": 9,
+          "trace_days": 3
+        },
+        {
+          "month": 3,
+          "days": 31,
+          "cdd18": 0.0,
+          "precip_mm": 108.1,
+          "wet_days": 7,
+          "trace_days": 2
+        },
+        {
+          "month": 4,
+          "days": 30,
+          "cdd18": 2.05,
+          "precip_mm": 55.2,
+          "wet_days": 9,
+          "trace_days": 3
+        },
+        {
+          "month": 5,
+          "days": 31,
+          "cdd18": 13.45,
+          "precip_mm": 112.6,
+          "wet_days": 14,
+          "trace_days": 4
+        },
+        {
+          "month": 6,
+          "days": 30,
+          "cdd18": 147.35,
+          "precip_mm": 65.1,
+          "wet_days": 12,
+          "trace_days": 2
+        },
+        {
+          "month": 7,
+          "days": 31,
+          "cdd18": 266.4,
+          "precip_mm": 79.7,
+          "wet_days": 9,
+          "trace_days": 2
+        },
+        {
+          "month": 8,
+          "days": 31,
+          "cdd18": 144.1,
+          "precip_mm": 45.1,
+          "wet_days": 5,
+          "trace_days": 3
+        },
+        {
+          "month": 9,
+          "days": 30,
+          "cdd18": 87.25,
+          "precip_mm": 75.3,
+          "wet_days": 8,
+          "trace_days": 2
+        },
+        {
+          "month": 10,
+          "days": 31,
+          "cdd18": 10.05,
+          "precip_mm": 101.5,
+          "wet_days": 6,
+          "trace_days": 4
+        },
+        {
+          "month": 11,
+          "days": 30,
+          "cdd18": 0.0,
+          "precip_mm": 45.7,
+          "wet_days": 8,
+          "trace_days": 5
+        },
+        {
+          "month": 12,
+          "days": 31,
+          "cdd18": 0.0,
+          "precip_mm": 80.7,
+          "wet_days": 8,
+          "trace_days": 3
+        }
+      ]
+    }
+  }
+]

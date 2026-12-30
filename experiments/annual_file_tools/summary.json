@@ -1,0 +1,10 @@
+{
+  "fields_correct": 17,
+  "fields_total": 17,
+  "exact_report": true,
+  "actual_tool_requests": 4,
+  "successful_tool_requests": 4,
+  "verified_write": true,
+  "report_sha256": "a21cb0c621aded599e374a5dfa119a09dfb386eafec2da14de1f53f7cdc797d8",
+  "passed": true
+}

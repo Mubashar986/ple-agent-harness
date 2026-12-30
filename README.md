@@ -49,6 +49,10 @@ Same actual NOAA/NCEI GHCN-Daily July 2025 observations (62 station-days, 186 ob
 
 All models tied on accuracy in this single task. These correlated fields do not constitute 39 independent observations; UI times are one-off observations and not API cost or service benchmarks. Independent integer and Decimal verification agreed. See `experiments/real_noaa/` for code, protocol, actual observed report JSON and aggregate summary. Source archives and provenance are documented in the protocol; regenerate the input by downloading the identified NOAA files and running prepare.py with --source-dir. No raw datasets or private lessons committed. Official PLE readiness is unchanged.
 
+## Real annual file-tool artifact (EXP-011)
+
+Gemini 4 Hydrogen requested three real file-analysis operations on year-long NOAA/NCEI GHCN-Daily observations (730 station-days, 2,190 observed element-days) and then one real write: 3 live model responses, 4 successful tool calls, 17/17 correct fields, one 609-byte JSON report independently verified byte-for-byte against the pandas oracle. Generation times 2.9, 2.1 and 4.8 s (UI only). The tool requests were manually relayed from free AI Studio to the actual deterministic local engine; not an automated Gemini API run or official PLE evaluation. Replay of actual recorded requests reproduced identical file bytes and receipts. One real task, no accuracy generalization or direct-matched comparator. See `experiments/annual_file_tools/` for tested code, observed actions, output summary, and reproduction instructions. Raw observations remain outside GitHub. Official PLE task access and execution still pending.
+
 ## Repository map
 - `experiments/real_energy/run_real.py` — actual real-data matched inference runner and bounded calculator.
 - `experiments/real_energy/summary.json` — measured aggregate results.

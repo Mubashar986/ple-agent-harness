@@ -1,0 +1,25 @@
+{
+  "USW00094728": {
+    "source_sha256": "c4f8b3534d95bbac2999fb2d6676e3fc26213bc1c59bc610c8156921b8230803",
+    "days": 365,
+    "cdd18": 733.15,
+    "precip_mm": 1006.1,
+    "wet_days": 96,
+    "trace_days": 35
+  },
+  "USW00094789": {
+    "source_sha256": "9ece3d2807e848d289554975f1e3741754de0ecdb36d1c232a518b5851867e32",
+    "days": 365,
+    "cdd18": 670.65,
+    "precip_mm": 866.2,
+    "wet_days": 99,
+    "trace_days": 37
+  },
+  "matched_days": 365,
+  "joint_wet_days": 85,
+  "max_abs_monthly_cdd_difference": {
+    "month": 8,
+    "cdd18_difference": 18.45,
+    "higher_station": "USW00094728"
+  }
+}

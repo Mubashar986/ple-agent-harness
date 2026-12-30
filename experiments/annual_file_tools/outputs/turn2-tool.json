@@ -1,0 +1,12 @@
+[
+  {
+    "action": {
+      "tool": "matched_days",
+      "args": {}
+    },
+    "result": {
+      "matched_days": 365,
+      "joint_wet_days": 85
+    }
+  }
+]
