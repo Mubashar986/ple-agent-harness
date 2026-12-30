@@ -1,0 +1,14 @@
+{
+"valid":{"status":"match","units":12,"cents":600,"source":"A"},
+"stale":{"status":"match","units":20,"cents":600,"source":"A"},
+"draft":{"status":"match","units":8,"cents":720,"source":"A"},
+"conflict":{"status":"unknown"},
+"no_approval":{"status":"unknown"},
+"missing_unit":{"status":"unknown"},
+"wrong_total":{"status":"mismatch","units":10,"cents":90,"source":"A"},
+"bool_amount":{"status":"unknown"},
+"cancelled":{"status":"stopped"},
+"corrupt":{"status":"rejected"},
+"interrupt":{"status":"interrupted"},
+"changed_source":{"status":"rejected"}
+}
