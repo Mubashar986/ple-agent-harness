@@ -22,6 +22,12 @@ All 24 calls returned actual model responses. One direct invalid-format output c
 
 The actual run uses one request per task and policy, temperature 0 and maximum 80 output tokens, an independently computed pandas oracle, and explicit invalid-output accounting. Results include per-call raw output and actual source observations in the specified local directory. The public repository includes the runner and measured aggregate summary but not model files or dataset copies.
 
+## Gemini Hydrogen real-data smoke result (EXP-008)
+
+In one actual Google AI Studio generation, Gemini 4 Hydrogen (High thinking, grounding and code execution disabled, no API key selected) answered four calculations on four of the earlier genuine UCI measurement windows. All four numerical answers and the requested JSON were valid; the independent pandas evaluator confirmed 4/4. The UI reported 18.6 seconds for the batched generation. This is not a matched comparison against the 12 separate Qwen requests; prompt and grouping differ, and the four selected windows were previously used. No official PLE task was sent to the free service.
+
+Observed prompt/response, measured summary and offline evaluator: `experiments/gemini_studio/`. Recheck using `python experiments/gemini_studio/evaluate.py --data <energydata_complete.csv>`. UCI data excerpts attributed above, CC BY 4.0. The evaluator checks the actual captured response, not a new inference call.
+
 ## Repository map
 - `experiments/real_energy/run_real.py` — actual real-data matched inference runner and bounded calculator.
 - `experiments/real_energy/summary.json` — measured aggregate results.
