@@ -1,0 +1,32 @@
+{
+  "hydrogen": {
+    "model": "gemini-4-hydrogen",
+    "responses": 1,
+    "ui_elapsed_seconds": 22.8,
+    "ui_header_tokens": 1819,
+    "fields_correct": 13,
+    "fields_total": 13,
+    "exact_report": true,
+    "extra_fields": []
+  },
+  "helium": {
+    "model": "gemini-helium",
+    "responses": 1,
+    "ui_elapsed_seconds": 30.2,
+    "ui_header_tokens": 1819,
+    "fields_correct": 13,
+    "fields_total": 13,
+    "exact_report": true,
+    "extra_fields": []
+  },
+  "flash": {
+    "model": "gemini-3.8-flash",
+    "responses": 1,
+    "ui_elapsed_seconds": 119,
+    "ui_header_tokens": 1720,
+    "fields_correct": 13,
+    "fields_total": 13,
+    "exact_report": true,
+    "extra_fields": []
+  }
+}

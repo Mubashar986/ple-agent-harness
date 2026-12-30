@@ -37,6 +37,18 @@ The root contains `submission.yaml`, `serve.py`, `harness.py`, `requirements.txt
 
 To reproduce the actual local transport on your computer, start the verified Qwen llama-server as above (ctx4096, port18767, alias local-qwen, GPU layers0) and run `PORT=18768 MODEL_NAME=local-qwen OPENAI_BASE_URL=http://127.0.0.1:18767/v1 HARNESS_MAX_CALLS=12 MAX_OUTPUT_TOKENS=384 python serve.py` with websockets installed. In a second terminal, `python experiments/real_protocol/run_local.py --data <energydata_complete.csv> --out <new-directory>`. The peer creates the real scoped workspace and records actual results, including failures. This is not an official PLE dev task. No fabricated official artifacts, private research docs, secrets or restricted dataset are committed.
 
+## Matched real-data comparison of three Gemini models (EXP-010)
+
+Same actual NOAA/NCEI GHCN-Daily July 2025 observations (62 station-days, 186 observed element-days, two stations) and same prompt, High thinking, tool options disabled, free AI Studio without selected API key. Three actual model generations, not training or official PLE.
+
+| Model | Correct fields | Exact report | UI elapsed |
+|---|---:|---|---:|
+| Gemini 4 Hydrogen | 13/13 | Yes | 22.8 s |
+| Gemini Helium | 13/13 | Yes | 30.2 s |
+| Gemini 3.8 Flash | 13/13 | Yes | 119 s |
+
+All models tied on accuracy in this single task. These correlated fields do not constitute 39 independent observations; UI times are one-off observations and not API cost or service benchmarks. Independent integer and Decimal verification agreed. See `experiments/real_noaa/` for code, protocol, actual observed report JSON and aggregate summary. Source archives and provenance are documented in the protocol; regenerate the input by downloading the identified NOAA files and running prepare.py with --source-dir. No raw datasets or private lessons committed. Official PLE readiness is unchanged.
+
 ## Repository map
 - `experiments/real_energy/run_real.py` — actual real-data matched inference runner and bounded calculator.
 - `experiments/real_energy/summary.json` — measured aggregate results.
