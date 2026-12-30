@@ -1,0 +1,18 @@
+{
+  "model": "gemini-4-hydrogen",
+  "surface": "Google AI Studio Playground",
+  "date_local": "2026-12-31T03:36:00+05:00",
+  "thinking_level": "High",
+  "api_key_selected": false,
+  "grounding": false,
+  "code_execution": false,
+  "function_calling": false,
+  "structured_outputs": false,
+  "url_context": false,
+  "actual_model_responses": 1,
+  "ui_reported_elapsed_seconds": 18.6,
+  "ui_header_tokens": 371,
+  "ui_token_metric_definition": "not independently established",
+  "raw_response": "[{\"case\":0,\"answer\":1390},{\"case\":2,\"answer\":304.1666666666667},{\"case\":5,\"answer\":130},{\"case\":8,\"answer\":620}]",
+  "prompt": "These are four distinct windows of actual recorded appliances energy measurements (Wh) from the UCI Appliances Energy Prediction dataset, Candanedo et al. (CC BY 4.0). Each list contains 12 observed readings. Calculate each requested quantity using only the measurements provided. Return exactly a JSON array of four objects with keys case and answer (number in Wh), no markdown or explanation.\nCase 0: sum of Appliances = [60,60,50,50,60,50,60,60,60,70,230,580]\nCase 2: mean of Appliances = [80,70,390,640,510,300,260,260,220,190,300,430]\nCase 5: maximum of Appliances = [80,90,90,100,120,130,100,110,100,90,70,80]\nCase 8: sum of Appliances = [60,60,60,50,60,50,60,30,50,40,40,60]"
+}
