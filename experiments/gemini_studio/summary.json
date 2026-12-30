@@ -1,0 +1,32 @@
+{
+  "actual_model_responses": 1,
+  "calculations_correct": 4,
+  "calculations_total": 4,
+  "per_case": [
+    {
+      "case": 0,
+      "answer": 1390,
+      "expected": 1390.0,
+      "correct": true
+    },
+    {
+      "case": 2,
+      "answer": 304.1666666666667,
+      "expected": 304.1666666666667,
+      "correct": true
+    },
+    {
+      "case": 5,
+      "answer": 130,
+      "expected": 130.0,
+      "correct": true
+    },
+    {
+      "case": 8,
+      "answer": 620,
+      "expected": 620.0,
+      "correct": true
+    }
+  ],
+  "comparison_limit": "One batched AI Studio direct response on four selected earlier windows; not identical to Qwen's 12 individual table tasks, not matched benchmark, not PLE."
+}
