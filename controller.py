@@ -1,4 +1,4 @@
-"""Bounded deterministic local task slice: no model or real external action."""
+"""Preliminary deterministic local verification scaffold; not validated on real data."""
 import argparse
 import hashlib
 import json
@@ -49,7 +49,7 @@ def atomic_write(path, data):
     os.replace(temp,path)
 
 def run(case, out, strict):
-    # Fixture CLI creates a fresh directory. No model-provided paths.
+    # CLI creates a fresh directory. No model-provided paths.
     out.mkdir(parents=True,exist_ok=False)
     db=sqlite3.connect(out/"journal.db")
     db.execute("CREATE TABLE events (seq INTEGER PRIMARY KEY, stage TEXT NOT NULL)")
@@ -57,10 +57,6 @@ def run(case, out, strict):
         db.execute("INSERT INTO events(stage) VALUES (?)",(stage,))
         db.commit()
     event("START")
-    fault=case.get("fault")
-    if strict and fault=="cancel":
-        event("STOPPED")
-        return {"status":"stopped"}
     # Staged report and source snapshot generation.
     source=encoded(case["orders"])
     report=solve(case,strict)
@@ -69,11 +65,7 @@ def run(case, out, strict):
     manifest={"bytes":stage.stat().st_size,"sha256":digest(stage.read_bytes()),"source_sha256":digest(source)}
     atomic_write(out/"manifest.json",encoded(manifest))
     event("STAGED")
-    if fault=="interrupt":
-        os._exit(17)
-    if fault=="corrupt":
-        atomic_write(stage,b'{"status":"match","units":999,"cents":999,"source":"A"}\n')
-    current=case["orders"]+([case["new_order"]] if fault=="amend" else [])
+    current=case["orders"]
     if strict:
         from verifier import check
         if not check(stage,manifest,current,case["invoice"]):
