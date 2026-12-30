@@ -1,0 +1,35 @@
+[
+  {
+    "action": {
+      "tool": "group_stats",
+      "args": {
+        "cooler": 100
+      }
+    },
+    "result": {
+      "cooler": 100,
+      "cycles": 480,
+      "motor_wh": 42.5396,
+      "flow_liters": 6.5292,
+      "temp_c": 36.0285
+    }
+  },
+  {
+    "action": {
+      "tool": "matched_contrast",
+      "args": {
+        "left": 3,
+        "right": 100
+      }
+    },
+    "result": {
+      "left": 3,
+      "right": 100,
+      "matched_strata": 48,
+      "motor_wh": -0.7996,
+      "flow_liters": -1.6105,
+      "temp_c": 20.1607,
+      "strata_temp_higher": 48
+    }
+  }
+]

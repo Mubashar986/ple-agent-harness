@@ -1,0 +1,30 @@
+{
+  "cycles": 1440,
+  "matched_strata": 48,
+  "states": {
+    "3": {
+      "cycles": 480,
+      "motor_wh": 41.74,
+      "flow_liters": 4.9187,
+      "temp_c": 56.1892
+    },
+    "20": {
+      "cycles": 480,
+      "motor_wh": 41.1983,
+      "flow_liters": 6.4887,
+      "temp_c": 44.7511
+    },
+    "100": {
+      "cycles": 480,
+      "motor_wh": 42.5396,
+      "flow_liters": 6.5292,
+      "temp_c": 36.0285
+    }
+  },
+  "contrast_3_minus_100": {
+    "motor_wh": -0.7996,
+    "flow_liters": -1.6105,
+    "temp_c": 20.1607,
+    "strata_temp_higher": 48
+  }
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "action": {
+      "tool": "inspect",
+      "args": {}
+    },
+    "result": {
+      "selected_cycles": 1440,
+      "matched_strata": 48,
+      "states": [
+        3,
+        20,
+        100
+      ],
+      "file_sha256": "d8cd88b0d2544589b66d4559e410909abbbca0cac5519a679cd72449891af62b",
+      "variables": {
+        "motor_wh": "motor energy per recorded 60-second cycle (Wh)",
+        "flow_liters": "FS1 fluid volume per 60-second cycle (L)",
+        "temp_c": "TS1 mean temperature (deg C)"
+      },
+      "stable_flag": 0
+    }
+  },
+  {
+    "action": {
+      "tool": "group_stats",
+      "args": {
+        "cooler": 3
+      }
+    },
+    "result": {
+      "cooler": 3,
+      "cycles": 480,
+      "motor_wh": 41.74,
+      "flow_liters": 4.9187,
+      "temp_c": 56.1892
+    }
+  },
+  {
+    "action": {
+      "tool": "group_stats",
+      "args": {
+        "cooler": 20
+      }
+    },
+    "result": {
+      "cooler": 20,
+      "cycles": 480,
+      "motor_wh": 41.1983,
+      "flow_liters": 6.4887,
+      "temp_c": 44.7511
+    }
+  }
+]

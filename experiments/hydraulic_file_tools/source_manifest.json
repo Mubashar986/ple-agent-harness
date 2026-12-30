@@ -1,0 +1,15 @@
+{
+  "source_archive_sha256": "24128aad2ee45eea7e6b63ebbd9992cdf25d0483a2cebefbfc13bc69079af1f2",
+  "source_member_sha256": {
+    "EPS1": "2a8d13ca793bb36c0ec4afd27b0103b97b3c1b5a176677be5e7a2ae98c277ab9",
+    "FS1": "7ff09b17047f776befc136b7902bc7bd4419f96dc107a7ae94d8c412effe0375",
+    "TS1": "49cae5e9013d8e230698d95f53a98bb77fedfe3c86985b812cf701dcc9ef06d8",
+    "profile": "867987ca884b2f0fd607ad3918329eba887d095af2befa21122cea518eaa584a"
+  },
+  "total_cycles": 2205,
+  "stable_cycles": 1449,
+  "selected_balanced_cycles": 1440,
+  "matched_strata": 48,
+  "raw_measurements_in_selected_cycles": 9590400,
+  "derived_feature_csv_sha256": "d8cd88b0d2544589b66d4559e410909abbbca0cac5519a679cd72449891af62b"
+}

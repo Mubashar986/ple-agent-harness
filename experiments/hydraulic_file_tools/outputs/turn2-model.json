@@ -1,0 +1,4 @@
+[
+{"tool": "group_stats", "args": {"cooler": 100}},
+{"tool": "matched_contrast", "args": {"left": 3, "right": 100}}
+]

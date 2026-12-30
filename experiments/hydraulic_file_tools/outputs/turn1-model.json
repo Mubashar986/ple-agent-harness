@@ -1,0 +1,5 @@
+[
+{"tool": "inspect", "args": {}},
+{"tool": "group_stats", "args": {"cooler": 3}},
+{"tool": "group_stats", "args": {"cooler": 20}}
+]

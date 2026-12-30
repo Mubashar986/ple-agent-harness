@@ -56,6 +56,10 @@ Gemini 4 Hydrogen requested three real file-analysis operations on year-long NOA
 
 Second matched model, Gemini Helium, achieved the same verified 17/17 report with 3 live responses and 4 successful real tool requests (UI generation 3.6+1.5+6.3 seconds). Actual second report byte-identical to Hydrogen and oracle. One paired task, tied on accuracy; manual relay for both. `matched_summary.json` in the annual experiment records both.
 
+## Actual industrial rig data (EXP-012)
+
+UCI Condition monitoring of hydraulic systems, Helwig, Pignanelli & Schütze (DOI 10.24432/C5CW21, CC BY 4.0): 1,440 balanced real stable cycles across 48 matched condition strata, 9,590,400 real sensor samples from EPS1/FS1/TS1 processed by deterministic local tools. Hydrogen selected six actual tool operations over three live UI model responses; 18/18 report fields correct, verified 559-byte artifact byte-identical to independent oracle from original raw matrices. Manual UI relay, not native model API or official PLE. No training, prediction on new equipment, or causal claims. See `experiments/hydraulic_file_tools/` for source provenance, actual output and reproducible implementation. Raw source data and private lesson not published.
+
 ## Repository map
 - `experiments/real_energy/run_real.py` — actual real-data matched inference runner and bounded calculator.
 - `experiments/real_energy/summary.json` — measured aggregate results.
