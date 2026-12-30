@@ -53,6 +53,9 @@ All models tied on accuracy in this single task. These correlated fields do not 
 
 Gemini 4 Hydrogen requested three real file-analysis operations on year-long NOAA/NCEI GHCN-Daily observations (730 station-days, 2,190 observed element-days) and then one real write: 3 live model responses, 4 successful tool calls, 17/17 correct fields, one 609-byte JSON report independently verified byte-for-byte against the pandas oracle. Generation times 2.9, 2.1 and 4.8 s (UI only). The tool requests were manually relayed from free AI Studio to the actual deterministic local engine; not an automated Gemini API run or official PLE evaluation. Replay of actual recorded requests reproduced identical file bytes and receipts. One real task, no accuracy generalization or direct-matched comparator. See `experiments/annual_file_tools/` for tested code, observed actions, output summary, and reproduction instructions. Raw observations remain outside GitHub. Official PLE task access and execution still pending.
 
+
+Second matched model, Gemini Helium, achieved the same verified 17/17 report with 3 live responses and 4 successful real tool requests (UI generation 3.6+1.5+6.3 seconds). Actual second report byte-identical to Hydrogen and oracle. One paired task, tied on accuracy; manual relay for both. `matched_summary.json` in the annual experiment records both.
+
 ## Repository map
 - `experiments/real_energy/run_real.py` — actual real-data matched inference runner and bounded calculator.
 - `experiments/real_energy/summary.json` — measured aggregate results.

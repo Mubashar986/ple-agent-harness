@@ -1,0 +1,13 @@
+{
+  "task": "same actual annual NOAA two-station report, manual tool relay",
+  "models": {
+    "gemini-4-hydrogen": {"model_responses":3,"tool_requests":4,"successful":4,"correct_fields":17,"total_fields":17,"verified_report":true,"ui_generation_seconds":[2.9,2.1,4.8]},
+    "gemini-helium": {"model_responses":3,"tool_requests":4,"successful":4,"correct_fields":17,"total_fields":17,"verified_report":true,"ui_generation_seconds":[3.6,1.5,6.3]}
+  },
+  "independent_tasks":1,
+  "same_observations":true,
+  "same_tool_contract":true,
+  "native_api":false,
+  "official_PLE":false,
+  "model_training":false
+}
