@@ -1,0 +1,16 @@
+import {SpreadsheetFile,FileBlob} from '@oai/artifact-tool';
+const w=await SpreadsheetFile.importXlsx(await FileBlob.load(process.argv[2]));
+const raw=w.worksheets.getItem('Source20');
+const sum=w.worksheets.getItem('Summary');
+const value=(s,r)=>s.getRange(r).values[0][0];
+const first=value(raw,'D11'),second=value(raw,'D12'),mean=value(sum,'F13'),n=value(sum,'E13');
+if(![first,second,mean,n].every(Number.isFinite))throw Error('missing cached data');
+raw.getRange('D11').values=[[second]];
+w.recalculate();
+const next=value(sum,'F13'),expected=mean+(second-first)/n;
+if(Math.abs(next-expected)>1e-8)throw Error('recalc mismatch '+JSON.stringify({next,expected}));
+raw.getRange('D11').values=[[first]];
+w.recalculate();
+const restored=value(sum,'F13');
+if(Math.abs(restored-mean)>1e-8)throw Error('restore mismatch');
+console.log(JSON.stringify({test:'in-memory recalculation only, actual value from existing second specimen; no modified data saved or scored',original:mean,after:next,expected,restored,pass:true}));

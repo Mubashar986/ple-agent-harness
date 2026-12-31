@@ -1,0 +1,162 @@
+{
+  "experiment": "EXP-018",
+  "scope": "Independent public-data harness-development task, not official PLE dev-set scoring.",
+  "source": {
+    "citation": "Kumar, Mikkelsen, Lilholt & Madsen (2020), Single fiber tensile test - Glass and Carbon fibers",
+    "doi": "10.5281/zenodo.4033353",
+    "license": "CC BY 4.0",
+    "specimens": 304,
+    "gauge_counts": {
+      "20": 153,
+      "30": 151
+    },
+    "excluded_physical_rows": 16
+  },
+  "inference": {
+    "provider": "Google AI Studio free UI",
+    "model": "gemini-4-hydrogen",
+    "thinking": "High",
+    "api_key_selected": false,
+    "provider_tools_enabled": false,
+    "actual_model_responses": 1,
+    "ui_seconds": 6.8,
+    "input": "schema and task only; no source measurement values",
+    "plan_characters": 797,
+    "plan_sha256": "70686e5350a74edc8e416b81beb4322813b985696287610d5a1c9fb0cde11862",
+    "first_pass_valid": true,
+    "repairs": 0,
+    "model_contribution": "mapping, row bounds, operation identifiers and scope note; local deterministic code authored by assistant builds workbook"
+  },
+  "validation": {
+    "groups": {
+      "counts": {
+        "correct": 6,
+        "total": 6
+      },
+      "formula_refs": {
+        "correct": 46,
+        "total": 46
+      },
+      "provenance": {
+        "correct": 10,
+        "total": 10
+      },
+      "source_cells": {
+        "correct": 1520,
+        "total": 1520
+      },
+      "structure": {
+        "correct": 8,
+        "total": 8
+      },
+      "summary_labels": {
+        "correct": 18,
+        "total": 18
+      },
+      "summary_values": {
+        "correct": 42,
+        "total": 42
+      }
+    },
+    "correct": 1650,
+    "total": 1650,
+    "failures": [],
+    "summaries": [
+      {
+        "gauge_mm": 20,
+        "property": "E-modulus",
+        "unit": "GPa",
+        "n": 153,
+        "mean": 222.13367065111584,
+        "sample_sd": 12.096470590255132,
+        "median": 224.31711154563482,
+        "min": 97.32953260074979,
+        "max": 229.64813171980845,
+        "cv_pct": 5.445581732295733
+      },
+      {
+        "gauge_mm": 20,
+        "property": "Max stress",
+        "unit": "MPa",
+        "n": 153,
+        "mean": 4167.265057297278,
+        "sample_sd": 821.3128364079693,
+        "median": 4200.342477216912,
+        "min": 1327.005362870043,
+        "max": 5898.195751916133,
+        "cv_pct": 19.70867763666178
+      },
+      {
+        "gauge_mm": 20,
+        "property": "Uniform strain",
+        "unit": "%",
+        "n": 153,
+        "mean": 1.6906405887351121,
+        "sample_sd": 0.29782454534535313,
+        "median": 1.696053297310229,
+        "min": 0.7946469296621951,
+        "max": 2.2909467048324137,
+        "cv_pct": 17.61607684860901
+      },
+      {
+        "gauge_mm": 30,
+        "property": "E-modulus",
+        "unit": "GPa",
+        "n": 151,
+        "mean": 219.64605015128924,
+        "sample_sd": 5.651385684049126,
+        "median": 220.90125736006325,
+        "min": 200.1732766679659,
+        "max": 228.96064881693965,
+        "cv_pct": 2.5729512004229202
+      },
+      {
+        "gauge_mm": 30,
+        "property": "Max stress",
+        "unit": "MPa",
+        "n": 151,
+        "mean": 4166.978812322148,
+        "sample_sd": 683.4868427273675,
+        "median": 4155.688215963506,
+        "min": 2304.130342931484,
+        "max": 5631.959388636182,
+        "cv_pct": 16.402455436207948
+      },
+      {
+        "gauge_mm": 30,
+        "property": "Uniform strain",
+        "unit": "%",
+        "n": 151,
+        "mean": 1.6902736595701449,
+        "sample_sd": 0.2526086331414219,
+        "median": 1.7005457225780964,
+        "min": 0.9743228408299671,
+        "max": 2.2190365484035484,
+        "cv_pct": 14.944836400376909
+      }
+    ],
+    "workbook_sha256": "d8dd46aa1abda0f581101bad5b5750857a5d0be6f7f873fab4c9bc408c265e2f"
+  },
+  "replay": {
+    "all_checks_passed": true,
+    "logical_data_and_formulas_identical": true,
+    "workbook_sha256": "6ef63a08b2041e454a8488feaa4803a431d7c0c0a77e8fb7815ab61d671bba1a"
+  },
+  "in_memory_recalc": {
+    "test": "in-memory recalculation only, actual value from existing second specimen; no modified data saved or scored",
+    "original": 222.1336706511159,
+    "after": 222.1716774946285,
+    "expected": 222.17167749462848,
+    "restored": 222.1336706511159,
+    "pass": true
+  },
+  "limitations": [
+    "One schema-specific plan, no repeated inference or head-to-head",
+    "Task prompt supplies source schema and operation identifiers; result does not establish ability to discover schema autonomously",
+    "No blank or zero values among actual selected properties",
+    "Workbook opened and recalculated with Artifact Tool; did not test Microsoft Excel itself",
+    "No causality or structural/material certification",
+    "Model not connected natively to tools; UI response manually captured",
+    "Public code requires access to bundled artifact-tool dependency for XLSX build; independent source and grading scripts use openpyxl only."
+  ]
+}

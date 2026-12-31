@@ -74,3 +74,8 @@ Previous fictional regression fixtures have been removed from the current branch
 ## EXP-017: Generated executable uncertainty pipeline
 
 On 1,030 real UCI concrete measurements (428 mixtures), actual Gemini Hydrogen generated a script that ran three classical fits and produced four verified artifacts. Held group-disjoint 207 rows: RMSE 7.1069 MPa vs mean 15.4856; empirical interval coverage 192/207 rows but only 73/86 entire mixtures. No structural safety or official PLE claim. Reproducible code and summary: [EXP017](experiments/concrete_grouped_uncertainty/README.md).
+
+
+## EXP-018: Native engineering workbook from two real sources
+
+Using two public CC BY 4.0 DTU tensile-test result spreadsheets (Kumar et al., DOI 10.5281/zenodo.4033353), Hydrogen produced one live schema-only JSON plan (free Studio, 6.8 s). A deterministic local renderer built a three-sheet XLSX with 304 actual specimens, 46 live formulas and traceable source rows. Independent reopening verified 1,520 source cells, 42 statistical values and 88 other checks (1,650/1,650); logical replay and in-memory formula recalculation passed. This is one guided task, not a native model integration, autonomous schema discovery or official PLE score. Native Excel was not tested. No causal or design-validity claim. Reproduce with `bash experiments/tensile_native_workbook/run.sh` in an approved runtime containing Python/openpyxl and the bundled Node artifact-tool package. Raw records and the generated workbook are not committed. See [aggregate results](experiments/tensile_native_workbook/results.json).
