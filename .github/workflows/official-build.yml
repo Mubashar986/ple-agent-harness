@@ -1,0 +1,39 @@
+name: Official PLE kit build (no data or model)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/official-build.yml'
+permissions:
+  contents: read
+jobs:
+  official-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Verify standard runner and clone public commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker version
+          free -h
+          df -h .
+          git clone --no-checkout "https://github.com/${GITHUB_REPOSITORY}.git" candidate
+          git -C candidate checkout --detach "${GITHUB_SHA}"
+          test "$(git -C candidate rev-parse HEAD)" = "${GITHUB_SHA}"
+          git clone https://github.com/google-research/ple.git upstream
+          git -C upstream checkout --detach 40357c967e22240509792623c54ffd4a61e044d3
+      - name: Install pinned upstream kit and validate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "${RUNNER_TEMP}/ple-venv"
+          "${RUNNER_TEMP}/ple-venv/bin/pip" install 'pyyaml>=6.0' 'websockets>=13.0' 'python-dotenv>=1.0' 'huggingface-hub>=1.31,<2'
+          cd upstream
+          "${RUNNER_TEMP}/ple-venv/bin/python" -m kit validate ../candidate
+      - name: Actual official Docker bundle build
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd upstream
+          "${RUNNER_TEMP}/ple-venv/bin/python" -m kit build ../candidate --work "${RUNNER_TEMP}/ple-build" --rebuild
