@@ -1,0 +1,38 @@
+{
+  "experiment": "EXP-022",
+  "first_pass_error": "Missing EOF marker",
+  "first_pass_success": false,
+  "model": "Gemini 4 Hydrogen",
+  "model_responses": 1,
+  "official_ple": false,
+  "repair": "Assistant-authored removal of explicit EOF sentinel requirement; DIMENSION validation retained",
+  "repaired_success": true,
+  "replay": "CSV bytes and report semantic fields identical; elapsed_seconds excluded",
+  "report": {
+    "baseline_cost": 9745,
+    "cuts": 10,
+    "elapsed_seconds": 0.1268945270057884,
+    "iterations": 4,
+    "mip_dual_bound": 6656.0,
+    "mip_gap": 0.0,
+    "n": 38,
+    "optimal_cost": 6656,
+    "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "solver_status": 0
+  },
+  "response_ui_seconds": 39.9,
+  "source_sha256": "abdd86fd061acef713a571750a8f290cef804fe6b61eb768f8623be7ad8038bd",
+  "source_url": "https://www.math.uwaterloo.ca/tsp/world/dj38.tsp",
+  "thinking": "High",
+  "verification": {
+    "checks_passed": 97,
+    "checks_total": 97,
+    "costs": {
+      "baseline": 9745,
+      "optimal": 6656
+    },
+    "improvement_percent": 31.698306824012313,
+    "published_reference": 6656,
+    "source": "https://www.math.uwaterloo.ca/tsp/world/djlog.html"
+  }
+}

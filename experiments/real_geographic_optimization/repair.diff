@@ -1,0 +1,13 @@
+--- solver.py	2026-12-31 14:08:12.083608146 +0500
++++ solver_repaired.py	2026-12-31 14:08:18.745520402 +0500
+@@ -87,8 +87,8 @@
+         raise ValueError(f"DIMENSION must be at least 3 for TSP, got {dimension}")
+     if not saw_coord_section:
+         raise ValueError("Missing NODE_COORD_SECTION")
+-    if not saw_eof:
+-        raise ValueError("Missing EOF marker")
++    # Official dj38 uses physical end-of-file, not an explicit EOF sentinel.
++    # The exact DIMENSION and valid unique records remain mandatory.
+     if len(nodes) != dimension:
+         raise ValueError(
+             f"Node count ({len(nodes)}) does not match DIMENSION ({dimension})"

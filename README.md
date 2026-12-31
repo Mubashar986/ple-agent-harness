@@ -91,3 +91,7 @@ Actual NIST public-domain experimental nominal STEP geometry, not physical measu
 ## Real QIF inspection record extraction (EXP021)
 
 One actual Gemini Hydrogen generation (51.0 s UI), schema only. On the real NIST/MTC test plate inspection, 620/620 rows and 6,200/6,200 cells match XML; all 589 comparable workbook values agree at displayed precision. 19/20 serials present; 31 unknown-serial rows preserved. Source-reported 569 PASS, 51 FAIL; not AI accuracy or physical safety certification. Byte-identical replay. [Runnable experiment](experiments/nist_qif_inspection/). Still no official PLE score.
+
+## EXP-022: Real geographic exact optimization
+
+Gemini Hydrogen produced an executable solver, first pass failed on the original source missing EOF. A localized parser repair produced two real route artifacts: nearest-neighbor 9,745 vs optimum 6,656 (31.70% reduction), same as independently published Concorde optimum. Independent 97/97 checks, 4 MILP solves, 10 cuts, zero gap, reproducible. [Code and verification](experiments/real_geographic_optimization/). One development task; no official PLE score.
