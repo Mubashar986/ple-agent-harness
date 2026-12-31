@@ -87,3 +87,7 @@ Gemini 3.8 Flash chose two real read-only schema discovery operations on a publi
 ## EXP-020: Native CAD deliverables with geometry checks
 
 Actual NIST public-domain experimental nominal STEP geometry, not physical measurements. Gemini Hydrogen generated a Python/CadQuery 2.7 script in one real free Studio response (21.3s UI; manual relay). Source-derived four quadrant exports plus JSON, actual local execution succeeded first pass. Independent logic using shared OCCT kernel reimported parts and compared reference intersections, pairwise overlaps, volume and metadata: 52/52 checks on one task, original 100987.06165183424 mm³, summed 100987.06165182641 mm³, residual −7.83e−9 mm³. Replay verified the same geometry metrics and report bytes; native STEP bytes differ. No official PLE score, fabrication or physical certification. Code and [reproduction](experiments/nist_native_cad_partition/README.md); raw source and actual CAD outputs remain private.
+
+## Real QIF inspection record extraction (EXP021)
+
+One actual Gemini Hydrogen generation (51.0 s UI), schema only. On the real NIST/MTC test plate inspection, 620/620 rows and 6,200/6,200 cells match XML; all 589 comparable workbook values agree at displayed precision. 19/20 serials present; 31 unknown-serial rows preserved. Source-reported 569 PASS, 51 FAIL; not AI accuracy or physical safety certification. Byte-identical replay. [Runnable experiment](experiments/nist_qif_inspection/). Still no official PLE score.
