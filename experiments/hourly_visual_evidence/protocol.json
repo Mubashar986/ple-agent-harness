@@ -1,0 +1,13 @@
+{
+ "experiment":"EXP033",
+ "source":"https://doi.org/10.24432/C5X60B",
+ "archive_url":"https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+ "archive_sha256":"b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+ "question":"Can the agent create a verified native vector chart and quantitative audit from a genuine historical dataset whose multiple rows can represent one timestamp?",
+ "scope":"All original rows; project only source date_time and traffic_volume (timestamp text and count exactly) into a two-column CSV. Historical descriptive only, no forecast, route recommendation, operational advice, safety certification or physical design.",
+ "rule":"Group by exact source timestamp. If all records at a timestamp agree, keep one count; if counts disagree, omit that entire timestamp from agreed-only results and report the conflict. Include zeros; no imputation. Use naive source-row-weighted mean separately; 24 local label hours; count groups not physically inferred continuous hours; report nominal missing labels only if computed, not DST claims.",
+ "artifacts":["traffic-hour-profile.csv","traffic-hour-chart.svg","traffic-audit.json","traffic-results.zip"],
+ "verification":"Independent pandas grouping from original compressed source and XML parser; verify every projected cell, every aggregate per hour, 24 bar/line coordinates and labels, source hash and exact ZIP payload. Render SVG preview and inspect. All derived fields are descriptive, not independent observations.",
+ "inference":"Matched two real fresh runs full then adaptive, same Qwen3-4B model hash, llama.cpp build, CPU6, context4096, output512, temp0, max6 calls, timeout120/125, deadline420. No operator scope. Adaptive initial display mapping extended generically for explicit historical hourly count profile. Full authority unchanged. No invented or forced failures. If natural failure, preserve, independently verify remaining output or report incomplete.",
+ "primary_metric":"Complete verified artifacts in both conditions before cost. Total provider usage across all attempted calls with missing usage labeled; observed runtime, all actual tool calls/reads/writes/fallback. One run per variant, descriptive not significance or official PLE."
+}

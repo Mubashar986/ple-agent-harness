@@ -1,0 +1,26 @@
+{
+  "archive_members_verified": 3,
+  "audit_fields_verified": 12,
+  "chart_scale": 6000,
+  "profile_cells_verified": 216,
+  "source_cells_verified": 96408,
+  "source_raw_sha256": "749c90d720360a4215bb15345526073c079ba4cc95e3fa558796d083f85fce9e",
+  "source_rows": 48204,
+  "summary": {
+    "agreed_count_sum": 133518143,
+    "agreed_labels": 40575,
+    "conflict_labels": 0,
+    "extra_rows_over_unique_labels": 7629,
+    "first_label": "2012-10-02 09:00:00",
+    "last_label": "2018-09-30 23:00:00",
+    "multirow_labels": 5445,
+    "reported_rows_count_sum": 157136284,
+    "source_rows": 48204,
+    "source_sha256": "3cd1608f01c6f7d061d62ab6cf2a881b04510e65420b5e12265288b41e148a50",
+    "source_url": "https://doi.org/10.24432/C5X60B",
+    "unique_timestamp_labels": 40575
+  },
+  "svg_coordinates_verified": 168,
+  "svg_data_marks_verified": 48,
+  "svg_hour_labels_verified": 24
+}

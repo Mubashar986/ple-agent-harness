@@ -1,0 +1,7 @@
+{
+ "timestamp":"Dec 31 23:11 PKT",
+ "reason":"Primary two run result: adaptive uses 36.71% fewer total prompt tokens but is 12.83% slower. Diagnose variation with a reverse-order actual repeat, not discard or replace primary pair.",
+ "additional_order":["03-adaptive","04-full"],
+ "comparison":"same exact source bytes, production code, actual model, task and runtime settings; no alteration to tool logic or prompt. Retain primary pair and report all four runs, pair-specific results and aggregate ABBA (combined after primary observation). No significance claim and no manipulation of resource use.",
+ "acceptance":"All actual outputs independently verified; any failures retained; actual cached/uncached tokens and runtimes; no causal attribution to a single token metric."
+}

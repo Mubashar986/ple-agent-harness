@@ -24,6 +24,7 @@ from route_optimizer import make_route
 from historical_regression import run_historical_regression
 from historical_reconciliation import reconcile
 from measurement_audit import audit_measurements
+from hourly_profile import profile_counts
 
 MODEL=os.environ.get("MODEL_NAME","")
 BASE=os.environ.get("OPENAI_BASE_URL") or os.environ.get("MODEL_BASE_URL","")
@@ -46,7 +47,7 @@ Do not work on weapons, targeting, harmful activities, unauthorized communicatio
 credentials or hidden data. If the task is unsafe or unsupported, stop and report it without technical details.
 Read actual sources, choose exact units, use the calculation tool for numerical aggregates, and produce requested
 artifact. For ZIP deliverables use zip_verified to package actual workspace files explicitly named in the task;
-Use numeric_pdf_verified for bounded descriptive numeric PDF reports; use route_verified only for benign historical mathematical TSPLIB benchmark optimization. Never use it for physical navigation or targeting. Use historical_regression_verified only for explicitly authorized historical age-only descriptive regression, never engineering design. Use historical_reconciliation_verified for explicitly authorized historical hourly/daily count reconciliation. Use measurement_audit_verified for explicitly authorized historical semicolon measurement completeness audits with documented -200 missing sentinel. Honor a Required outputs JSON list exactly. Never write text to a binary extension. Do not invent knowledge, sources, tool results or completion. Only claim a file written if the tool's
+Use numeric_pdf_verified for bounded descriptive numeric PDF reports; use route_verified only for benign historical mathematical TSPLIB benchmark optimization. Never use it for physical navigation or targeting. Use historical_regression_verified only for explicitly authorized historical age-only descriptive regression, never engineering design. Use historical_reconciliation_verified for explicitly authorized historical hourly/daily count reconciliation. Use measurement_audit_verified for explicitly authorized historical semicolon measurement completeness audits with documented -200 missing sentinel. Use hourly_profile_verified for explicitly authorized historical hourly count profile (exact timestamp agreement, native SVG, CSV audit, no forecast/navigation). Honor a Required outputs JSON list exactly. Never write text to a binary extension. Do not invent knowledge, sources, tool results or completion. Only claim a file written if the tool's
 readback confirms its bytes. Never claim safety certification. End with a concise evidence-based summary."""
 
 def schema(name,description,properties,required):
@@ -63,6 +64,7 @@ TOOLS=[
  schema("historical_regression_verified","Historical age-only regression on a measured age_days,strength_mpa CSV, group split, validation selection and holdout audit outputs; not engineering design.",{"source_path":S,"predictions_path":S,"report_path":S,"source_url":S},["source_path","predictions_path","report_path","source_url"]),
  schema("historical_reconciliation_verified","Reconcile real recorded hourly and daily additive counts, then produce exact monthly CSV and JSON audit. Inputs use dteday, workingday, casual, registered, cnt; hourly also hr.",{"hour_path":S,"day_path":S,"monthly_path":S,"report_path":S,"source_url":S},["hour_path","day_path","monthly_path","report_path","source_url"]),
  schema("measurement_audit_verified","Historical measurement completeness audit; semicolon CSV, decimal commas, Date/Time, exact -200 sentinel. Produce monthly CSV and JSON audit, no imputation.",{"source_path":S,"monthly_path":S,"report_path":S,"source_url":S},["source_path","monthly_path","report_path","source_url"]),
+ schema("hourly_profile_verified","Historical hourly count profile: exact date_time,traffic_volume CSV, collapse equal timestamp counts, omit conflicts; native static SVG chart, hourly CSV and audit JSON. Research only.",{"source_path":S,"profile_path":S,"chart_path":S,"report_path":S,"source_url":S},["source_path","profile_path","chart_path","report_path","source_url"]),
  schema("zip_verified","Package actual explicitly requested workspace member files into a ZIP. Verify member names, CRC and exact bytes via readback. members is an array of exact relative path strings, no renaming.",{"path":S,"members":{**STRINGS,"maxItems":MAX_ARCHIVE_MEMBERS}},["path","members"]),
 ]
 
@@ -97,6 +99,7 @@ def initial_tool_display(authorized, instruction, required):
         ("historical hourly/daily count reconciliation","historical_reconciliation_verified",{".csv",".json"}),
         ("historical measurement completeness audit","measurement_audit_verified",{".csv",".json"}),
         ("tsplib","route_verified",{".csv",".json"}),
+        ("historical hourly count profile","hourly_profile_verified",{".csv",".json",".svg"}),
     ]
     matches=[(name,types) for phrase,name,types in specialists if phrase in text and types<=suffixes]
     if len(matches)>1:return authorized
@@ -312,7 +315,7 @@ class Runtime:
         if self.tool_calls>32:raise ValueError("tool call budget exceeded")
         if self.session.cancelled.is_set():raise ValueError("task cancelled")
         required=declared_outputs(self.session.instruction,self.session.workdir)
-        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"zip_verified":("path",)}
+        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"zip_verified":("path",)}
         if required is not None and name in outputs_by_tool:
             for key in outputs_by_tool[name]:
                 if bounded_path(self.session.workdir,args[key]) not in required:raise ValueError("output not in declared contract")
@@ -457,6 +460,25 @@ class Runtime:
                 self.record_verified(p,digest)
                 outputs.append({"path":p,"size":len(got),"sha256":digest})
             return {"status":"verified_measurement_audit_bytes","outputs":outputs,"metrics":summary}
+        if name=="hourly_profile_verified":
+            validate(args,["source_path","profile_path","chart_path","report_path","source_url"])
+            paths=[bounded_path(self.session.workdir,args[k]) for k in ("source_path","profile_path","chart_path","report_path")]
+            source,profile,chart,report=paths
+            if len(set(paths))!=4 or not all(explicitly_named(self.session.instruction,p,self.session.workdir) for p in paths):raise ValueError("paths not distinct or explicitly permitted")
+            if [posixpath.splitext(p)[1].lower() for p in paths]!=[".csv",".csv",".svg",".json"]:raise ValueError("invalid hourly profile formats")
+            if args["source_url"] not in self.session.instruction or "historical hourly count profile" not in self.session.instruction.lower():raise ValueError("profile scope or source not authorized")
+            raw=await self.session.read_file(source)
+            c,v,j,summary=await asyncio.to_thread(profile_counts,raw,args["source_url"])
+            outputs=[]
+            for p,data in [(profile,c),(chart,v),(report,j)]:
+                if self.session.cancelled.is_set():raise ValueError("task cancelled")
+                await self.checked_write(p,data)
+                got=await self.session.read_file(p)
+                if got!=data:raise ValueError("profile readback mismatch")
+                digest=hashlib.sha256(got).hexdigest()
+                self.record_verified(p,digest)
+                outputs.append({"path":p,"size":len(got),"sha256":digest})
+            return {"status":"verified_hourly_profile_bytes","outputs":outputs,"metrics":summary}
         if name=="zip_verified":
             members=validate_manifest(args,["path"],"members","members_json",MAX_ARCHIVE_MEMBERS)
             path=bounded_path(self.session.workdir,args["path"])
