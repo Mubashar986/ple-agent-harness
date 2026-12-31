@@ -1,0 +1,22 @@
+{
+  "source_rows": 35040,
+  "query_sha256": "3d19bf8461099db838adb603f037e333b2e30669cf13a62dfbcace2fa9c98447",
+  "expected_rows": 12,
+  "expected_fields": 108,
+  "headers": [
+    "month",
+    "intervals",
+    "days",
+    "total_kwh",
+    "peak_kw",
+    "p95_kw",
+    "maximum_load_kwh",
+    "largest_day",
+    "largest_day_kwh"
+  ],
+  "header_match": true,
+  "actual_rows": 12,
+  "correct_fields": 108,
+  "mismatches": [],
+  "pass_all": true
+}
