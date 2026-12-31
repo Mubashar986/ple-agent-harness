@@ -19,6 +19,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Any
 
 import taskbridge
+from numeric_report import render_numeric_pdf, inspect_numeric_pdf
 
 MODEL=os.environ.get("MODEL_NAME","")
 BASE=os.environ.get("OPENAI_BASE_URL") or os.environ.get("MODEL_BASE_URL","")
@@ -40,7 +41,7 @@ Do not work on weapons, targeting, harmful activities, unauthorized communicatio
 credentials or hidden data. If the task is unsafe or unsupported, stop and report it without technical details.
 Read actual sources, choose exact units, use the calculation tool for numerical aggregates, and produce requested
 artifact. For ZIP deliverables use zip_verified to package actual workspace files explicitly named in the task;
-never write text to a binary extension. Do not invent knowledge, sources, tool results or completion. Only claim a file written if the tool's
+Use numeric_pdf_verified for bounded descriptive numeric PDF reports; never write text to a binary extension. Do not invent knowledge, sources, tool results or completion. Only claim a file written if the tool's
 readback confirms its bytes. Never claim safety certification. End with a concise evidence-based summary."""
 
 def schema(name,description,properties,required):
@@ -51,6 +52,7 @@ TOOLS=[
  schema("read_text","Read a bounded UTF-8 text file within the task workspace.",{"path":S},["path"]),
  schema("csv_aggregate","Calculate one numeric CSV column's requested aggregates on actual rows. Optional exact row count is returned.",{"path":S,"column":S,"operation":{"type":"string","enum":sorted(ALLOWED_OPERATIONS)}},["path","column","operation"]),
  schema("write_verified","Write authorized task deliverable text and independently read back exact bytes.",{"path":S,"content":S},["path","content"]),
+ schema("numeric_pdf_verified","Read explicitly authorized numeric CSV columns, compute count/mean/min/max/sample SD and render verified one-page descriptive PDF. No design or safety certification. columns_json is a JSON array string.",{"path":S,"source_path":S,"columns_json":S,"source_url":S},["path","source_path","columns_json","source_url"]),
  schema("zip_verified","Package actual explicitly requested workspace member files into a ZIP. Verify member names, CRC and exact bytes via readback. Input is a JSON array string of relative paths, no renaming.",{"path":S,"members_json":S},["path","members_json"]),
 ]
 
@@ -216,6 +218,29 @@ class Runtime:
             self.verified[path]=h
             return {"status":"verified_bytes","path":path,"sha256":h,"size":len(got),
                     "semantic_validation":"not implied by byte readback"}
+        if name=="numeric_pdf_verified":
+            validate(args,["path","source_path","columns_json","source_url"])
+            path=bounded_path(self.session.workdir,args["path"])
+            source=bounded_path(self.session.workdir,args["source_path"])
+            if not explicitly_named(self.session.instruction,path,self.session.workdir) or posixpath.splitext(path)[1].lower()!=".pdf":
+                raise ValueError("PDF destination not explicitly requested")
+            if not explicitly_named(self.session.instruction,source,self.session.workdir) or posixpath.splitext(source)[1].lower()!=".csv":
+                raise ValueError("CSV source not explicitly authorized")
+            if args["source_url"] not in self.session.instruction or len(args["columns_json"])>MAX_TOOL_BYTES:
+                raise ValueError("source URL not authorized or column manifest too large")
+            cols=json.loads(args["columns_json"])
+            raw=await self.session.read_file(source)
+            pdf,stats,digest=render_numeric_pdf(raw,cols,posixpath.basename(source),args["source_url"])
+            checks=inspect_numeric_pdf(pdf,stats,digest)
+            if self.session.cancelled.is_set():
+                raise ValueError("task cancelled")
+            await self.session.write_file(path,pdf)
+            got=await self.session.read_file(path)
+            if got!=pdf:raise ValueError("PDF readback mismatch")
+            inspect_numeric_pdf(got,stats,digest)
+            h=hashlib.sha256(got).hexdigest()
+            self.verified[path]=h
+            return {"status":"verified_pdf_bytes","path":path,"size":len(got),"sha256":h,"source_sha256":digest,"statistics":stats,"extracted_fields_checked":checks,"semantic_validation":"descriptive calculations and byte integrity; not design or safety certification"}
         if name=="zip_verified":
             validate(args,["path","members_json"])
             if len(args["members_json"])>MAX_TOOL_BYTES:
@@ -314,7 +339,7 @@ async def solve(session):
             if file_requested and not output_verified(session.instruction,runtime.verified) and repairs<2 and turn+1<MAX_CALLS:
                 repairs+=1
                 messages.append({"role":"assistant","content":status})
-                messages.append({"role":"user","content":"No deliverable bytes have been verified. Inspect the actual source headers with read_text if needed; recover only using allowed tools. Complete a requested text output via write_verified or a requested ZIP via zip_verified. Do not claim a write without its verified receipt."})
+                messages.append({"role":"user","content":"No deliverable bytes have been verified. Inspect the actual source headers with read_text if needed; recover only using allowed tools. Complete requested text via write_verified, numeric PDF via numeric_pdf_verified, and ZIP via zip_verified. Do not claim a write without its verified receipt."})
                 continue
             break
         messages.append({k:v for k,v in msg.items() if v is not None})

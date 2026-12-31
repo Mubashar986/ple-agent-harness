@@ -99,3 +99,7 @@ Gemini Hydrogen produced an executable solver, first pass failed on the original
 ## EXP-023: Binary archive controller integration
 
 The root harness now exposes bounded zip_verified over the actual bytes bridge, with type-aware writes, deterministic ZIPs, explicit member/destination authorization and CRC/member/readback verification. Hydrogen and Helium each selected the correct action on one real prior workbook task, manually relayed to actual local WebSocket I/O; both generated identical 25,010-byte ZIPs. Replay and independent XLSX structural verification confirmed three sheets and 46 formulas. This does not exercise the full native agent loop or official evaluator. [Implementation and limits](experiments/binary_archive_controller/).
+
+## EXP-024: Native PDF and ZIP controller workflow
+
+Gemini 3.8 Flash selected two actual actions (6.5s and 5.0s), first typed native PDF renderer then ZIP after genuine receipt. Source data: 1,030 real UCI concrete observations; 2,060 projected original cells and ten statistical fields independently checked. Four reads, two writes on real local WebSocket, byte-identical PDF and ZIP from fresh source replay. Model responses manually relayed, not a native API loop or official PLE evaluator. [Implementation and reproduction](experiments/native_pdf_controller/).

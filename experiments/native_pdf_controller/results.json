@@ -1,0 +1,49 @@
+{
+  "actual_read_operations": 4,
+  "actual_task_success": 1,
+  "actual_write_operations": 2,
+  "experiment": "EXP-024",
+  "license": "CC BY 4.0",
+  "model": "Gemini 3.8 Flash",
+  "new_model_responses": 2,
+  "official_score": null,
+  "replay": "fresh original source redownload, both actions in one real local WebSocket Session, PDF and ZIP bytes identical",
+  "scope": "manually relayed real model responses, actual local WebSocket/file I/O, not official evaluator or unattended API",
+  "source_archive_sha256": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7",
+  "source_doi": "10.24432/C5PK67",
+  "tasks": 1,
+  "thinking": "High",
+  "ui_seconds": [
+    6.5,
+    5.0
+  ],
+  "valid_actions": 2,
+  "verification": {
+    "archive_bytes": 1958,
+    "archive_members": 1,
+    "archive_sha256": "991461050cfe72c840fb230677d5516790abc1d00352266de084fbd1c81f0242",
+    "original_source_rows": 1030,
+    "pdf_bytes": 2851,
+    "pdf_pages": 1,
+    "pdf_sha256": "f7be888620da3ba6ba90b071989a14d52062420a4fd238b753bcc48cd63a1ce2",
+    "source_and_limitation_text_verified": true,
+    "source_cells_verified": 2060,
+    "statistical_fields_verified": 10,
+    "statistics": {
+      "age_days": {
+        "count": "1030",
+        "max": "365.000000",
+        "mean": "45.662136",
+        "min": "1.000000",
+        "sample_sd": "63.169912"
+      },
+      "strength_mpa": {
+        "count": "1030",
+        "max": "82.599225",
+        "mean": "35.817836",
+        "min": "2.331808",
+        "sample_sd": "16.705679"
+      }
+    }
+  }
+}
