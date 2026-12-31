@@ -66,6 +66,15 @@ TOOLS=[
  schema("zip_verified","Package actual explicitly requested workspace member files into a ZIP. Verify member names, CRC and exact bytes via readback. members is an array of exact relative path strings, no renaming.",{"path":S,"members":{**STRINGS,"maxItems":MAX_ARCHIVE_MEMBERS}},["path","members"]),
 ]
 
+def operator_tool_scope(value):
+    """Optional deployment-level builtin restriction; task text cannot expand it."""
+    if value is None:return None
+    parsed=json.loads(value)
+    names={t["function"]["name"] for t in TOOLS}
+    if type(parsed) is not list or not parsed or any(type(x) is not str or x not in names for x in parsed) or len(parsed)!=len(set(parsed)):
+        raise ValueError("invalid operator builtin tool scope")
+    return frozenset(parsed)
+
 def bounded_path(workdir,path):
     if not isinstance(path,str) or not path or "\x00" in path or "\\" in path:
         raise ValueError("invalid path")
@@ -206,6 +215,7 @@ class Runtime:
         self.verified={}
         self.tool_calls=0
         self.mcp={}
+        self.operator_scope=operator_tool_scope(os.getenv("HARNESS_ALLOWED_BUILTINS"))
     def checkpoint(self,verified=None,phase="last_verified_before_interruption"):
         """Compact receipt-backed handoff; never present byte integrity as semantics."""
         v=self.verified if verified is None else verified
@@ -236,6 +246,8 @@ class Runtime:
     async def tools(self):
         # Advertise only explicit in-task, read-only MCP tools. Never external
         # email/sending, arbitrary commands, privilege changes or destructive actions.
+        if self.operator_scope is not None:
+            return [t for t in TOOLS if t["function"]["name"] in self.operator_scope]
         result=list(TOOLS)
         for i,s in enumerate(self.session.mcp_servers):
             try:
@@ -257,6 +269,8 @@ class Runtime:
                 await self.session.log("A task MCP discovery step was unavailable; continuing with file tools.")
         return result
     async def action(self,name,args):
+        if self.operator_scope is not None and name not in self.operator_scope:
+            raise ValueError("tool outside operator builtin scope")
         self.tool_calls+=1
         if self.tool_calls>32:raise ValueError("tool call budget exceeded")
         if self.session.cancelled.is_set():raise ValueError("task cancelled")

@@ -1,0 +1,11 @@
+{
+ "experiment": "EXP031",
+ "question": "Can a server-operator allowlist reduce prompt overhead while preserving actual file correctness on the measured UCI air-quality task?",
+ "source_doi": "https://doi.org/10.24432/C59K5F",
+ "source_archive_sha256": "d4a64013fb385288a8a48d9d193ca7079b2e1bbddf6f8d458feb8c08ab2b8a2a",
+ "design": "Matched ABBA: full registry, scoped two-tool registry, scoped two-tool registry, full registry. Same task text, model, actual source, provider and task limits; fresh server and workspace per execution.",
+ "intervention": "Server-operator environment allowlist (not derived from task text); registry filtered before inference and dispatch enforces identical allowlist. Explicit scope suppresses task MCP discovery. Default no allowlist preserves full registry. Existing path and output contract checks unchanged.",
+ "measures": ["actual artifact success per attempt", "provider response and timeout counts", "actual provider prompt and completion tokens where returned", "wall time per attempt", "exact source and output bytes", "independent 1305 semantic/structural checks and JS 728 count checks per completed output"],
+ "success": "Report all four attempts, compare actual prompt tokens and latency. No fabricated calls, rejection/fault injection, hidden task access, or claim of generalization. Correctness requires source unchanged and all three requested artifacts independently verified.",
+ "scope": "Development research only; official competition scores excluded."
+}
