@@ -1,0 +1,118 @@
+{
+  "conditions": [
+    {
+      "actual_model_calls": 6,
+      "actual_tool_calls": 6,
+      "cached_prompt_tokens": 5635,
+      "complete": false,
+      "completion_tokens": 756,
+      "distinct_tool_actions": 1,
+      "independent_verification": null,
+      "prompt_tokens_including_cached": 7227,
+      "read_operations": 6,
+      "receipt_roundtrip_ids": 5,
+      "rejected_tool_calls": 6,
+      "source_unchanged": true,
+      "successful_tool_calls": 0,
+      "task_seconds": 141.36787176499638,
+      "variant": "baseline",
+      "verifier_exit": null,
+      "write_operations": 0
+    },
+    {
+      "actual_model_calls": 3,
+      "actual_tool_calls": 2,
+      "cached_prompt_tokens": 2232,
+      "complete": true,
+      "completion_tokens": 261,
+      "distinct_tool_actions": 2,
+      "independent_verification": {
+        "archive_bytes": 1958,
+        "archive_members": 1,
+        "archive_sha256": "991461050cfe72c840fb230677d5516790abc1d00352266de084fbd1c81f0242",
+        "original_source_rows": 1030,
+        "pdf_bytes": 2851,
+        "pdf_pages": 1,
+        "pdf_sha256": "f7be888620da3ba6ba90b071989a14d52062420a4fd238b753bcc48cd63a1ce2",
+        "source_and_limitation_text_verified": true,
+        "source_cells_verified": 2060,
+        "statistical_fields_verified": 10,
+        "statistics": {
+          "age_days": {
+            "count": "1030",
+            "max": "365.000000",
+            "mean": "45.662136",
+            "min": "1.000000",
+            "sample_sd": "63.169912"
+          },
+          "strength_mpa": {
+            "count": "1030",
+            "max": "82.599225",
+            "mean": "35.817836",
+            "min": "2.331808",
+            "sample_sd": "16.705679"
+          }
+        }
+      },
+      "prompt_tokens_including_cached": 3854,
+      "read_operations": 6,
+      "receipt_roundtrip_ids": 2,
+      "rejected_tool_calls": 0,
+      "source_unchanged": true,
+      "successful_tool_calls": 2,
+      "task_seconds": 76.75023153299844,
+      "variant": "typed",
+      "verifier_exit": 0,
+      "write_operations": 2
+    }
+  ],
+  "data": {
+    "download": "https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip",
+    "license": "CC BY 4.0",
+    "projected_csv_sha256": "ede5e08e2cc0456d52009f711266be743484d72860bbeb0db85757b9288a1808",
+    "rows": 1030,
+    "source": "https://doi.org/10.24432/C5PK67",
+    "source_zip_sha256": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7"
+  },
+  "legacy_compatibility": {
+    "pdf_and_zip_identical": true,
+    "verified_actual_prior_Gemini_actions": 2
+  },
+  "limitations": [
+    "One reused public task; no independent generalization or official PLE accuracy.",
+    "Quasi-paired post-failure change to schema and validation; does not isolate schema wording alone.",
+    "Local CPU timings include warmup and model calls; not representative of Gemini.",
+    "No gated data, remote model inference, training, or paid compute."
+  ],
+  "model": {
+    "download": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+    "id": "Qwen/Qwen3-4B-GGUF",
+    "license": "Apache-2.0",
+    "quantization": "Q4_K_M",
+    "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+    "runtime": "llama.cpp b13852 CPU",
+    "runtime_archive_sha256": "62927c0cfcea705df8f2186c2ccf180957b825a90ab811f158c3c24f7a341894",
+    "runtime_release": "https://github.com/ggml-org/llama.cpp/releases/tag/b13852",
+    "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+  },
+  "portable_replay": {
+    "actual_model_calls": 3,
+    "actual_receipt_roundtrip_ids": 2,
+    "complete": true,
+    "completion_tokens": 264,
+    "independent_verifier_exit": 0,
+    "pdf_and_zip_byte_identical": true,
+    "prompt_tokens_including_cached": 3851,
+    "read_operations": 6,
+    "scope": "same task repeated with portable runner; not independent validation cohort",
+    "source_unchanged": true,
+    "task_elapsed_sec": 94.62119091999921,
+    "tool_call_count": 2,
+    "write_operations": 2
+  },
+  "protocol_hashes": {
+    "protocol-typed.md": "73aa22f48cfec2d2032d91d7642d0b749ab32d63a21eac1e64a4278a2e0d48df",
+    "protocol.md": "48a9e6c792a19499645bb33b8804828444b129d712aec4bd5e294a4b68ec8673"
+  },
+  "scope": "one two-condition public measurement workflow, post-failure intervention; actual local Qwen inference, no official tasks or score"
+}

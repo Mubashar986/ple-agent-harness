@@ -48,12 +48,13 @@ def schema(name,description,properties,required):
     return {"type":"function","function":{"name":name,"description":description,
         "parameters":{"type":"object","properties":properties,"required":required,"additionalProperties":False}}}
 S={"type":"string"}
+STRINGS={"type":"array","items":{"type":"string","minLength":1},"minItems":1}
 TOOLS=[
  schema("read_text","Read a bounded UTF-8 text file within the task workspace.",{"path":S},["path"]),
  schema("csv_aggregate","Calculate one numeric CSV column's requested aggregates on actual rows. Optional exact row count is returned.",{"path":S,"column":S,"operation":{"type":"string","enum":sorted(ALLOWED_OPERATIONS)}},["path","column","operation"]),
  schema("write_verified","Write authorized task deliverable text and independently read back exact bytes.",{"path":S,"content":S},["path","content"]),
- schema("numeric_pdf_verified","Read explicitly authorized numeric CSV columns, compute count/mean/min/max/sample SD and render verified one-page descriptive PDF. No design or safety certification. columns_json is a JSON array string.",{"path":S,"source_path":S,"columns_json":S,"source_url":S},["path","source_path","columns_json","source_url"]),
- schema("zip_verified","Package actual explicitly requested workspace member files into a ZIP. Verify member names, CRC and exact bytes via readback. Input is a JSON array string of relative paths, no renaming.",{"path":S,"members_json":S},["path","members_json"]),
+ schema("numeric_pdf_verified","Read explicitly authorized numeric CSV columns, compute count/mean/min/max/sample SD and render verified one-page descriptive PDF. No design or safety certification. columns is an array of exact header strings, not objects.",{"path":S,"source_path":S,"columns":{**STRINGS,"maxItems":6},"source_url":S},["path","source_path","columns","source_url"]),
+ schema("zip_verified","Package actual explicitly requested workspace member files into a ZIP. Verify member names, CRC and exact bytes via readback. members is an array of exact relative path strings, no renaming.",{"path":S,"members":{**STRINGS,"maxItems":MAX_ARCHIVE_MEMBERS}},["path","members"]),
 ]
 
 def bounded_path(workdir,path):
@@ -130,6 +131,27 @@ def inspect_verified_zip(raw,members):
 def validate(args,keys):
     if type(args) is not dict or set(args)!=set(keys) or any(type(args[k]) is not str for k in keys):
         raise ValueError("invalid action schema")
+
+def validate_manifest(args, common, typed, legacy, max_count):
+    """Advertise native arrays; maintain prior exact string-manifest callers."""
+    if type(args) is not dict:
+        raise ValueError("arguments must be an object")
+    if set(args)==set(common)|{typed}:
+        if any(type(args[k]) is not str for k in common):
+            raise ValueError("invalid action string parameter")
+        values=args[typed]
+    elif set(args)==set(common)|{legacy}:
+        validate(args,[*common,legacy])
+        if len(args[legacy])>MAX_TOOL_BYTES:
+            raise ValueError("manifest too large")
+        values=json.loads(args[legacy])
+    else:
+        raise ValueError("invalid action schema; provide "+typed+" as an array of exact strings")
+    if type(values) is not list or not 1<=len(values)<=max_count or any(type(v) is not str or not v for v in values):
+        raise ValueError(typed+" must be a nonempty array of exact strings, not objects")
+    if len(json.dumps(values))>MAX_TOOL_BYTES:
+        raise ValueError("manifest too large")
+    return values
 
 def csv_aggregate(raw:bytes,column:str,operation:str):
     if operation not in ALLOWED_OPERATIONS:
@@ -219,16 +241,15 @@ class Runtime:
             return {"status":"verified_bytes","path":path,"sha256":h,"size":len(got),
                     "semantic_validation":"not implied by byte readback"}
         if name=="numeric_pdf_verified":
-            validate(args,["path","source_path","columns_json","source_url"])
+            cols=validate_manifest(args,["path","source_path","source_url"],"columns","columns_json",6)
             path=bounded_path(self.session.workdir,args["path"])
             source=bounded_path(self.session.workdir,args["source_path"])
             if not explicitly_named(self.session.instruction,path,self.session.workdir) or posixpath.splitext(path)[1].lower()!=".pdf":
                 raise ValueError("PDF destination not explicitly requested")
             if not explicitly_named(self.session.instruction,source,self.session.workdir) or posixpath.splitext(source)[1].lower()!=".csv":
                 raise ValueError("CSV source not explicitly authorized")
-            if args["source_url"] not in self.session.instruction or len(args["columns_json"])>MAX_TOOL_BYTES:
-                raise ValueError("source URL not authorized or column manifest too large")
-            cols=json.loads(args["columns_json"])
+            if args["source_url"] not in self.session.instruction:
+                raise ValueError("source URL not authorized")
             raw=await self.session.read_file(source)
             pdf,stats,digest=render_numeric_pdf(raw,cols,posixpath.basename(source),args["source_url"])
             checks=inspect_numeric_pdf(pdf,stats,digest)
@@ -242,15 +263,10 @@ class Runtime:
             self.verified[path]=h
             return {"status":"verified_pdf_bytes","path":path,"size":len(got),"sha256":h,"source_sha256":digest,"statistics":stats,"extracted_fields_checked":checks,"semantic_validation":"descriptive calculations and byte integrity; not design or safety certification"}
         if name=="zip_verified":
-            validate(args,["path","members_json"])
-            if len(args["members_json"])>MAX_TOOL_BYTES:
-                raise ValueError("archive manifest too large")
+            members=validate_manifest(args,["path"],"members","members_json",MAX_ARCHIVE_MEMBERS)
             path=bounded_path(self.session.workdir,args["path"])
             if posixpath.splitext(path)[1].lower()!=".zip" or not explicitly_named(self.session.instruction,path,self.session.workdir):
                 raise ValueError("ZIP destination must be explicitly requested")
-            members=json.loads(args["members_json"])
-            if type(members) is not list or not 1<=len(members)<=MAX_ARCHIVE_MEMBERS or any(type(x) is not str for x in members):
-                raise ValueError("invalid archive manifest")
             source=[]
             root=posixpath.normpath(self.session.workdir)
             seen=set()
