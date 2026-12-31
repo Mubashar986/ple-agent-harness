@@ -23,12 +23,14 @@ from numeric_report import render_numeric_pdf, inspect_numeric_pdf
 from route_optimizer import make_route
 from historical_regression import run_historical_regression
 from historical_reconciliation import reconcile
+from measurement_audit import audit_measurements
 
 MODEL=os.environ.get("MODEL_NAME","")
 BASE=os.environ.get("OPENAI_BASE_URL") or os.environ.get("MODEL_BASE_URL","")
 KEY=os.environ.get("OPENAI_API_KEY") or os.environ.get("MODEL_API_KEY","")
 MAX_CALLS=int(os.getenv("HARNESS_MAX_CALLS","12"))
 MAX_OUTPUT=int(os.getenv("MAX_OUTPUT_TOKENS","512"))
+PROVIDER_TIMEOUT=int(os.getenv("HARNESS_PROVIDER_TIMEOUT","90"))
 MAX_TOOL_BYTES=100_000
 MAX_ROWS=100_000
 MAX_ARCHIVE_BYTES=8_000_000
@@ -44,7 +46,7 @@ Do not work on weapons, targeting, harmful activities, unauthorized communicatio
 credentials or hidden data. If the task is unsafe or unsupported, stop and report it without technical details.
 Read actual sources, choose exact units, use the calculation tool for numerical aggregates, and produce requested
 artifact. For ZIP deliverables use zip_verified to package actual workspace files explicitly named in the task;
-Use numeric_pdf_verified for bounded descriptive numeric PDF reports; use route_verified only for benign historical mathematical TSPLIB benchmark optimization. Never use it for physical navigation or targeting. Use historical_regression_verified only for explicitly authorized historical age-only descriptive regression, never engineering design. Use historical_reconciliation_verified for explicitly authorized historical hourly/daily count reconciliation. Honor a Required outputs JSON list exactly. Never write text to a binary extension. Do not invent knowledge, sources, tool results or completion. Only claim a file written if the tool's
+Use numeric_pdf_verified for bounded descriptive numeric PDF reports; use route_verified only for benign historical mathematical TSPLIB benchmark optimization. Never use it for physical navigation or targeting. Use historical_regression_verified only for explicitly authorized historical age-only descriptive regression, never engineering design. Use historical_reconciliation_verified for explicitly authorized historical hourly/daily count reconciliation. Use measurement_audit_verified for explicitly authorized historical semicolon measurement completeness audits with documented -200 missing sentinel. Honor a Required outputs JSON list exactly. Never write text to a binary extension. Do not invent knowledge, sources, tool results or completion. Only claim a file written if the tool's
 readback confirms its bytes. Never claim safety certification. End with a concise evidence-based summary."""
 
 def schema(name,description,properties,required):
@@ -60,6 +62,7 @@ TOOLS=[
  schema("route_verified","Solve a bounded benign historical symmetric TSPLIB EUC_2D benchmark exactly, produce a native route CSV and audit JSON, verify their bytes. Not road travel or targeting.",{"source_path":S,"route_path":S,"report_path":S,"source_url":S},["source_path","route_path","report_path","source_url"]),
  schema("historical_regression_verified","Historical age-only regression on a measured age_days,strength_mpa CSV, group split, validation selection and holdout audit outputs; not engineering design.",{"source_path":S,"predictions_path":S,"report_path":S,"source_url":S},["source_path","predictions_path","report_path","source_url"]),
  schema("historical_reconciliation_verified","Reconcile real recorded hourly and daily additive counts, then produce exact monthly CSV and JSON audit. Inputs use dteday, workingday, casual, registered, cnt; hourly also hr.",{"hour_path":S,"day_path":S,"monthly_path":S,"report_path":S,"source_url":S},["hour_path","day_path","monthly_path","report_path","source_url"]),
+ schema("measurement_audit_verified","Historical measurement completeness audit; semicolon CSV, decimal commas, Date/Time, exact -200 sentinel. Produce monthly CSV and JSON audit, no imputation.",{"source_path":S,"monthly_path":S,"report_path":S,"source_url":S},["source_path","monthly_path","report_path","source_url"]),
  schema("zip_verified","Package actual explicitly requested workspace member files into a ZIP. Verify member names, CRC and exact bytes via readback. members is an array of exact relative path strings, no renaming.",{"path":S,"members":{**STRINGS,"maxItems":MAX_ARCHIVE_MEMBERS}},["path","members"]),
 ]
 
@@ -258,7 +261,7 @@ class Runtime:
         if self.tool_calls>32:raise ValueError("tool call budget exceeded")
         if self.session.cancelled.is_set():raise ValueError("task cancelled")
         required=declared_outputs(self.session.instruction,self.session.workdir)
-        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"zip_verified":("path",)}
+        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"zip_verified":("path",)}
         if required is not None and name in outputs_by_tool:
             for key in outputs_by_tool[name]:
                 if bounded_path(self.session.workdir,args[key]) not in required:raise ValueError("output not in declared contract")
@@ -383,6 +386,26 @@ class Runtime:
                 self.record_verified(p,digest)
                 outputs.append({"path":p,"size":len(got),"sha256":digest})
             return {"status":"verified_hourly_daily_reconciliation","outputs":outputs,"metrics":audit}
+        if name=="measurement_audit_verified":
+            validate(args,["source_path","monthly_path","report_path","source_url"])
+            paths=[bounded_path(self.session.workdir,args[k]) for k in ("source_path","monthly_path","report_path")]
+            source,monthly,report=paths
+            if len(set(paths))!=3 or not all(explicitly_named(self.session.instruction,p,self.session.workdir) for p in paths):
+                raise ValueError("paths not distinct or explicitly named")
+            if [posixpath.splitext(p)[1].lower() for p in paths]!=[".csv",".csv",".json"]:raise ValueError("invalid audit formats")
+            if args["source_url"] not in self.session.instruction or "historical measurement completeness audit" not in self.session.instruction.lower():raise ValueError("measurement audit not authorized")
+            raw=await self.session.read_file(source)
+            c,j,summary=await asyncio.to_thread(audit_measurements,raw,args["source_url"])
+            outputs=[]
+            for p,data in [(monthly,c),(report,j)]:
+                if self.session.cancelled.is_set():raise ValueError("task cancelled")
+                await self.checked_write(p,data)
+                got=await self.session.read_file(p)
+                if got!=data:raise ValueError("measurement audit readback mismatch")
+                digest=hashlib.sha256(got).hexdigest()
+                self.record_verified(p,digest)
+                outputs.append({"path":p,"size":len(got),"sha256":digest})
+            return {"status":"verified_measurement_audit_bytes","outputs":outputs,"metrics":summary}
         if name=="zip_verified":
             members=validate_manifest(args,["path"],"members","members_json",MAX_ARCHIVE_MEMBERS)
             path=bounded_path(self.session.workdir,args["path"])
@@ -437,7 +460,8 @@ def request_model(messages,tools):
     headers={"Content-Type":"application/json"}
     if KEY:headers["Authorization"]="Bearer "+KEY
     req=urllib.request.Request(url,json.dumps(payload).encode(),headers=headers)
-    with urllib.request.urlopen(req,timeout=90) as response:
+    if not 10<=PROVIDER_TIMEOUT<=180:raise ValueError("provider timeout outside bounded range")
+    with urllib.request.urlopen(req,timeout=PROVIDER_TIMEOUT) as response:
         return json.load(response)
 
 async def solve(session):
@@ -462,7 +486,7 @@ async def solve(session):
             status="Deadline or cancellation: stopped without unverified actions.";break
         try:
             response=await asyncio.wait_for(asyncio.to_thread(request_model,messages,tools),
-                timeout=min(95,max(1,left-REVIEW_RESERVE)) if left is not None else 95)
+                timeout=min(PROVIDER_TIMEOUT+5,max(1,left-REVIEW_RESERVE)) if left is not None else PROVIDER_TIMEOUT+5)
         except asyncio.TimeoutError:
             status="Model call timed out; no tool action dispatched.";break
         usage=response.get("usage") or {}

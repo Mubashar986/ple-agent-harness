@@ -1,0 +1,9 @@
+{
+ "scope": "Historical research only. No physical-control or compliance decision.",
+ "source": "Vito, S. (2008). Air Quality. UCI https://doi.org/10.24432/C59K5F",
+ "archive_sha256": "d4a64013fb385288a8a48d9d193ca7079b2e1bbddf6f8d458feb8c08ab2b8a2a",
+ "csv_sha256": "13277ae5d8581e80b7be09d47c7d3d06fe9b8e957078f2cf6e859f955e62f996",
+ "method": "Actual semicolon CSV; decimal commas; preserve timestamp labels; count nonempty record rows, blank trailing records, exact -200 sentinel only; monthly per-metric recorded, valid, sentinel, blank, mean, min, max and source digest; no imputation; duplicate timestamps reported, not silently deduplicated.",
+ "success": "Two actual native local inference runs via production serve, exact required output receipts, source unchanged, independent pandas parse and aggregate checks for every output field, archive exact, both output hashes identical. Report actual failures and denominators.",
+ "compared": "Two independent replays, same prespecified task; not a cross-model comparison or official PLE score."
+}
