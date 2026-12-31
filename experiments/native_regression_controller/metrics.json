@@ -1,0 +1,178 @@
+{
+  "component": {
+    "independent_checks": 965,
+    "js_independent_held_error": {
+      "held_rows": 312,
+      "mean_mae": 17.64714832045181,
+      "mean_rmse": 20.284019233770522,
+      "selected_mae": 10.262553212538236,
+      "selected_rmse": 12.05444816130371
+    },
+    "prior_pdf_zip_bytes_identical": true
+  },
+  "conditions": [
+    {
+      "actual_model_calls": 3,
+      "actual_receipt_roundtrip_ids": 2,
+      "artifact_sha256": {
+        "regression-audit.json": "71353ec213e2d0c1f91b5a156616c1f6779b71e74a076e50739e6445227b9431",
+        "regression-predictions.csv": "c4cecaadd3ab661610483bfe5eb5db8b69c1aedcc2c27195098e48e7efaaa52d",
+        "regression-results.zip": "c4866414fb3c606103c423993a2eaa2d96ea7507f8c72869e77ad5ca34a5da87"
+      },
+      "cached_prompt_tokens": 3232,
+      "complete": true,
+      "completion_tokens": 435,
+      "independent_verification": {
+        "archive_verified": true,
+        "audit": {
+          "chosen": "linear_log_age",
+          "mean_test": {
+            "mae_mpa": 17.64714832,
+            "rmse_mpa": 20.284019234
+          },
+          "rows": 1030,
+          "scope": "Historical age-only regression; no concrete design, causal claim or certification.",
+          "selected_test": {
+            "mae_mpa": 10.262553213,
+            "rmse_mpa": 12.054448161
+          },
+          "source_sha256": "ede5e08e2cc0456d52009f711266be743484d72860bbeb0db85757b9288a1808",
+          "source_url": "https://doi.org/10.24432/C5PK67",
+          "split_age_groups": {
+            "test": 3,
+            "train": 9,
+            "validation": 2
+          },
+          "split_rows": {
+            "test": 312,
+            "train": 271,
+            "validation": 447
+          },
+          "validation": {
+            "linear_age": {
+              "mae_mpa": 13.121765764,
+              "rmse_mpa": 16.110094881
+            },
+            "linear_log_age": {
+              "mae_mpa": 12.42628065,
+              "rmse_mpa": 15.558826601
+            },
+            "mean": {
+              "mae_mpa": 13.720055642,
+              "rmse_mpa": 16.545979769
+            },
+            "quadratic_log_age": {
+              "mae_mpa": 12.866240149,
+              "rmse_mpa": 15.743964246
+            }
+          }
+        },
+        "checks_passed": 969,
+        "checks_total": 969,
+        "held_predictions": 312
+      },
+      "prompt_tokens": 5606,
+      "read_operations": 9,
+      "source_unchanged": true,
+      "task_elapsed_sec": 160.1969079039991,
+      "tool_call_count": 2,
+      "trial": "native-primary",
+      "write_operations": 3
+    },
+    {
+      "actual_model_calls": 3,
+      "actual_receipt_roundtrip_ids": 2,
+      "artifact_sha256": {
+        "regression-audit.json": "71353ec213e2d0c1f91b5a156616c1f6779b71e74a076e50739e6445227b9431",
+        "regression-predictions.csv": "c4cecaadd3ab661610483bfe5eb5db8b69c1aedcc2c27195098e48e7efaaa52d",
+        "regression-results.zip": "c4866414fb3c606103c423993a2eaa2d96ea7507f8c72869e77ad5ca34a5da87"
+      },
+      "cached_prompt_tokens": 3234,
+      "complete": true,
+      "completion_tokens": 477,
+      "independent_verification": {
+        "archive_verified": true,
+        "audit": {
+          "chosen": "linear_log_age",
+          "mean_test": {
+            "mae_mpa": 17.64714832,
+            "rmse_mpa": 20.284019234
+          },
+          "rows": 1030,
+          "scope": "Historical age-only regression; no concrete design, causal claim or certification.",
+          "selected_test": {
+            "mae_mpa": 10.262553213,
+            "rmse_mpa": 12.054448161
+          },
+          "source_sha256": "ede5e08e2cc0456d52009f711266be743484d72860bbeb0db85757b9288a1808",
+          "source_url": "https://doi.org/10.24432/C5PK67",
+          "split_age_groups": {
+            "test": 3,
+            "train": 9,
+            "validation": 2
+          },
+          "split_rows": {
+            "test": 312,
+            "train": 271,
+            "validation": 447
+          },
+          "validation": {
+            "linear_age": {
+              "mae_mpa": 13.121765764,
+              "rmse_mpa": 16.110094881
+            },
+            "linear_log_age": {
+              "mae_mpa": 12.42628065,
+              "rmse_mpa": 15.558826601
+            },
+            "mean": {
+              "mae_mpa": 13.720055642,
+              "rmse_mpa": 16.545979769
+            },
+            "quadratic_log_age": {
+              "mae_mpa": 12.866240149,
+              "rmse_mpa": 15.743964246
+            }
+          }
+        },
+        "checks_passed": 969,
+        "checks_total": 969,
+        "held_predictions": 312
+      },
+      "prompt_tokens": 5611,
+      "read_operations": 9,
+      "source_unchanged": true,
+      "task_elapsed_sec": 167.12689074999798,
+      "tool_call_count": 2,
+      "trial": "native-replay",
+      "write_operations": 3
+    }
+  ],
+  "experiment": "EXP027",
+  "limitations": [
+    "Only fourteen age groups total, two validation and three test groups; no uncertainty for new conditions.",
+    "Age alone omits composition; no engineering prediction or safety use.",
+    "Same-task replay is not independent dataset replication.",
+    "No official PLE developer artifacts or scores."
+  ],
+  "model": {
+    "id": "Qwen/Qwen3-4B-GGUF",
+    "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+    "runtime": "llama.cpp b13852 CPU",
+    "runtime_archive_sha256": "62927c0cfcea705df8f2186c2ccf180957b825a90ab811f158c3c24f7a341894",
+    "weights_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+  },
+  "official_score": null,
+  "protocol_sha256": "ac3cc4b30f3a97b1de47ae916e88919be69fa396d490d056d23dea3a661d6223",
+  "rmse_reduction_percent": 40.571698232299156,
+  "same_task_replay_byte_identical": true,
+  "scope": "Actual local model orchestration, real measured historical data, group-disjoint classical regression; reused corpus, not official PLE, no design advice.",
+  "source": {
+    "archive_sha256": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7",
+    "archive_url": "https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip",
+    "license": "CC BY 4.0",
+    "rows": 1030,
+    "source_redistributed": false,
+    "url": "https://doi.org/10.24432/C5PK67"
+  }
+}
