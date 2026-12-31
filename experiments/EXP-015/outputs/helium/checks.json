@@ -1,0 +1,29 @@
+{
+  "raw_sha256": "760794544cb35814ca3fdd2b17dc533fb60356fab52edba612f130b45a0cf1d5",
+  "expected_fields": 104,
+  "strict_json": false,
+  "strict_schema": false,
+  "parse_error": "Extra data: line 2 column 1 (char 727)",
+  "recovery_candidates": 2,
+  "recovered": true,
+  "content_fields_correct": 104,
+  "discrepancies": [],
+  "strict_pass": false,
+  "recovered_pass": true,
+  "sector_residuals": [
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "report_sha256": "decfaa5df88335e063a53cfaedcda8ecdf7a0cba03867a48c518beb6e43d0519"
+}
