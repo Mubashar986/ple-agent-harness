@@ -1,0 +1,62 @@
+{
+  "experiment": "EXP-020",
+  "source": {
+    "name": "NIST Additive Manufacturing Test Artifact, nominal experimental CAD, not measured physical part",
+    "url": "https://www.nist.gov/el/intelligent-systems-division-73500/production-systems-group/nist-additive-manufacturing-test",
+    "license": "US public domain per NIST",
+    "zip_sha256": "ee18b7ff5051614d58eca15fa1aafccbdde493648b52bb3e22cca39d7cf77c37",
+    "step_sha256": "74e88ac8e49031a8708bf201447b9a2f68223afae807d38614b9938cc967f97e"
+  },
+  "model": "Gemini 4 Hydrogen",
+  "actual_inference_responses": 1,
+  "model_ui_seconds": 21.3,
+  "mode": "Free AI Studio, High, no API key selected, provider tools off, manual code relay; not native API",
+  "cadquery_version": "2.7.0",
+  "model_code_chars": 7520,
+  "model_code_fnv1a": "a2d6f7d4",
+  "model_code_sha256": "573e807db4ec0a362ed2df9c6b6cbc77433cbe4480d505d0fcf75d3e933d22fd",
+  "task_count": 1,
+  "first_pass_exact": true,
+  "checks_passed": 52,
+  "checks_total": 52,
+  "original_nominal_volume_mm3": 100987.06165183424,
+  "sum_partition_volume_mm3": 100987.06165182641,
+  "volume_residual_mm3": -7.828930392861366e-09,
+  "parts": {
+    "NE": {
+      "volume_mm3": 25339.095657047088,
+      "missing_mm3": 0,
+      "extra_mm3": 0,
+      "solid_count": 1
+    },
+    "NW": {
+      "volume_mm3": 27244.77468069182,
+      "missing_mm3": 1.9463186617940664e-09,
+      "extra_mm3": 3.637978807091713e-12,
+      "solid_count": 1
+    },
+    "SE": {
+      "volume_mm3": 25564.09565704389,
+      "missing_mm3": 2.950400812551379e-09,
+      "extra_mm3": 0,
+      "solid_count": 1
+    },
+    "SW": {
+      "volume_mm3": 22839.09565704362,
+      "missing_mm3": 3.234163159504533e-09,
+      "extra_mm3": 0,
+      "solid_count": 1
+    }
+  },
+  "replay_geometry_metrics_identical": true,
+  "replay_report_bytes_identical": true,
+  "replay_step_bytes_identical": false,
+  "limitations": [
+    "one actual CAD source and one task, not 52 independent tasks or PLE score",
+    "CAD nominal geometry, not measured material or fabrication",
+    "independent verifier uses separate logic but same OCCT kernel",
+    "same-coordinate partition not new design or full from-drawing reconstruction",
+    "reduced environment plus timeout not arbitrary-code sandbox",
+    "no structural/manufacturing certification, no paid model or native API integration"
+  ]
+}
