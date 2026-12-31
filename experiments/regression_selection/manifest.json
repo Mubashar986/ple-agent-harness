@@ -1,0 +1,17 @@
+{
+  "rows": 9568,
+  "columns": [
+    "AT",
+    "V",
+    "AP",
+    "RH",
+    "PE"
+  ],
+  "split_counts": {
+    "train": 5648,
+    "test": 1970,
+    "validation": 1950
+  },
+  "distinct_predictor_tuples": 9527,
+  "data_sha256": "7c2d7538bedd8b6be9843c5495694f85a1779f194b5ed8fff1d55aa17f2cad5f"
+}

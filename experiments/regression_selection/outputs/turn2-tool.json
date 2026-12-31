@@ -1,0 +1,58 @@
+[
+  {
+    "action": {
+      "tool": "fit_candidate",
+      "args": {
+        "method": "mean"
+      }
+    },
+    "result": {
+      "method": "mean",
+      "validation_rows": 1950,
+      "mae_mw": 14.805632,
+      "rmse_mw": 17.019448
+    }
+  },
+  {
+    "action": {
+      "tool": "fit_candidate",
+      "args": {
+        "method": "ols"
+      }
+    },
+    "result": {
+      "method": "ols",
+      "validation_rows": 1950,
+      "mae_mw": 3.563442,
+      "rmse_mw": 4.398062
+    }
+  },
+  {
+    "action": {
+      "tool": "fit_candidate",
+      "args": {
+        "method": "rf"
+      }
+    },
+    "result": {
+      "method": "rf",
+      "validation_rows": 1950,
+      "mae_mw": 2.461529,
+      "rmse_mw": 3.289979
+    }
+  },
+  {
+    "action": {
+      "tool": "fit_candidate",
+      "args": {
+        "method": "hgb"
+      }
+    },
+    "result": {
+      "method": "hgb",
+      "validation_rows": 1950,
+      "mae_mw": 2.379425,
+      "rmse_mw": 3.157049
+    }
+  }
+]

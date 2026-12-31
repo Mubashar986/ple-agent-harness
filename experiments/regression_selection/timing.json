@@ -1,0 +1,1 @@
+{"model":"gemini-4-hydrogen","actual_model_responses":4,"ui_generation_seconds":[3.0,1.6,1.9,2.9],"real_regression_fits":6,"native_api":false,"manual_relay":true,"official_PLE":false,"llm_training":false}

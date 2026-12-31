@@ -1,0 +1,30 @@
+[
+  {
+    "action": {
+      "tool": "inspect",
+      "args": {}
+    },
+    "result": {
+      "rows": 9568,
+      "split_counts": {
+        "train": 5648,
+        "test": 1970,
+        "validation": 1950
+      },
+      "features": [
+        "AT",
+        "V",
+        "AP",
+        "RH"
+      ],
+      "target": "PE (MW)",
+      "methods": [
+        "mean",
+        "ols",
+        "rf",
+        "hgb"
+      ],
+      "selection": "lowest validation RMSE, lexical tie"
+    }
+  }
+]

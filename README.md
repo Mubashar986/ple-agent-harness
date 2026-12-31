@@ -60,6 +60,10 @@ Second matched model, Gemini Helium, achieved the same verified 17/17 report wit
 
 UCI Condition monitoring of hydraulic systems, Helwig, Pignanelli & Schütze (DOI 10.24432/C5CW21, CC BY 4.0): 1,440 balanced real stable cycles across 48 matched condition strata, 9,590,400 real sensor samples from EPS1/FS1/TS1 processed by deterministic local tools. Hydrogen selected six actual tool operations over three live UI model responses; 18/18 report fields correct, verified 559-byte artifact byte-identical to independent oracle from original raw matrices. Manual UI relay, not native model API or official PLE. No training, prediction on new equipment, or causal claims. See `experiments/hydraulic_file_tools/` for source provenance, actual output and reproducible implementation. Raw source data and private lesson not published.
 
+## Held-out real engineering regression (EXP-013)
+
+UCI Combined Cycle Power Plant, Tüfekci & Kaya (2014), DOI 10.24432/C5002N CC BY 4.0, actual 9,568 observations, 5,648 train / 1,950 validation / 1,970 test grouped by predictor tuple. Hydrogen requested four actual local regression fits and selected HGB on validation before the locked test; HGB test RMSE 3.326006 MW vs training-mean baseline 17.147567 MW, 80.60% lower error on this split. Six genuine local estimator fits, four live LLM responses, 7/7 tool calls and 11/11 exact report fields; independent audit from recorded predictions. Manual relay, no LLM weight training, no future/other plant validation, not official PLE. Code and aggregate reports in `experiments/regression_selection/`; no raw data or prediction rows committed.
+
 ## Repository map
 - `experiments/real_energy/run_real.py` — actual real-data matched inference runner and bounded calculator.
 - `experiments/real_energy/summary.json` — measured aggregate results.

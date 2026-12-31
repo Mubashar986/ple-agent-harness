@@ -1,0 +1,19 @@
+{
+  "selected": "hgb",
+  "validation_rmse_mw": {
+    "mean": 17.019448,
+    "ols": 4.398062,
+    "rf": 3.289979,
+    "hgb": 3.157049
+  },
+  "test_rows": 1970,
+  "selected_test": {
+    "mae_mw": 2.382094,
+    "rmse_mw": 3.326006
+  },
+  "mean_test": {
+    "mae_mw": 14.887399,
+    "rmse_mw": 17.147567
+  },
+  "selection_sha256": "c08180f23e688ac28eb63be95b80a5a550d92bd86ad30bcba188079c7eaf9d06"
+}

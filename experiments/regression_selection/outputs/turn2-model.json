@@ -1,0 +1,1 @@
+[{"tool":"fit_candidate","args":{"method":"mean"}},{"tool":"fit_candidate","args":{"method":"ols"}},{"tool":"fit_candidate","args":{"method":"rf"}},{"tool":"fit_candidate","args":{"method":"hgb"}}]

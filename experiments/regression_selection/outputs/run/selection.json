@@ -1,0 +1,29 @@
+{
+  "chosen": "hgb",
+  "validation_results": {
+    "mean": {
+      "method": "mean",
+      "validation_rows": 1950,
+      "mae_mw": 14.805632,
+      "rmse_mw": 17.019448
+    },
+    "ols": {
+      "method": "ols",
+      "validation_rows": 1950,
+      "mae_mw": 3.563442,
+      "rmse_mw": 4.398062
+    },
+    "rf": {
+      "method": "rf",
+      "validation_rows": 1950,
+      "mae_mw": 2.461529,
+      "rmse_mw": 3.289979
+    },
+    "hgb": {
+      "method": "hgb",
+      "validation_rows": 1950,
+      "mae_mw": 2.379425,
+      "rmse_mw": 3.157049
+    }
+  }
+}
