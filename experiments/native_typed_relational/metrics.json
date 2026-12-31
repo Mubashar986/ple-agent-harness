@@ -1,0 +1,204 @@
+{
+  "experiment": "EXP038",
+  "primary_complete": 1,
+  "primary_total": 2,
+  "runs": [
+    {
+      "actual_model_plans": [
+        {
+          "join": "full",
+          "keys": [
+            "country_id",
+            "year"
+          ],
+          "metadata_join": "left"
+        }
+      ],
+      "actual_semantic_check": {
+        "actual_rows": 567,
+        "actual_status_counts": {
+          "both": 288,
+          "left_only": 159,
+          "right_only": 120
+        },
+        "complete": true,
+        "duplicate_keys": 0,
+        "examples": [],
+        "expected_cells": 2268,
+        "expected_keys": 567,
+        "expected_status_counts": {
+          "both": 288,
+          "left_only": 159,
+          "right_only": 120
+        },
+        "mismatch_count": 0,
+        "missing_by_status": {},
+        "missing_keys": 0,
+        "ordered": true,
+        "unexpected_keys": 0,
+        "verified_cells": 2268
+      },
+      "advertised_tools": [
+        "read_text",
+        "csv_aggregate",
+        "zip_verified",
+        "typed_relational_verified"
+      ],
+      "complete": true,
+      "completion_tokens_observed": 94,
+      "controller_packaged": true,
+      "coverage_contract": false,
+      "dataset": "control",
+      "deterministic_inventory": true,
+      "first_request_bytes": 5121,
+      "handoff_paths_present": true,
+      "hashes": {
+        "audit.json": "e9ff32ceea9f1daec3ab1fbd6303681c636a0a280df8442bb59241b7e50f5ba9",
+        "measurements.csv": "1b9c75c6bc4e9a90b23e01fd8f2df7d45ab2afd736a9001cfd44a117b8a4265c",
+        "results.zip": "abe4b601d7259eb25ae9d2f24251101e0be6a348ecefbe55667d82c527a2354c"
+      },
+      "prompt_tokens_observed": 1155,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "read_operations": 13,
+      "run": "control",
+      "source_unchanged": true,
+      "task_elapsed_sec": 60.758427865002886,
+      "tool_calls": 1,
+      "variant": "adaptive",
+      "verifier_exit": 0,
+      "write_operations": 3
+    },
+    {
+      "actual_model_plans": [
+        {
+          "join": "left",
+          "keys": [
+            "country_id",
+            "year"
+          ],
+          "metadata_join": "left"
+        }
+      ],
+      "actual_semantic_check": {
+        "actual_rows": 447,
+        "actual_status_counts": {
+          "both": 447
+        },
+        "complete": false,
+        "duplicate_keys": 0,
+        "examples": [],
+        "expected_cells": 2580,
+        "expected_keys": 645,
+        "expected_status_counts": {
+          "both": 447,
+          "right_only": 198
+        },
+        "mismatch_count": 0,
+        "missing_by_status": {
+          "right_only": 198
+        },
+        "missing_keys": 198,
+        "ordered": true,
+        "unexpected_keys": 0,
+        "verified_cells": 1788
+      },
+      "advertised_tools": [
+        "read_text",
+        "csv_aggregate",
+        "zip_verified",
+        "typed_relational_verified"
+      ],
+      "complete": false,
+      "completion_tokens_observed": 94,
+      "controller_packaged": true,
+      "coverage_contract": false,
+      "dataset": "holdout",
+      "deterministic_inventory": true,
+      "first_request_bytes": 5090,
+      "handoff_paths_present": true,
+      "hashes": {
+        "audit.json": "f81edb36fac05501d203c4870c7e3e343c17225be21662a25fc7386bb0ea4ad7",
+        "measurements.csv": "3a856482e58c743b61befb0800f0660c2f9bd3bdf2d2f04b6528756db3cc8cb1",
+        "results.zip": "aa275d8b608c4726ddb93b3235596f29a054b4c8f0c465b3e6808480c39e7fdd"
+      },
+      "prompt_tokens_observed": 1153,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "read_operations": 13,
+      "run": "holdout",
+      "source_unchanged": true,
+      "task_elapsed_sec": 57.686754397000186,
+      "tool_calls": 1,
+      "variant": "adaptive",
+      "verifier_exit": 1,
+      "write_operations": 3
+    },
+    {
+      "actual_model_plans": [
+        {
+          "join": "full",
+          "keys": [
+            "country_id",
+            "year"
+          ],
+          "metadata_join": "left"
+        }
+      ],
+      "actual_semantic_check": {
+        "actual_rows": 645,
+        "actual_status_counts": {
+          "both": 447,
+          "right_only": 198
+        },
+        "complete": true,
+        "duplicate_keys": 0,
+        "examples": [],
+        "expected_cells": 2580,
+        "expected_keys": 645,
+        "expected_status_counts": {
+          "both": 447,
+          "right_only": 198
+        },
+        "mismatch_count": 0,
+        "missing_by_status": {},
+        "missing_keys": 0,
+        "ordered": true,
+        "unexpected_keys": 0,
+        "verified_cells": 2580
+      },
+      "advertised_tools": [
+        "read_text",
+        "csv_aggregate",
+        "zip_verified",
+        "typed_relational_verified"
+      ],
+      "complete": true,
+      "completion_tokens_observed": 94,
+      "controller_packaged": true,
+      "coverage_contract": true,
+      "dataset": "holdout",
+      "deterministic_inventory": true,
+      "first_request_bytes": 5120,
+      "handoff_paths_present": true,
+      "hashes": {
+        "audit.json": "b2a8b24ec9dad956606692373b838d9ee510efce7e127e30c437690b5d2efb73",
+        "measurements.csv": "7b66910c83eeed4ee181177b72978a43af86deb19e0812ab17ba33d1dcab3a38",
+        "results.zip": "2b41fdc6c3435e36c2da183c72f337e9637e5650a51a83c6b66b74c15cf40389"
+      },
+      "prompt_tokens_observed": 1159,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "read_operations": 13,
+      "run": "holdout-coverage",
+      "source_unchanged": true,
+      "task_elapsed_sec": 79.68962629098678,
+      "tool_calls": 1,
+      "variant": "adaptive",
+      "verifier_exit": 0,
+      "write_operations": 3
+    }
+  ],
+  "scope": "Actual native Qwen3-4B inference on two prior real WDI snapshots; primary integration, supplemental explicitly changed contract. Not official PLE or fresh domain test.",
+  "supplemental_complete": true
+}

@@ -26,6 +26,7 @@ from historical_reconciliation import reconcile
 from measurement_audit import audit_measurements
 from hourly_profile import profile_counts
 from annual_workbook import aggregate_sources, render_annual_workbook
+from typed_relational import build as build_relational
 
 MODEL=os.environ.get("MODEL_NAME","")
 BASE=os.environ.get("OPENAI_BASE_URL") or os.environ.get("MODEL_BASE_URL","")
@@ -36,6 +37,7 @@ PROVIDER_TIMEOUT=int(os.getenv("HARNESS_PROVIDER_TIMEOUT","90"))
 ANNUAL_BUILDER=os.getenv("HARNESS_ANNUAL_WORKBOOK_BUILDER","")
 ANNUAL_NODE=os.getenv("HARNESS_ANNUAL_NODE_BIN","")
 ANNUAL_ENABLED=bool(ANNUAL_BUILDER and ANNUAL_NODE)
+RELATIONAL_ENABLED=os.getenv("HARNESS_TYPED_RELATIONAL")=="1"
 MAX_TOOL_BYTES=100_000
 MAX_ROWS=100_000
 MAX_ARCHIVE_BYTES=8_000_000
@@ -76,6 +78,9 @@ TOOLS=[
 if ANNUAL_ENABLED:
     TOOLS.append(schema("annual_workbook_verified","Historical annual concentration workbook: explicitly named emissions_YYYY.csv files with CO,NOX; native XLSX and JSON audit; source-bound mean, research only. sources array of exact relative filenames.",{"sources":{**STRINGS,"maxItems":12},"workbook_path":S,"report_path":S,"source_url":S},["sources","workbook_path","report_path","source_url"]))
 
+if RELATIONAL_ENABLED:
+    TOOLS.append(schema("typed_relational_verified","Historical relational measurement join. Three exact named CSV sources: left and right (country_id,year,value), metadata (country_id,region). Choose join type preserving requested coverage; keys must be country_id and year. Choose metadata inner/left. Writes CSV and audit JSON. No imputation.",{"left_path":S,"right_path":S,"metadata_path":S,"csv_path":S,"report_path":S,"source_url":S,"join":{"type":"string","enum":["inner","left","right","full"]},"keys":{**STRINGS,"maxItems":2},"metadata_join":{"type":"string","enum":["inner","left"]}},["left_path","right_path","metadata_path","csv_path","report_path","source_url","join","keys","metadata_join"]))
+
 def operator_tool_scope(value):
     """Optional deployment-level builtin restriction; task text cannot expand it."""
     if value is None:return None
@@ -108,6 +113,7 @@ def initial_tool_display(authorized, instruction, required):
         ("historical measurement completeness audit","measurement_audit_verified",{".csv",".json"}),
         ("tsplib","route_verified",{".csv",".json"}),
         ("historical hourly count profile","hourly_profile_verified",{".csv",".json",".svg"}),
+        ("historical relational measurement join","typed_relational_verified",{".csv",".json"}),
         ("historical annual concentration workbook","annual_workbook_verified",{".xlsx",".json"}),
     ]
     matches=[(name,types) for phrase,name,types in specialists if phrase in text and types<=suffixes]
@@ -339,7 +345,7 @@ class Runtime:
         if self.tool_calls>32:raise ValueError("tool call budget exceeded")
         if self.session.cancelled.is_set():raise ValueError("task cancelled")
         required=declared_outputs(self.session.instruction,self.session.workdir)
-        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"zip_verified":("path",)}
+        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
         if required is not None and name in outputs_by_tool:
             for key in outputs_by_tool[name]:
                 if bounded_path(self.session.workdir,args[key]) not in required:raise ValueError("output not in declared contract")
@@ -503,6 +509,34 @@ class Runtime:
                 self.record_verified(p,digest)
                 outputs.append({"path":p,"size":len(got),"sha256":digest})
             return {"status":"verified_hourly_profile_bytes","outputs":outputs,"metrics":summary}
+        if name=="typed_relational_verified" and RELATIONAL_ENABLED:
+            fields=["left_path","right_path","metadata_path","csv_path","report_path","source_url","join","keys","metadata_join"]
+            if type(args) is not dict or set(args)!=set(fields):raise ValueError("exact typed relational fields required")
+            if any(type(args[k]) is not str for k in fields if k!="keys") or type(args["keys"]) is not list:raise ValueError("invalid plan types")
+            paths=[bounded_path(self.session.workdir,args[k]) for k in fields[:5]]
+            if required is None or len(set(paths))!=5 or not all(explicitly_named(self.session.instruction,p,self.session.workdir) for p in paths):raise ValueError("explicit distinct source and output contract required")
+            if not all(p.endswith(".csv") for p in paths[:4]) or not paths[4].endswith(".json") or set(paths[:3])&required:raise ValueError("source/output contract mismatch")
+            if "historical relational measurement join" not in self.session.instruction.lower() or not args["source_url"] or args["source_url"] not in self.session.instruction:raise ValueError("scope or provenance not authorized")
+            raws=[]
+            for p in paths[:3]:
+                if self.session.cancelled.is_set():raise ValueError("task cancelled")
+                raws.append(await self.session.read_file(p))
+            raw,audit,metrics=await asyncio.to_thread(build_relational,*raws,args["join"],args["keys"],args["metadata_join"],args["source_url"])
+            # Optional explicit invariant: reject an incomplete plan before writes,
+            # rather than silently replacing the model's selected topology.
+            coverage_lines=[x for x in self.session.instruction.splitlines() if x.startswith("Required key coverage:")]
+            if coverage_lines:
+                if coverage_lines!=["Required key coverage: union"]:raise ValueError("unsupported key coverage contract")
+                if metrics["output_rows"]!=metrics["actual_union"]:
+                    raise ValueError(f"key coverage contract failed: selected plan yields {metrics['output_rows']} rows, observed union is {metrics['actual_union']}; choose a plan retaining all observed keys")
+            outputs=[]
+            for p,b in zip(paths[3:],[raw,audit]):
+                if self.session.cancelled.is_set():raise ValueError("task cancelled")
+                await self.checked_write(p,b)
+                got=await self.session.read_file(p)
+                if got!=b:raise ValueError("relational artifact readback mismatch")
+                h=hashlib.sha256(got).hexdigest();self.record_verified(p,h);outputs.append({"path":p,"sha256":h,"size":len(got)})
+            return {"status":"verified_relational_artifact_bytes","outputs":outputs,"metrics":metrics,"semantic_validation":"independent source audit required"}
         if name=="annual_workbook_verified" and ANNUAL_ENABLED:
             sources=validate_manifest(args,["workbook_path","report_path","source_url"],"sources","sources_json",12)
             book=bounded_path(self.session.workdir,args["workbook_path"]);report=bounded_path(self.session.workdir,args["report_path"])
