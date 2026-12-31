@@ -75,6 +75,43 @@ def operator_tool_scope(value):
         raise ValueError("invalid operator builtin tool scope")
     return frozenset(parsed)
 
+def initial_tool_display(authorized, instruction, required):
+    """Conservative display optimization, never grants or removes authority.
+
+    Unknown contracts, ambiguous formats or task MCP catalogs retain the full
+    menu. Rules use requested artifact types and explicit tool scope, not data
+    values or a per-experiment operator-selected pair.
+    """
+    if not required or any(t["function"]["name"].startswith("read_mcp_") for t in authorized):
+        return authorized
+    suffixes={posixpath.splitext(p)[1].lower() for p in required}
+    text=instruction.lower()
+    wanted={"read_text", "csv_aggregate"}
+    covered=set()
+    if ".zip" in suffixes:
+        wanted.add("zip_verified"); covered.add(".zip")
+    if ".pdf" in suffixes and "descriptive" in text and ("numeric" in text or "statistics" in text):
+        wanted.add("numeric_pdf_verified");covered.add(".pdf")
+    specialists=[
+        ("historical age-only regression","historical_regression_verified",{".csv",".json"}),
+        ("historical hourly/daily count reconciliation","historical_reconciliation_verified",{".csv",".json"}),
+        ("historical measurement completeness audit","measurement_audit_verified",{".csv",".json"}),
+        ("tsplib","route_verified",{".csv",".json"}),
+    ]
+    matches=[(name,types) for phrase,name,types in specialists if phrase in text and types<=suffixes]
+    if len(matches)>1:return authorized
+    if matches:
+        name,types=matches[0];wanted.add(name);covered|=types
+    leftover=suffixes-covered
+    if leftover and leftover<={".txt",".md",".json",".csv",".svg",".xml",".yaml",".yml"}:
+        wanted.add("write_verified");covered|=leftover
+    if suffixes!=covered:return authorized
+    # Never assume missing required specialized tools are authorized.
+    available={t["function"]["name"] for t in authorized}
+    if not (wanted-{"read_text","csv_aggregate"})<=available:return authorized
+    result=[t for t in authorized if t["function"]["name"] in wanted]
+    return result or authorized
+
 def bounded_path(workdir,path):
     if not isinstance(path,str) or not path or "\x00" in path or "\\" in path:
         raise ValueError("invalid path")
@@ -489,7 +526,11 @@ async def solve(session):
     except (ValueError,TypeError):return "INCOMPLETE: invalid declared-output contract."
     runtime=Runtime(session)
     artifact_only=required is not None and session.instruction.splitlines().count("Final handoff: artifact inventory only")==1
-    tools=await runtime.tools()
+    authorized_tools=await runtime.tools()
+    adaptive=os.getenv("HARNESS_ADAPTIVE_DISPLAY")=="1"
+    tools=initial_tool_display(authorized_tools,session.instruction,required) if adaptive else authorized_tools
+    narrowed=len(tools)<len(authorized_tools)
+    if narrowed:await session.log(f"adaptive display={len(tools)}/{len(authorized_tools)}; authority unchanged")
     messages=[{"role":"system","content":SYSTEM},
               {"role":"user","content":session.instruction}]
     status="Model response not completed."
@@ -516,11 +557,15 @@ async def solve(session):
             file_requested=bool(re.search(FILE_REQUEST_RE,session.instruction,re.I))
             if file_requested and not output_verified(session.instruction,runtime.verified,session.workdir) and repairs<2 and turn+1<MAX_CALLS:
                 repairs+=1
+                if narrowed:
+                    tools=authorized_tools;narrowed=False
+                    await session.log("adaptive display fallback: incomplete no-call response; full authorized menu")
                 messages.append({"role":"assistant","content":status})
                 messages.append({"role":"user","content":"The required deliverable contract is not complete. Inspect the actual source headers with read_text if needed; recover only using allowed tools. Complete requested text via write_verified, numeric PDF via numeric_pdf_verified, and ZIP via zip_verified. Do not claim a write without its verified receipt."})
                 continue
             break
         messages.append({k:v for k,v in msg.items() if v is not None})
+        batch_error=False
         for call in calls:
             f=call["function"];name=f["name"]
             try:
@@ -528,8 +573,12 @@ async def solve(session):
                 result=await runtime.action(name,args)
             except (ValueError,KeyError,TypeError,taskbridge.TaskError,UnicodeError) as exc:
                 result={"error":str(exc)[:300]}
+            if "error" in result:batch_error=True
             messages.append({"role":"tool","tool_call_id":call["id"],"content":json.dumps(result,ensure_ascii=False)})
             await session.log(f"turn={turn+1} tool={name} {'error' if 'error' in result else 'returned'}")
+        if narrowed and batch_error:
+            tools=authorized_tools;narrowed=False
+            await session.log("adaptive display fallback: tool error; full authorized menu")
         if artifact_only and required<=set(runtime.verified) and not session.cancelled.is_set():
             current=await runtime.current_receipts()
             if required<=set(current) and not session.cancelled.is_set():

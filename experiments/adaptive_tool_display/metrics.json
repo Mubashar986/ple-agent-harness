@@ -1,0 +1,309 @@
+{
+  "all_verified_outputs_identical": true,
+  "experiment": "EXP032",
+  "first_requests_matched_except_tools": true,
+  "groups": {
+    "adaptive": {
+      "cached_prompt_tokens_mean": 961,
+      "completion_tokens_observed_mean": 116,
+      "first_request_bytes_mean": 4167,
+      "prompt_tokens_observed_mean": 2458,
+      "provider_attempts_mean": 2,
+      "runs": 2,
+      "task_elapsed_sec_mean": 69.90392712399625,
+      "uncached_prompt_tokens_mean": 1497,
+      "verified": 2
+    },
+    "full": {
+      "cached_prompt_tokens_mean": 1599,
+      "completion_tokens_observed_mean": 116,
+      "first_request_bytes_mean": 6753,
+      "prompt_tokens_observed_mean": 3733,
+      "provider_attempts_mean": 2,
+      "runs": 2,
+      "task_elapsed_sec_mean": 107.68182512051135,
+      "uncached_prompt_tokens_mean": 2134,
+      "verified": 2
+    }
+  },
+  "order": [
+    "01-full",
+    "02-adaptive",
+    "03-adaptive",
+    "04-full"
+  ],
+  "reductions_descriptive_not_significance": {
+    "first_request_bytes_percent": 38.294091514882275,
+    "prompt_tokens_observed_percent": 34.1548352531476,
+    "task_elapsed_sec_percent": 35.082891615401415,
+    "uncached_prompt_tokens_percent": 29.850046860356137
+  },
+  "runs": [
+    {
+      "advertised_tools": [
+        "read_text",
+        "csv_aggregate",
+        "write_verified",
+        "numeric_pdf_verified",
+        "route_verified",
+        "historical_regression_verified",
+        "historical_reconciliation_verified",
+        "measurement_audit_verified",
+        "zip_verified"
+      ],
+      "cached_prompt_tokens": 1599,
+      "complete": true,
+      "completion_tokens_observed": 116,
+      "fallback_events": [],
+      "first_request_bytes": 6753,
+      "hashes": {
+        "slump-deliverables.zip": "54544167ef0941f3530542a29ded03c3277a0a573aa4de1c23683aa461158f83",
+        "slump-report.pdf": "febb39a11fee664a4c56f71fbc5c9b722d40b6e39b5f5bb736e24f5ad6d45d5a"
+      },
+      "menus": [
+        [
+          "read_text",
+          "csv_aggregate",
+          "write_verified",
+          "numeric_pdf_verified",
+          "route_verified",
+          "historical_regression_verified",
+          "historical_reconciliation_verified",
+          "measurement_audit_verified",
+          "zip_verified"
+        ],
+        [
+          "read_text",
+          "csv_aggregate",
+          "write_verified",
+          "numeric_pdf_verified",
+          "route_verified",
+          "historical_regression_verified",
+          "historical_reconciliation_verified",
+          "measurement_audit_verified",
+          "zip_verified"
+        ]
+      ],
+      "per_call_usage": [
+        {
+          "cached": 0,
+          "completion": 81,
+          "elapsed_sec": 54.579078922004555,
+          "prompt": 1603
+        },
+        {
+          "cached": 1599,
+          "completion": 35,
+          "elapsed_sec": 27.773910055999295,
+          "prompt": 2130
+        }
+      ],
+      "prompt_tokens_observed": 3733,
+      "provider_attempts": 2,
+      "provider_responses": 2,
+      "read_operations": 6,
+      "run": "01-full",
+      "source_unchanged": true,
+      "task_elapsed_sec": 82.48628058501345,
+      "tool_calls": 2,
+      "unadvertised_calls": [],
+      "uncached_prompt_tokens": 2134,
+      "usage_returned_responses": 2,
+      "variant": "full",
+      "verifier_exit": 0,
+      "write_operations": 2
+    },
+    {
+      "advertised_tools": [
+        "read_text",
+        "csv_aggregate",
+        "numeric_pdf_verified",
+        "zip_verified"
+      ],
+      "cached_prompt_tokens": 961,
+      "complete": true,
+      "completion_tokens_observed": 116,
+      "fallback_events": [],
+      "first_request_bytes": 4167,
+      "hashes": {
+        "slump-deliverables.zip": "54544167ef0941f3530542a29ded03c3277a0a573aa4de1c23683aa461158f83",
+        "slump-report.pdf": "febb39a11fee664a4c56f71fbc5c9b722d40b6e39b5f5bb736e24f5ad6d45d5a"
+      },
+      "menus": [
+        [
+          "read_text",
+          "csv_aggregate",
+          "numeric_pdf_verified",
+          "zip_verified"
+        ],
+        [
+          "read_text",
+          "csv_aggregate",
+          "numeric_pdf_verified",
+          "zip_verified"
+        ]
+      ],
+      "per_call_usage": [
+        {
+          "cached": 0,
+          "completion": 81,
+          "elapsed_sec": 44.969263560997206,
+          "prompt": 965
+        },
+        {
+          "cached": 961,
+          "completion": 35,
+          "elapsed_sec": 27.37564071798988,
+          "prompt": 1493
+        }
+      ],
+      "prompt_tokens_observed": 2458,
+      "provider_attempts": 2,
+      "provider_responses": 2,
+      "read_operations": 6,
+      "run": "02-adaptive",
+      "source_unchanged": true,
+      "task_elapsed_sec": 72.61465475599107,
+      "tool_calls": 2,
+      "unadvertised_calls": [],
+      "uncached_prompt_tokens": 1497,
+      "usage_returned_responses": 2,
+      "variant": "adaptive",
+      "verifier_exit": 0,
+      "write_operations": 2
+    },
+    {
+      "advertised_tools": [
+        "read_text",
+        "csv_aggregate",
+        "numeric_pdf_verified",
+        "zip_verified"
+      ],
+      "cached_prompt_tokens": 961,
+      "complete": true,
+      "completion_tokens_observed": 116,
+      "fallback_events": [],
+      "first_request_bytes": 4167,
+      "hashes": {
+        "slump-deliverables.zip": "54544167ef0941f3530542a29ded03c3277a0a573aa4de1c23683aa461158f83",
+        "slump-report.pdf": "febb39a11fee664a4c56f71fbc5c9b722d40b6e39b5f5bb736e24f5ad6d45d5a"
+      },
+      "menus": [
+        [
+          "read_text",
+          "csv_aggregate",
+          "numeric_pdf_verified",
+          "zip_verified"
+        ],
+        [
+          "read_text",
+          "csv_aggregate",
+          "numeric_pdf_verified",
+          "zip_verified"
+        ]
+      ],
+      "per_call_usage": [
+        {
+          "cached": 0,
+          "completion": 81,
+          "elapsed_sec": 38.437227500995505,
+          "prompt": 965
+        },
+        {
+          "cached": 961,
+          "completion": 35,
+          "elapsed_sec": 28.51168456900632,
+          "prompt": 1493
+        }
+      ],
+      "prompt_tokens_observed": 2458,
+      "provider_attempts": 2,
+      "provider_responses": 2,
+      "read_operations": 6,
+      "run": "03-adaptive",
+      "source_unchanged": true,
+      "task_elapsed_sec": 67.19319949200144,
+      "tool_calls": 2,
+      "unadvertised_calls": [],
+      "uncached_prompt_tokens": 1497,
+      "usage_returned_responses": 2,
+      "variant": "adaptive",
+      "verifier_exit": 0,
+      "write_operations": 2
+    },
+    {
+      "advertised_tools": [
+        "read_text",
+        "csv_aggregate",
+        "write_verified",
+        "numeric_pdf_verified",
+        "route_verified",
+        "historical_regression_verified",
+        "historical_reconciliation_verified",
+        "measurement_audit_verified",
+        "zip_verified"
+      ],
+      "cached_prompt_tokens": 1599,
+      "complete": true,
+      "completion_tokens_observed": 116,
+      "fallback_events": [],
+      "first_request_bytes": 6753,
+      "hashes": {
+        "slump-deliverables.zip": "54544167ef0941f3530542a29ded03c3277a0a573aa4de1c23683aa461158f83",
+        "slump-report.pdf": "febb39a11fee664a4c56f71fbc5c9b722d40b6e39b5f5bb736e24f5ad6d45d5a"
+      },
+      "menus": [
+        [
+          "read_text",
+          "csv_aggregate",
+          "write_verified",
+          "numeric_pdf_verified",
+          "route_verified",
+          "historical_regression_verified",
+          "historical_reconciliation_verified",
+          "measurement_audit_verified",
+          "zip_verified"
+        ],
+        [
+          "read_text",
+          "csv_aggregate",
+          "write_verified",
+          "numeric_pdf_verified",
+          "route_verified",
+          "historical_regression_verified",
+          "historical_reconciliation_verified",
+          "measurement_audit_verified",
+          "zip_verified"
+        ]
+      ],
+      "per_call_usage": [
+        {
+          "cached": 0,
+          "completion": 81,
+          "elapsed_sec": 68.73221419099718,
+          "prompt": 1603
+        },
+        {
+          "cached": 1599,
+          "completion": 35,
+          "elapsed_sec": 63.70645991600759,
+          "prompt": 2130
+        }
+      ],
+      "prompt_tokens_observed": 3733,
+      "provider_attempts": 2,
+      "provider_responses": 2,
+      "read_operations": 6,
+      "run": "04-full",
+      "source_unchanged": true,
+      "task_elapsed_sec": 132.87736965600925,
+      "tool_calls": 2,
+      "unadvertised_calls": [],
+      "uncached_prompt_tokens": 2134,
+      "usage_returned_responses": 2,
+      "variant": "full",
+      "verifier_exit": 0,
+      "write_operations": 2
+    }
+  ]
+}

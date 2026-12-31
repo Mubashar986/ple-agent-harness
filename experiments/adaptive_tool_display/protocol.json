@@ -1,0 +1,10 @@
+{
+ "experiment":"EXP032","source":"https://doi.org/10.24432/C5FG7D","source_archive_sha256":"68d6a6813261bf8ecf79d8d7cc82b665bd5e9e6800c7705a16e671688c78e491",
+ "population":"All 103 original measurements, no filtering or imputation; exact decimal cells, header renaming only.",
+ "question":"Can output-contract-based schema advertisement reduce total cost without altering dispatch authority or verified deliverables?",
+ "order":["full","adaptive","adaptive","full"],
+ "same":"Qwen3-4B Q4_K_M, CPU 6 threads, 4096 context, 512 max output, temp 0, max calls 6, timeout 120 seconds, task deadline 420; fresh process each; same prompt and input bytes; no operator scope, no MCP servers on this task.",
+ "policy":"Initial advertised menu derived from declared output suffixes and generic scope keywords. Keep authorization unchanged. Full menu when uncertain/unsupported/MCP present; bounded full authorized fallback on no-call incomplete response or error. No forced failure, no oracle route.",
+ "criteria":"Independently verify all 309 source cells and 15 numeric summary fields, units via exact header names, source digest, PDF pages, disclaimer and exact ZIP member. Correct deliverables outrank cost. Count actual calls, full returned prompt/completion tokens, elapsed time, fallback, unknown/unadvertised calls; missing usage not zero. Preserve failures and do not discard attempts.",
+ "limits":"A new historical descriptive task, not official PLE. Single contract and model; no generalization, no physical design, no proof fallback if not naturally reached, no claim of MCP performance."
+}
