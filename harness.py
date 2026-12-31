@@ -20,6 +20,7 @@ from typing import Any
 
 import taskbridge
 from numeric_report import render_numeric_pdf, inspect_numeric_pdf
+from route_optimizer import make_route
 
 MODEL=os.environ.get("MODEL_NAME","")
 BASE=os.environ.get("OPENAI_BASE_URL") or os.environ.get("MODEL_BASE_URL","")
@@ -41,7 +42,7 @@ Do not work on weapons, targeting, harmful activities, unauthorized communicatio
 credentials or hidden data. If the task is unsafe or unsupported, stop and report it without technical details.
 Read actual sources, choose exact units, use the calculation tool for numerical aggregates, and produce requested
 artifact. For ZIP deliverables use zip_verified to package actual workspace files explicitly named in the task;
-Use numeric_pdf_verified for bounded descriptive numeric PDF reports; never write text to a binary extension. Do not invent knowledge, sources, tool results or completion. Only claim a file written if the tool's
+Use numeric_pdf_verified for bounded descriptive numeric PDF reports; use route_verified only for benign historical mathematical TSPLIB benchmark optimization. Never use it for physical navigation or targeting. Never write text to a binary extension. Do not invent knowledge, sources, tool results or completion. Only claim a file written if the tool's
 readback confirms its bytes. Never claim safety certification. End with a concise evidence-based summary."""
 
 def schema(name,description,properties,required):
@@ -54,6 +55,7 @@ TOOLS=[
  schema("csv_aggregate","Calculate one numeric CSV column's requested aggregates on actual rows. Optional exact row count is returned.",{"path":S,"column":S,"operation":{"type":"string","enum":sorted(ALLOWED_OPERATIONS)}},["path","column","operation"]),
  schema("write_verified","Write authorized task deliverable text and independently read back exact bytes.",{"path":S,"content":S},["path","content"]),
  schema("numeric_pdf_verified","Read explicitly authorized numeric CSV columns, compute count/mean/min/max/sample SD and render verified one-page descriptive PDF. No design or safety certification. columns is an array of exact header strings, not objects.",{"path":S,"source_path":S,"columns":{**STRINGS,"maxItems":6},"source_url":S},["path","source_path","columns","source_url"]),
+ schema("route_verified","Solve a bounded benign historical symmetric TSPLIB EUC_2D benchmark exactly, produce a native route CSV and audit JSON, verify their bytes. Not road travel or targeting.",{"source_path":S,"route_path":S,"report_path":S,"source_url":S},["source_path","route_path","report_path","source_url"]),
  schema("zip_verified","Package actual explicitly requested workspace member files into a ZIP. Verify member names, CRC and exact bytes via readback. members is an array of exact relative path strings, no renaming.",{"path":S,"members":{**STRINGS,"maxItems":MAX_ARCHIVE_MEMBERS}},["path","members"]),
 ]
 
@@ -262,6 +264,32 @@ class Runtime:
             h=hashlib.sha256(got).hexdigest()
             self.verified[path]=h
             return {"status":"verified_pdf_bytes","path":path,"size":len(got),"sha256":h,"source_sha256":digest,"statistics":stats,"extracted_fields_checked":checks,"semantic_validation":"descriptive calculations and byte integrity; not design or safety certification"}
+        if name=="route_verified":
+            validate(args,["source_path","route_path","report_path","source_url"])
+            paths=[bounded_path(self.session.workdir,args[k]) for k in ("source_path","route_path","report_path")]
+            source,route,report=paths
+            if len(set(paths))!=3 or not all(explicitly_named(self.session.instruction,p,self.session.workdir) for p in paths):
+                raise ValueError("route paths must be distinct and explicitly named")
+            if [posixpath.splitext(p)[1].lower() for p in paths]!=[".tsp",".csv",".json"]:
+                raise ValueError("require historical TSP source, route CSV, audit JSON")
+            if args["source_url"] not in self.session.instruction:
+                raise ValueError("source citation not authorized")
+            if not re.search(r"historical mathematical benchmark",self.session.instruction,re.I):
+                raise ValueError("route tool limited to explicitly authorized historical mathematical benchmark")
+            raw=await self.session.read_file(source)
+            csv_data,json_data,metrics=await asyncio.to_thread(make_route,raw,args["source_url"])
+            if self.session.cancelled.is_set():raise ValueError("task cancelled")
+            outputs=[]
+            for p,data in [(route,csv_data),(report,json_data)]:
+                if self.session.cancelled.is_set():raise ValueError("task cancelled")
+                await self.session.write_file(p,data)
+                got=await self.session.read_file(p)
+                if got!=data:raise ValueError("route output readback mismatch")
+                digest=hashlib.sha256(got).hexdigest()
+                self.verified[p]=digest
+                outputs.append({"path":p,"size":len(got),"sha256":digest})
+            return {"status":"verified_route_bytes","outputs":outputs,"metrics":metrics,
+                    "semantic_validation":"solver optimality and cycle checks; independent reference comparison separate"}
         if name=="zip_verified":
             members=validate_manifest(args,["path"],"members","members_json",MAX_ARCHIVE_MEMBERS)
             path=bounded_path(self.session.workdir,args["path"])

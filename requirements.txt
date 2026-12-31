@@ -1,3 +1,6 @@
 websockets==15.0.1
 reportlab==4.4.10
 pypdf==6.21.4
+
+scipy==1.17.0
+numpy==2.3.5

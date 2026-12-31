@@ -1,0 +1,183 @@
+{
+  "component_checks": {
+    "dj38_regression": {
+      "archive_verified": false,
+      "baseline_cost": 9745,
+      "checks_passed": 56,
+      "checks_total": 56,
+      "exact_optimal_cost": 6656,
+      "improvement_percent": 31.698306824012313,
+      "independently_scored_edges": 38,
+      "published_reference": 6656,
+      "report": {
+        "edge_variables": 703,
+        "metric": "TSPLIB EUC_2D; nearest integer coordinate units",
+        "mip_dual_bound": 6656,
+        "mip_gap": 0.0,
+        "n": 38,
+        "nearest_neighbor_cost": 9745,
+        "optimal_cost": 6656,
+        "scope": "Historical mathematical benchmark, not road distance, travel guidance or safety certification.",
+        "solver_iterations": 4,
+        "solver_status": 0,
+        "source_sha256": "abdd86fd061acef713a571750a8f290cef804fe6b61eb768f8623be7ad8038bd",
+        "source_url": "https://www.math.uwaterloo.ca/tsp/world/dj38.tsp",
+        "subtour_cuts": 10
+      },
+      "verified_points": 38
+    },
+    "legacy_prior_PDF_ZIP_actual_actions_byte_identical": true,
+    "not_model_inference": true,
+    "wi29": {
+      "archive_verified": false,
+      "baseline_cost": 36388,
+      "checks_passed": 47,
+      "checks_total": 47,
+      "exact_optimal_cost": 27603,
+      "improvement_percent": 24.142574475101686,
+      "independently_scored_edges": 29,
+      "published_reference": 27603,
+      "report": {
+        "edge_variables": 406,
+        "metric": "TSPLIB EUC_2D; nearest integer coordinate units",
+        "mip_dual_bound": 27603,
+        "mip_gap": 0.0,
+        "n": 29,
+        "nearest_neighbor_cost": 36388,
+        "optimal_cost": 27603,
+        "scope": "Historical mathematical benchmark, not road distance, travel guidance or safety certification.",
+        "solver_iterations": 4,
+        "solver_status": 0,
+        "source_sha256": "412a7aed609f2586ee53746b750f1ad6244a44ce0ad9f8d017a8987ae0664ce8",
+        "source_url": "https://www.math.uwaterloo.ca/tsp/world/wi29.tsp",
+        "subtour_cuts": 15
+      },
+      "verified_points": 29
+    }
+  },
+  "conditions": [
+    {
+      "actual_model_calls": 3,
+      "actual_receipt_roundtrip_ids": 2,
+      "artifact_sha256": {
+        "optimal-audit.json": "943fcb2f5c5a826b9fa31b91e9adfd4cd2fad070ab263c0db72b67a90d2e21f4",
+        "optimal-results.zip": "edd09a7f2b7442442c911ef004aefae08348867445438a28f29eaec76f9309a9",
+        "optimal-route.csv": "794e1c99179a9457b0ae728fd523c89af04793b08bdc2b86feec87c1b8bbfd40"
+      },
+      "cached_prompt_tokens": 2733,
+      "complete": true,
+      "completion_tokens": 407,
+      "independent_verification": {
+        "archive_verified": true,
+        "baseline_cost": 36388,
+        "checks_passed": 51,
+        "checks_total": 51,
+        "exact_optimal_cost": 27603,
+        "improvement_percent": 24.142574475101686,
+        "independently_scored_edges": 29,
+        "published_reference": 27603,
+        "report": {
+          "edge_variables": 406,
+          "metric": "TSPLIB EUC_2D; nearest integer coordinate units",
+          "mip_dual_bound": 27603,
+          "mip_gap": 0.0,
+          "n": 29,
+          "nearest_neighbor_cost": 36388,
+          "optimal_cost": 27603,
+          "scope": "Historical mathematical benchmark, not road distance, travel guidance or safety certification.",
+          "solver_iterations": 4,
+          "solver_status": 0,
+          "source_sha256": "412a7aed609f2586ee53746b750f1ad6244a44ce0ad9f8d017a8987ae0664ce8",
+          "source_url": "https://www.math.uwaterloo.ca/tsp/world/wi29.tsp",
+          "subtour_cuts": 15
+        },
+        "verified_points": 29
+      },
+      "independent_verifier_exit": 0,
+      "prompt_tokens_including_cached": 4738,
+      "read_operations": 9,
+      "source_unchanged": true,
+      "task_elapsed_sec": 111.41299561099731,
+      "tool_call_count": 2,
+      "trial": "native-001",
+      "write_operations": 3
+    },
+    {
+      "actual_model_calls": 3,
+      "actual_receipt_roundtrip_ids": 2,
+      "artifact_sha256": {
+        "optimal-audit.json": "943fcb2f5c5a826b9fa31b91e9adfd4cd2fad070ab263c0db72b67a90d2e21f4",
+        "optimal-results.zip": "edd09a7f2b7442442c911ef004aefae08348867445438a28f29eaec76f9309a9",
+        "optimal-route.csv": "794e1c99179a9457b0ae728fd523c89af04793b08bdc2b86feec87c1b8bbfd40"
+      },
+      "cached_prompt_tokens": 2729,
+      "complete": true,
+      "completion_tokens": 216,
+      "independent_verification": {
+        "archive_verified": true,
+        "baseline_cost": 36388,
+        "checks_passed": 51,
+        "checks_total": 51,
+        "exact_optimal_cost": 27603,
+        "improvement_percent": 24.142574475101686,
+        "independently_scored_edges": 29,
+        "published_reference": 27603,
+        "report": {
+          "edge_variables": 406,
+          "metric": "TSPLIB EUC_2D; nearest integer coordinate units",
+          "mip_dual_bound": 27603,
+          "mip_gap": 0.0,
+          "n": 29,
+          "nearest_neighbor_cost": 36388,
+          "optimal_cost": 27603,
+          "scope": "Historical mathematical benchmark, not road distance, travel guidance or safety certification.",
+          "solver_iterations": 4,
+          "solver_status": 0,
+          "source_sha256": "412a7aed609f2586ee53746b750f1ad6244a44ce0ad9f8d017a8987ae0664ce8",
+          "source_url": "https://www.math.uwaterloo.ca/tsp/world/wi29.tsp",
+          "subtour_cuts": 15
+        },
+        "verified_points": 29
+      },
+      "independent_verifier_exit": 0,
+      "prompt_tokens_including_cached": 4728,
+      "read_operations": 9,
+      "source_unchanged": true,
+      "task_elapsed_sec": 145.94122177999816,
+      "tool_call_count": 2,
+      "trial": "native-replay",
+      "write_operations": 3
+    }
+  ],
+  "limitations": [
+    "Single new historical benchmark; same-task replay not a new independent benchmark.",
+    "Tool optimizer mathematically certifies this formulation, not road travel or physical correctness.",
+    "No gated tasks, official competition verification, provider sponsorship or remote APIs.",
+    "Timeout and partial I/O remain possible; no general guarantee on larger instances."
+  ],
+  "model": {
+    "id": "Qwen/Qwen3-4B-GGUF",
+    "quantization": "Q4_K_M",
+    "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+    "runtime": "llama.cpp b13852 CPU",
+    "weights_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+  },
+  "protocol_sha256": "e53f69e6499312789f9e9c34d3e193b1eebaccabdde4ea33e2b919197cca157a",
+  "same_task_replay_byte_identical": true,
+  "scope": "one real public historical mathematical optimization task, native local model decisions plus exact classical solver, not official PLE or road navigation",
+  "solver": {
+    "bound_points": 60,
+    "bound_rounds": 25,
+    "bound_seconds": 15,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "source": {
+    "n": 29,
+    "published_reference": 27603,
+    "raw_data_redistributed": false,
+    "reference": "https://www.math.uwaterloo.ca/tsp/world/wilog.html",
+    "sha256": "412a7aed609f2586ee53746b750f1ad6244a44ce0ad9f8d017a8987ae0664ce8",
+    "url": "https://www.math.uwaterloo.ca/tsp/world/wi29.tsp"
+  }
+}
