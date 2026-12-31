@@ -95,3 +95,7 @@ One actual Gemini Hydrogen generation (51.0 s UI), schema only. On the real NIST
 ## EXP-022: Real geographic exact optimization
 
 Gemini Hydrogen produced an executable solver, first pass failed on the original source missing EOF. A localized parser repair produced two real route artifacts: nearest-neighbor 9,745 vs optimum 6,656 (31.70% reduction), same as independently published Concorde optimum. Independent 97/97 checks, 4 MILP solves, 10 cuts, zero gap, reproducible. [Code and verification](experiments/real_geographic_optimization/). One development task; no official PLE score.
+
+## EXP-023: Binary archive controller integration
+
+The root harness now exposes bounded zip_verified over the actual bytes bridge, with type-aware writes, deterministic ZIPs, explicit member/destination authorization and CRC/member/readback verification. Hydrogen and Helium each selected the correct action on one real prior workbook task, manually relayed to actual local WebSocket I/O; both generated identical 25,010-byte ZIPs. Replay and independent XLSX structural verification confirmed three sheets and 46 formulas. This does not exercise the full native agent loop or official evaluator. [Implementation and limits](experiments/binary_archive_controller/).

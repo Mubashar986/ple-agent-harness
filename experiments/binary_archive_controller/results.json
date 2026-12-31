@@ -1,0 +1,58 @@
+{
+  "actual_new_model_responses": 2,
+  "component_first_issue": "initial manual smoke rejected destination when followed by punctuation; fixed before two model evaluations",
+  "experiment": "EXP-023",
+  "first_pass_completed_archives": 2,
+  "input_source": "EXP018 source-derived tensile workbook and its verification JSON; existing results not new domain evidence",
+  "official_ple_score": null,
+  "real_csv_regression": {
+    "column": "edge_cost",
+    "operation": "sum",
+    "rows": 38,
+    "source_sha256": "e8bf6a40f140b2c86b71335f5489125a4a6c5b6fc7beba2ab3339cfc5df3a11a",
+    "value": "6656"
+  },
+  "runs": [
+    {
+      "actual_reads": 3,
+      "actual_writes": 1,
+      "archive_bytes": 25010,
+      "formula_count": 46,
+      "members_verified": 2,
+      "run": "hydrogen",
+      "sha256": "1eb953bd5989d0b2e11f4547a31137469e367a307300a76e8440467e38917321",
+      "ui_seconds": 2.8,
+      "unchanged_inputs": true,
+      "workbook_sheets": 3,
+      "zip_crc_ok": true
+    },
+    {
+      "actual_reads": 3,
+      "actual_writes": 1,
+      "archive_bytes": 25010,
+      "formula_count": 46,
+      "members_verified": 2,
+      "run": "helium",
+      "sha256": "1eb953bd5989d0b2e11f4547a31137469e367a307300a76e8440467e38917321",
+      "ui_seconds": 3.5,
+      "unchanged_inputs": true,
+      "workbook_sheets": 3,
+      "zip_crc_ok": true
+    },
+    {
+      "actual_reads": 3,
+      "actual_writes": 1,
+      "archive_bytes": 25010,
+      "formula_count": 46,
+      "members_verified": 2,
+      "run": "replay",
+      "sha256": "1eb953bd5989d0b2e11f4547a31137469e367a307300a76e8440467e38917321",
+      "ui_seconds": null,
+      "unchanged_inputs": true,
+      "workbook_sheets": 3,
+      "zip_crc_ok": true
+    }
+  ],
+  "scope": "actual local WebSocket and manually relayed real responses; not official evaluator or unattended gateway",
+  "valid_first_pass_actions": 2
+}
