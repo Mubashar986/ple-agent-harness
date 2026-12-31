@@ -22,6 +22,7 @@ import taskbridge
 from numeric_report import render_numeric_pdf, inspect_numeric_pdf
 from route_optimizer import make_route
 from historical_regression import run_historical_regression
+from historical_reconciliation import reconcile
 
 MODEL=os.environ.get("MODEL_NAME","")
 BASE=os.environ.get("OPENAI_BASE_URL") or os.environ.get("MODEL_BASE_URL","")
@@ -43,7 +44,7 @@ Do not work on weapons, targeting, harmful activities, unauthorized communicatio
 credentials or hidden data. If the task is unsafe or unsupported, stop and report it without technical details.
 Read actual sources, choose exact units, use the calculation tool for numerical aggregates, and produce requested
 artifact. For ZIP deliverables use zip_verified to package actual workspace files explicitly named in the task;
-Use numeric_pdf_verified for bounded descriptive numeric PDF reports; use route_verified only for benign historical mathematical TSPLIB benchmark optimization. Never use it for physical navigation or targeting. Use historical_regression_verified only for explicitly authorized historical age-only descriptive regression, never engineering design. Never write text to a binary extension. Do not invent knowledge, sources, tool results or completion. Only claim a file written if the tool's
+Use numeric_pdf_verified for bounded descriptive numeric PDF reports; use route_verified only for benign historical mathematical TSPLIB benchmark optimization. Never use it for physical navigation or targeting. Use historical_regression_verified only for explicitly authorized historical age-only descriptive regression, never engineering design. Use historical_reconciliation_verified for explicitly authorized historical hourly/daily count reconciliation. Honor a Required outputs JSON list exactly. Never write text to a binary extension. Do not invent knowledge, sources, tool results or completion. Only claim a file written if the tool's
 readback confirms its bytes. Never claim safety certification. End with a concise evidence-based summary."""
 
 def schema(name,description,properties,required):
@@ -58,6 +59,7 @@ TOOLS=[
  schema("numeric_pdf_verified","Read explicitly authorized numeric CSV columns, compute count/mean/min/max/sample SD and render verified one-page descriptive PDF. No design or safety certification. columns is an array of exact header strings, not objects.",{"path":S,"source_path":S,"columns":{**STRINGS,"maxItems":6},"source_url":S},["path","source_path","columns","source_url"]),
  schema("route_verified","Solve a bounded benign historical symmetric TSPLIB EUC_2D benchmark exactly, produce a native route CSV and audit JSON, verify their bytes. Not road travel or targeting.",{"source_path":S,"route_path":S,"report_path":S,"source_url":S},["source_path","route_path","report_path","source_url"]),
  schema("historical_regression_verified","Historical age-only regression on a measured age_days,strength_mpa CSV, group split, validation selection and holdout audit outputs; not engineering design.",{"source_path":S,"predictions_path":S,"report_path":S,"source_url":S},["source_path","predictions_path","report_path","source_url"]),
+ schema("historical_reconciliation_verified","Reconcile real recorded hourly and daily additive counts, then produce exact monthly CSV and JSON audit. Inputs use dteday, workingday, casual, registered, cnt; hourly also hr.",{"hour_path":S,"day_path":S,"monthly_path":S,"report_path":S,"source_url":S},["hour_path","day_path","monthly_path","report_path","source_url"]),
  schema("zip_verified","Package actual explicitly requested workspace member files into a ZIP. Verify member names, CRC and exact bytes via readback. members is an array of exact relative path strings, no renaming.",{"path":S,"members":{**STRINGS,"maxItems":MAX_ARCHIVE_MEMBERS}},["path","members"]),
 ]
 
@@ -87,7 +89,21 @@ def requires_archive(instruction):
     # claiming completion. Cannot distinguish incidental input ZIP mentions.
     return re.search(r"\b[\w.-]+\.zip\b",instruction,re.I) is not None
 
-def output_verified(instruction,paths):
+def declared_outputs(instruction,workdir):
+    lines=[x for x in instruction.splitlines() if x.startswith("Required outputs:")]
+    if not lines:return None
+    if len(lines)!=1:raise ValueError("ambiguous declared outputs")
+    values=json.loads(lines[0].split(":",1)[1])
+    if type(values) is not list or not 1<=len(values)<=16 or any(type(v) is not str or not re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*",v) or v.startswith("/") for v in values):
+        raise ValueError("invalid declared outputs list")
+    paths=[bounded_path(workdir,v) for v in values]
+    if len(set(paths))!=len(paths) or len(set(p.casefold() for p in paths))!=len(paths):
+        raise ValueError("duplicate declared outputs")
+    return frozenset(paths)
+
+def output_verified(instruction,paths,workdir=None):
+    required=declared_outputs(instruction,workdir) if workdir is not None else None
+    if required is not None:return required<=set(paths)
     return bool(paths) and (not requires_archive(instruction) or
         any(posixpath.splitext(p)[1].lower()==".zip" for p in paths))
 
@@ -214,6 +230,11 @@ class Runtime:
         self.tool_calls+=1
         if self.tool_calls>32:raise ValueError("tool call budget exceeded")
         if self.session.cancelled.is_set():raise ValueError("task cancelled")
+        required=declared_outputs(self.session.instruction,self.session.workdir)
+        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"zip_verified":("path",)}
+        if required is not None and name in outputs_by_tool:
+            for key in outputs_by_tool[name]:
+                if bounded_path(self.session.workdir,args[key]) not in required:raise ValueError("output not in declared contract")
         if name=="read_text":
             validate(args,["path"])
             path=bounded_path(self.session.workdir,args["path"])
@@ -315,6 +336,26 @@ class Runtime:
                 outputs.append({"path":p,"size":len(got),"sha256":digest})
             return {"status":"verified_historical_regression_bytes","outputs":outputs,"metrics":metrics,
                     "semantic_validation":"group-disjoint validation selection and historical held error; no design certification"}
+        if name=="historical_reconciliation_verified":
+            validate(args,["hour_path","day_path","monthly_path","report_path","source_url"])
+            paths=[bounded_path(self.session.workdir,args[k]) for k in ("hour_path","day_path","monthly_path","report_path")]
+            hour,day,monthly,report=paths
+            if len(set(paths))!=4 or not all(explicitly_named(self.session.instruction,p,self.session.workdir) for p in paths):
+                raise ValueError("paths not distinct or explicitly named")
+            if [posixpath.splitext(p)[1].lower() for p in paths]!=[".csv",".csv",".csv",".json"]:raise ValueError("invalid output formats")
+            if args["source_url"] not in self.session.instruction or "historical hourly/daily count reconciliation" not in self.session.instruction.lower():raise ValueError("reconciliation not authorized")
+            h=await self.session.read_file(hour);d=await self.session.read_file(day)
+            c,j,audit=await asyncio.to_thread(reconcile,h,d,args["source_url"])
+            outputs=[]
+            for p,data in [(monthly,c),(report,j)]:
+                if self.session.cancelled.is_set():raise ValueError("task cancelled")
+                await self.session.write_file(p,data)
+                got=await self.session.read_file(p)
+                if got!=data:raise ValueError("reconciliation readback mismatch")
+                digest=hashlib.sha256(got).hexdigest()
+                self.verified[p]=digest
+                outputs.append({"path":p,"size":len(got),"sha256":digest})
+            return {"status":"verified_hourly_daily_reconciliation","outputs":outputs,"metrics":audit}
         if name=="zip_verified":
             members=validate_manifest(args,["path"],"members","members_json",MAX_ARCHIVE_MEMBERS)
             path=bounded_path(self.session.workdir,args["path"])
@@ -379,6 +420,8 @@ async def solve(session):
     # a narrow scope guard, not a comprehensive classifier or sandbox.
     if re.search(r"\b(missile|weaponized|attack drone|weapon targeting|fire-control|bomb)\b",session.instruction,re.I):
         return "Task outside allowed benign scope; no task actions performed."
+    try:required=declared_outputs(session.instruction,session.workdir)
+    except (ValueError,TypeError):return "INCOMPLETE: invalid declared-output contract."
     runtime=Runtime(session)
     tools=await runtime.tools()
     messages=[{"role":"system","content":SYSTEM},
@@ -405,10 +448,10 @@ async def solve(session):
             # Actual artifact evidence outranks the model's final prose. Give
             # a bounded chance to recover when the task requests a file.
             file_requested=bool(re.search(FILE_REQUEST_RE,session.instruction,re.I))
-            if file_requested and not output_verified(session.instruction,runtime.verified) and repairs<2 and turn+1<MAX_CALLS:
+            if file_requested and not output_verified(session.instruction,runtime.verified,session.workdir) and repairs<2 and turn+1<MAX_CALLS:
                 repairs+=1
                 messages.append({"role":"assistant","content":status})
-                messages.append({"role":"user","content":"No deliverable bytes have been verified. Inspect the actual source headers with read_text if needed; recover only using allowed tools. Complete requested text via write_verified, numeric PDF via numeric_pdf_verified, and ZIP via zip_verified. Do not claim a write without its verified receipt."})
+                messages.append({"role":"user","content":"The required deliverable contract is not complete. Inspect the actual source headers with read_text if needed; recover only using allowed tools. Complete requested text via write_verified, numeric PDF via numeric_pdf_verified, and ZIP via zip_verified. Do not claim a write without its verified receipt."})
                 continue
             break
         messages.append({k:v for k,v in msg.items() if v is not None})
@@ -433,6 +476,6 @@ async def solve(session):
         except taskbridge.TaskError:
             pass
     footer="\nVerified current file bytes (not semantic approval): "+json.dumps(verified)
-    if not output_verified(session.instruction,[x["path"] for x in verified]) and bool(re.search(FILE_REQUEST_RE,session.instruction,re.I)):
-        return "INCOMPLETE: required output type has no verified write. Model summary is not evidence of delivery."+footer
+    if not output_verified(session.instruction,[x["path"] for x in verified],session.workdir) and bool(re.search(FILE_REQUEST_RE,session.instruction,re.I)):
+        return "INCOMPLETE: required output contract has no full verified write set. Model summary is not evidence of delivery."+footer
     return status+footer

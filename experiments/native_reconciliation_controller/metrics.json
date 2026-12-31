@@ -1,0 +1,267 @@
+{
+  "component": {
+    "independent_checks": 1187,
+    "js_independent_monthly": {
+      "days": 731,
+      "hours": 17379,
+      "monthly_groups": 48,
+      "verified": true
+    },
+    "prior_exp024_exp027_component_outputs_byte_identical": true
+  },
+  "conditions": [
+    {
+      "actual_contract_readback_progress": [
+        {
+          "contract_complete": false,
+          "readback": "bike-monthly.csv",
+          "verified_paths": [
+            "bike-monthly.csv"
+          ]
+        },
+        {
+          "contract_complete": false,
+          "readback": "bike-audit.json",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json"
+          ]
+        },
+        {
+          "contract_complete": false,
+          "readback": "bike-monthly.csv",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json"
+          ]
+        },
+        {
+          "contract_complete": false,
+          "readback": "bike-audit.json",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json"
+          ]
+        },
+        {
+          "contract_complete": true,
+          "readback": "bike-results.zip",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json",
+            "bike-results.zip"
+          ]
+        },
+        {
+          "contract_complete": true,
+          "readback": "bike-monthly.csv",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json",
+            "bike-results.zip"
+          ]
+        },
+        {
+          "contract_complete": true,
+          "readback": "bike-audit.json",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json",
+            "bike-results.zip"
+          ]
+        },
+        {
+          "contract_complete": true,
+          "readback": "bike-results.zip",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json",
+            "bike-results.zip"
+          ]
+        }
+      ],
+      "actual_model_calls": 3,
+      "actual_receipt_roundtrip_ids": 2,
+      "artifact_sha256": {
+        "bike-audit.json": "a3a2a7eae653e317843d20f4b536b158da74b41d9bfbc9274153a4afd36d2576",
+        "bike-monthly.csv": "2912270a1fe70edc2027df82900457d80e9383c24b4e2480b53779e7b59fe39b",
+        "bike-results.zip": "a9a228c2162699bb818facb8e0651ddeb52a8595fe2c49a049fe1c013f8b96b8"
+      },
+      "cached_prompt_tokens": 3467,
+      "call_errors": [],
+      "complete": true,
+      "completion_tokens": 281,
+      "final_narration_completed": true,
+      "independent_verification": {
+        "archive_verified": true,
+        "audit": {
+          "absent_hour_slots": 165,
+          "calendar_hour_slots": 17544,
+          "casual": 620017,
+          "daily_counts_reconciled": 731,
+          "date_end": "2012-12-31",
+          "date_start": "2011-01-01",
+          "day_sha256": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+          "days": 731,
+          "hour_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+          "monthly_groups": 48,
+          "observed_hours": 17379,
+          "registered": 2672662,
+          "rentals": 3292679,
+          "scope": "Historical counts only; absent hour slots are not independently classified as zero or missing.",
+          "source_url": "https://doi.org/10.24432/C5W894"
+        },
+        "checks_passed": 1191,
+        "checks_total": 1191
+      },
+      "model_response_count": 3,
+      "prompt_tokens": 5876,
+      "read_operations": 10,
+      "source_unchanged": true,
+      "task_elapsed_sec": 179.8783451989948,
+      "tool_call_count": 2,
+      "trial": "native-primary",
+      "write_operations": 3
+    },
+    {
+      "actual_contract_readback_progress": [
+        {
+          "contract_complete": false,
+          "readback": "bike-monthly.csv",
+          "verified_paths": [
+            "bike-monthly.csv"
+          ]
+        },
+        {
+          "contract_complete": false,
+          "readback": "bike-audit.json",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json"
+          ]
+        },
+        {
+          "contract_complete": false,
+          "readback": "bike-monthly.csv",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json"
+          ]
+        },
+        {
+          "contract_complete": false,
+          "readback": "bike-audit.json",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json"
+          ]
+        },
+        {
+          "contract_complete": true,
+          "readback": "bike-results.zip",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json",
+            "bike-results.zip"
+          ]
+        },
+        {
+          "contract_complete": true,
+          "readback": "bike-monthly.csv",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json",
+            "bike-results.zip"
+          ]
+        },
+        {
+          "contract_complete": true,
+          "readback": "bike-audit.json",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json",
+            "bike-results.zip"
+          ]
+        },
+        {
+          "contract_complete": true,
+          "readback": "bike-results.zip",
+          "verified_paths": [
+            "bike-monthly.csv",
+            "bike-audit.json",
+            "bike-results.zip"
+          ]
+        }
+      ],
+      "actual_model_calls": 3,
+      "actual_receipt_roundtrip_ids": 2,
+      "artifact_sha256": {
+        "bike-audit.json": "a3a2a7eae653e317843d20f4b536b158da74b41d9bfbc9274153a4afd36d2576",
+        "bike-monthly.csv": "2912270a1fe70edc2027df82900457d80e9383c24b4e2480b53779e7b59fe39b",
+        "bike-results.zip": "a9a228c2162699bb818facb8e0651ddeb52a8595fe2c49a049fe1c013f8b96b8"
+      },
+      "cached_prompt_tokens": 1422,
+      "call_errors": [
+        "TimeoutError"
+      ],
+      "complete": true,
+      "completion_tokens": 116,
+      "final_narration_completed": false,
+      "independent_verification": {
+        "archive_verified": true,
+        "audit": {
+          "absent_hour_slots": 165,
+          "calendar_hour_slots": 17544,
+          "casual": 620017,
+          "daily_counts_reconciled": 731,
+          "date_end": "2012-12-31",
+          "date_start": "2011-01-01",
+          "day_sha256": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+          "days": 731,
+          "hour_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+          "monthly_groups": 48,
+          "observed_hours": 17379,
+          "registered": 2672662,
+          "rentals": 3292679,
+          "scope": "Historical counts only; absent hour slots are not independently classified as zero or missing.",
+          "source_url": "https://doi.org/10.24432/C5W894"
+        },
+        "checks_passed": 1191,
+        "checks_total": 1191
+      },
+      "model_response_count": 2,
+      "prompt_tokens": 3477,
+      "read_operations": 10,
+      "source_unchanged": true,
+      "task_elapsed_sec": 174.1949878020023,
+      "tool_call_count": 2,
+      "trial": "native-replay",
+      "write_operations": 3
+    }
+  ],
+  "experiment": "EXP028",
+  "limitations": [
+    "The hourly and daily files derive from the same system; reconciliation is not independent physical validation.",
+    "165 nominal calendar slots absent; not classified as zero or missing.",
+    "Replay final narrative model call timed out after all three correct artifacts were written; full model response count differs from call attempts.",
+    "No official PLE artifacts or score. No comparative experiment for improved contract; observed readback progression only."
+  ],
+  "model": {
+    "id": "Qwen/Qwen3-4B-GGUF",
+    "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+    "runtime": "llama.cpp b13852 CPU",
+    "runtime_archive_sha256": "62927c0cfcea705df8f2186c2ccf180957b825a90ab811f158c3c24f7a341894",
+    "weights_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+  },
+  "official_score": null,
+  "protocol_sha256": "90c8cfbdda3c82cc81a462a2e4448e7b8039410c5d190cb0a296d368e699c2a7",
+  "same_task_replay_byte_identical": true,
+  "scope": "Actual local model orchestration and public historical recorded count reconciliation, not official PLE.",
+  "source": {
+    "archive_sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+    "archive_url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+    "license": "CC BY 4.0",
+    "source_redistributed": false,
+    "url": "https://doi.org/10.24432/C5W894"
+  }
+}
