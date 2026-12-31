@@ -1,0 +1,240 @@
+{
+  "actual_source_profile": {
+    "key_domains": {
+      "intersection": 288,
+      "loss_only": 159,
+      "renewable_only": 120,
+      "union": 567
+    },
+    "loss": {
+      "blank_iso3": 0,
+      "distinct_country_year": 447,
+      "distinct_iso3_year": 447,
+      "rows": 447,
+      "unmatched_metadata": 0
+    },
+    "renewable": {
+      "blank_iso3": 0,
+      "distinct_country_year": 408,
+      "distinct_iso3_year": 408,
+      "rows": 408,
+      "unmatched_metadata": 0
+    }
+  },
+  "all_successful_artifacts_byte_identical": true,
+  "crosscheck": {
+    "annual": {
+      "2020": {
+        "both": 144,
+        "loss_only": 5,
+        "renewable_only": 60
+      },
+      "2021": {
+        "both": 144,
+        "loss_only": 5,
+        "renewable_only": 60
+      },
+      "2022": {
+        "both": 0,
+        "loss_only": 149,
+        "renewable_only": 0
+      }
+    },
+    "coverage": {
+      "both": 288,
+      "loss_only": 159,
+      "renewable_only": 120
+    },
+    "loss_records": 447,
+    "renewable_records": 408,
+    "union": 567
+  },
+  "experiment": "EXP036",
+  "groups": {
+    "profile": {
+      "actual_responses": 2,
+      "attempts": 2,
+      "complete": 0,
+      "completion_tokens": [
+        160,
+        156
+      ],
+      "inference_sec": [
+        124.11682872701203,
+        70.87437651900109
+      ],
+      "prompt_tokens": [
+        362,
+        362
+      ]
+    },
+    "schema": {
+      "actual_responses": 2,
+      "attempts": 2,
+      "complete": 0,
+      "completion_tokens": [
+        133,
+        121
+      ],
+      "inference_sec": [
+        47.58334120400832,
+        45.22821958400891
+      ],
+      "prompt_tokens": [
+        244,
+        244
+      ]
+    }
+  },
+  "primary_matched_except_profile": true,
+  "primary_runs": [
+    {
+      "actual_provider_response": true,
+      "complete": false,
+      "elapsed_sec": 47.584519869007636,
+      "error": "OperationalError: no such column: c.year",
+      "finish_reason": "stop",
+      "inference_sec": 47.58334120400832,
+      "query_sha256": "0d9ad4fe4b05662ffcf0f5922e5c032e0d4e7949e952513900d99d50b3ff0b77",
+      "repair_of": null,
+      "run": "01-schema",
+      "usage": {
+        "completion_tokens": 133,
+        "prompt_tokens": 244,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 377
+      },
+      "variant": "schema"
+    },
+    {
+      "actual_provider_response": true,
+      "complete": false,
+      "elapsed_sec": 124.11824572400656,
+      "error": "OperationalError: ambiguous column name: country_id",
+      "finish_reason": "stop",
+      "inference_sec": 124.11682872701203,
+      "query_sha256": "ab2de8a02435fbf96bb1aeccde070b3f25098d9fee0e7dbceeac2998bac2196b",
+      "repair_of": null,
+      "run": "02-profile",
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 362,
+        "prompt_tokens_details": {
+          "cached_tokens": 234
+        },
+        "total_tokens": 522
+      },
+      "variant": "profile"
+    },
+    {
+      "actual_provider_response": true,
+      "complete": false,
+      "elapsed_sec": 70.87549470199156,
+      "error": "OperationalError: no such column: c.year",
+      "finish_reason": "stop",
+      "inference_sec": 70.87437651900109,
+      "query_sha256": "553a61e72478f8effd48dd1aa5573683719caaeb02383a52996b379541c56297",
+      "repair_of": null,
+      "run": "03-profile",
+      "usage": {
+        "completion_tokens": 156,
+        "prompt_tokens": 362,
+        "prompt_tokens_details": {
+          "cached_tokens": 361
+        },
+        "total_tokens": 518
+      },
+      "variant": "profile"
+    },
+    {
+      "actual_provider_response": true,
+      "complete": false,
+      "elapsed_sec": 45.23859623500903,
+      "error": "ValueError: too many output rows",
+      "finish_reason": "stop",
+      "inference_sec": 45.22821958400891,
+      "query_sha256": "1eeeb87d561bcc2b533d4bead3ac564a181e13aa382b7fa685bbfbb687e3f11d",
+      "repair_of": null,
+      "run": "04-schema",
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 244,
+        "prompt_tokens_details": {
+          "cached_tokens": 234
+        },
+        "total_tokens": 365
+      },
+      "variant": "schema"
+    }
+  ],
+  "scope": "Observed-only real reporting, not synthetic faults; all results on one snapshot, no statistical or causal timing claim; different UI settings/provider make Gemini supplemental only. No official score.",
+  "separate_bounded_repairs": [
+    {
+      "actual_provider_response": true,
+      "complete": false,
+      "elapsed_sec": 67.3524300900026,
+      "error": "ValueError: too many output rows",
+      "finish_reason": "stop",
+      "inference_sec": 67.34867986800964,
+      "query_sha256": "1eeeb87d561bcc2b533d4bead3ac564a181e13aa382b7fa685bbfbb687e3f11d",
+      "repair_of": "01-schema",
+      "run": "repair-schema",
+      "usage": {
+        "completion_tokens": 121,
+        "prompt_tokens": 427,
+        "prompt_tokens_details": {
+          "cached_tokens": 240
+        },
+        "total_tokens": 548
+      },
+      "variant": "schema"
+    },
+    {
+      "actual_provider_response": true,
+      "complete": false,
+      "elapsed_sec": 103.22031111399701,
+      "error": "OperationalError: ambiguous column name: country_id",
+      "finish_reason": "stop",
+      "inference_sec": 103.21514978099731,
+      "query_sha256": "d32ab154502d52602b0731a03e46f65b40e2d417d2b1783feb6e3f2e0561b929",
+      "repair_of": "02-profile",
+      "run": "repair-profile",
+      "usage": {
+        "completion_tokens": 170,
+        "prompt_tokens": 572,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 742
+      },
+      "variant": "profile"
+    }
+  ],
+  "supplemental_gemini_3_8_flash_ui": {
+    "actual_provider_response": true,
+    "actual_rows": 567,
+    "actual_status_counts": {
+      "both": 288,
+      "loss_only": 159,
+      "renewable_only": 120
+    },
+    "artifact_sha256": "44e44c8309df18315bd83b3d89796396f7fbcee1bd379cd890e4c5b42510932c",
+    "complete": true,
+    "duplicate_keys": 0,
+    "expected_cells": 2268,
+    "expected_keys": 567,
+    "mismatch_count": 0,
+    "missing_by_status": {},
+    "missing_keys": 0,
+    "model": "gemini-3.8-flash",
+    "ordered": true,
+    "query_sha256": "f4741d7a09ec2632f1d959dd29dbdb0250bbffc183168397be5aa34077b91f96",
+    "run": "00-gemini-flash",
+    "ui_reported_seconds": 12.6,
+    "unexpected_keys": 0,
+    "variant": "schema",
+    "verified_cells": 2268
+  }
+}
