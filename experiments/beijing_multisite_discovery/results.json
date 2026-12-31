@@ -1,0 +1,40 @@
+{
+  "experiment": "EXP-019",
+  "source": {
+    "doi": "10.24432/C5RK5G",
+    "license": "CC BY 4.0",
+    "outer_sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+    "inner_sha256": "d1b9261c54132f04c374f762f1e5e512af19f95c95fd6bfa1e8ac7e927e3b0b8"
+  },
+  "model": "Gemini 3.8 Flash",
+  "provider": "Free signed-in Google AI Studio, no API key selected, High, provider tools off; manual relay",
+  "actual_inference_responses": 2,
+  "model_ui_seconds": [
+    16.2,
+    135.0
+  ],
+  "real_read_only_tools_executed": 2,
+  "discovery_actions_correct": 2,
+  "distinct_task_count": 1,
+  "initial_task_exact": true,
+  "independent_checks_passed": 1096,
+  "independent_checks_total": 1096,
+  "source_rows": 420768,
+  "year_rows": 105408,
+  "annual_valid_pm25": 103151,
+  "annual_missing_pm25": 2257,
+  "monthly_rows": 144,
+  "annual_rows": 12,
+  "artifacts_byte_identical_replay": true,
+  "model_code_transfer_fnv1a": "7dfaa5d7",
+  "model_code_sha256": "07eeb95a51fdb2f1f7d563552c6ad19fb6f1f1d7de1178253c4ab7a5fa7c23d8",
+  "limitations": [
+    "one task, not independent 1096 tasks",
+    "manual tool and schema relay; not native API autonomy",
+    "public independent data, not official PLE",
+    "reviewed scoped execution is NOT a hardened sandbox",
+    "historical descriptive measurements, missingness may be nonrandom",
+    "output code does not independently require output directory empty; caller ensured it; no arbitrary archive security claim",
+    "no paid key or training run"
+  ]
+}
