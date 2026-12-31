@@ -1,0 +1,12 @@
+{
+ "experiment":"EXP035",
+ "question":"Does supplying observed key cardinalities and metadata coverage improve model-generated read-only relational SQL on actual independently published indicator tables?",
+ "source":"World Bank WDI, electricity access EG.ELC.ACCS.ZS and population SP.POP.TOTL, 2021-2023; country metadata. Indicators CC BY 4.0, retrieved 2027-01-01 PKT (2026-12-31 UTC). Reported statistical estimates, not individual measurements or independently sampled people.",
+ "source_sha256":{"access.json":"52080107d1110d458ecf0ac49b13370c1b45d2413771871ea77288e00028eaf8","population.json":"698a662c862c2a0fb64b3f2a4727458db580e405d074d3799f74342b1179798d","countries.json":"c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce"},
+ "urls":{"access.json":"https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS?date=2021:2023&format=json&per_page=1000","population.json":"https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=2021:2023&format=json&per_page=1000","countries.json":"https://api.worldbank.org/v2/country?format=json&per_page=400"},
+ "model_sha256":"7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+ "primary_order":["schema","profile"],"repeat_order":["profile","schema"],
+ "settings":{"temperature":0,"max_tokens":512,"seed":42,"context":4096,"threads":6,"reasoning":false},
+ "comparison":"Same model, output contract, actual data, settings, one SQL response per run. Profile adds measured key cardinalities, missing keys, metadata coverage only; never answer values. Primary pair; reverse order only if time allows, report separately. No statistical generalization.",
+ "acceptance":"Valid SELECT, 798 unique key-year rows, exact column names/order, all source values and region/status independently verified, estimate numerically correct for eligible paired records only. Aggregate output rows retained for audit but excluded from estimate and summary. No imputation. Error/timeout/denominator retained; independent grader uses original JSON with Decimal. Read-only SQLite authorization and bounded VM steps; no external file access. Actual model output and actual SELECT execution; no fake fixture or official PLE score."
+}

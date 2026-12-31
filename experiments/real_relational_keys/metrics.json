@@ -1,0 +1,206 @@
+{
+  "all_complete_artifacts_byte_identical": true,
+  "experiment": "EXP035",
+  "first_requests_matched_except_profile": true,
+  "groups": {
+    "profile": {
+      "actual_responses": 2,
+      "attempts": 2,
+      "complete": 2,
+      "completion_tokens": [
+        165,
+        165
+      ],
+      "inference_sec": [
+        46.397068664009566,
+        57.31710606200795
+      ],
+      "prompt_tokens": [
+        422,
+        422
+      ]
+    },
+    "schema": {
+      "actual_responses": 2,
+      "attempts": 2,
+      "complete": 2,
+      "completion_tokens": [
+        163,
+        163
+      ],
+      "inference_sec": [
+        69.96726362001209,
+        34.80146764400706
+      ],
+      "prompt_tokens": [
+        276,
+        276
+      ]
+    }
+  },
+  "model": "Qwen3-4B GGUF Q4_K_M",
+  "no_official_score": true,
+  "observed_runs": 4,
+  "planned_repeat": [
+    "03-profile",
+    "04-schema"
+  ],
+  "primary_order": [
+    "01-schema",
+    "02-profile"
+  ],
+  "runs": [
+    {
+      "actual_provider_response": true,
+      "actual_rows": 798,
+      "artifact_sha256": "55bafba03cab32bd768aee5af9eb41a8e90493d4b7fac70f28a318a96ac45bd3",
+      "complete": true,
+      "duplicate_keys": 0,
+      "elapsed_sec": 70.00741529300285,
+      "error": null,
+      "expected_cells": 3990,
+      "expected_keys": 798,
+      "finish_reason": "stop",
+      "inference_sec": 69.96726362001209,
+      "mismatch_count": 0,
+      "missing_keys": 0,
+      "query_sha256": "826557c726fdb5867dd15c45ac851e69c6e599e421a343573c727ca4d214f310",
+      "run": "01-schema",
+      "unexpected_keys": 0,
+      "usage": {
+        "completion_tokens": 163,
+        "prompt_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 439
+      },
+      "variant": "schema",
+      "verified_cells": 3990,
+      "verifier_error": null
+    },
+    {
+      "actual_provider_response": true,
+      "actual_rows": 798,
+      "artifact_sha256": "55bafba03cab32bd768aee5af9eb41a8e90493d4b7fac70f28a318a96ac45bd3",
+      "complete": true,
+      "duplicate_keys": 0,
+      "elapsed_sec": 46.41493250100757,
+      "error": null,
+      "expected_cells": 3990,
+      "expected_keys": 798,
+      "finish_reason": "stop",
+      "inference_sec": 46.397068664009566,
+      "mismatch_count": 0,
+      "missing_keys": 0,
+      "query_sha256": "aedde1cc29445cb28aa6f0ac7f0194524b67d0ffdd3c7fca9357c073fbf38241",
+      "run": "02-profile",
+      "unexpected_keys": 0,
+      "usage": {
+        "completion_tokens": 165,
+        "prompt_tokens": 422,
+        "prompt_tokens_details": {
+          "cached_tokens": 266
+        },
+        "total_tokens": 587
+      },
+      "variant": "profile",
+      "verified_cells": 3990,
+      "verifier_error": null
+    },
+    {
+      "actual_provider_response": true,
+      "actual_rows": 798,
+      "artifact_sha256": "55bafba03cab32bd768aee5af9eb41a8e90493d4b7fac70f28a318a96ac45bd3",
+      "complete": true,
+      "duplicate_keys": 0,
+      "elapsed_sec": 57.34130591900612,
+      "error": null,
+      "expected_cells": 3990,
+      "expected_keys": 798,
+      "finish_reason": "stop",
+      "inference_sec": 57.31710606200795,
+      "mismatch_count": 0,
+      "missing_keys": 0,
+      "query_sha256": "aedde1cc29445cb28aa6f0ac7f0194524b67d0ffdd3c7fca9357c073fbf38241",
+      "run": "03-profile",
+      "unexpected_keys": 0,
+      "usage": {
+        "completion_tokens": 165,
+        "prompt_tokens": 422,
+        "prompt_tokens_details": {
+          "cached_tokens": 421
+        },
+        "total_tokens": 587
+      },
+      "variant": "profile",
+      "verified_cells": 3990,
+      "verifier_error": null
+    },
+    {
+      "actual_provider_response": true,
+      "actual_rows": 798,
+      "artifact_sha256": "55bafba03cab32bd768aee5af9eb41a8e90493d4b7fac70f28a318a96ac45bd3",
+      "complete": true,
+      "duplicate_keys": 0,
+      "elapsed_sec": 34.8226904990006,
+      "error": null,
+      "expected_cells": 3990,
+      "expected_keys": 798,
+      "finish_reason": "stop",
+      "inference_sec": 34.80146764400706,
+      "mismatch_count": 0,
+      "missing_keys": 0,
+      "query_sha256": "826557c726fdb5867dd15c45ac851e69c6e599e421a343573c727ca4d214f310",
+      "run": "04-schema",
+      "unexpected_keys": 0,
+      "usage": {
+        "completion_tokens": 163,
+        "prompt_tokens": 276,
+        "prompt_tokens_details": {
+          "cached_tokens": 266
+        },
+        "total_tokens": 439
+      },
+      "variant": "schema",
+      "verified_cells": 3990,
+      "verifier_error": null
+    }
+  ],
+  "scope_limitation": "Both indicator key domains and metadata coverage coincide in actual snapshot. Generated inner joins are correct on this snapshot, not guaranteed for absent rows in another snapshot; null-value cases only. Extra profile does not demonstrate accuracy gain. Cache and order differ, no causal latency comparison.",
+  "source_key_profile": {
+    "access": {
+      "candidate_keys": {
+        "country_id": {
+          "blank_keys": 0,
+          "distinct_key_year": 798
+        },
+        "iso3": {
+          "blank_keys": 15,
+          "distinct_key_year": 786
+        }
+      },
+      "rows": 798,
+      "unmatched_country_id_metadata": 0
+    },
+    "countries": {
+      "distinct_country_id": 296,
+      "rows": 296
+    },
+    "matching_country_id_year": 798,
+    "population": {
+      "candidate_keys": {
+        "country_id": {
+          "blank_keys": 0,
+          "distinct_key_year": 798
+        },
+        "iso3": {
+          "blank_keys": 15,
+          "distinct_key_year": 786
+        }
+      },
+      "rows": 798,
+      "unmatched_country_id_metadata": 0
+    }
+  }
+}
