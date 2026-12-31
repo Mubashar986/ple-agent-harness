@@ -1,0 +1,207 @@
+{
+  "baseline_commit": "228ba180075370378444d927a1a2e0b1b708d5f3",
+  "byte_identical_artifacts": true,
+  "conditions": [
+    {
+      "complete": true,
+      "deterministic_inventory": false,
+      "handoff_paths_present": true,
+      "hashes": {
+        "bike-audit.json": "a3a2a7eae653e317843d20f4b536b158da74b41d9bfbc9274153a4afd36d2576",
+        "bike-monthly.csv": "2912270a1fe70edc2027df82900457d80e9383c24b4e2480b53779e7b59fe39b",
+        "bike-results.zip": "a9a228c2162699bb818facb8e0651ddeb52a8595fe2c49a049fe1c013f8b96b8"
+      },
+      "independent_verification": {
+        "archive_verified": true,
+        "audit": {
+          "absent_hour_slots": 165,
+          "calendar_hour_slots": 17544,
+          "casual": 620017,
+          "daily_counts_reconciled": 731,
+          "date_end": "2012-12-31",
+          "date_start": "2011-01-01",
+          "day_sha256": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+          "days": 731,
+          "hour_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+          "monthly_groups": 48,
+          "observed_hours": 17379,
+          "registered": 2672662,
+          "rentals": 3292679,
+          "scope": "Historical counts only; absent hour slots are not independently classified as zero or missing.",
+          "source_url": "https://doi.org/10.24432/C5W894"
+        },
+        "checks_passed": 1191,
+        "checks_total": 1191
+      },
+      "inventory": null,
+      "narration_timeout": true,
+      "provider_attempts": 3,
+      "provider_responses": 2,
+      "provider_usage": [
+        {
+          "call": 1,
+          "elapsed_sec": 64.63678401799552,
+          "error": null,
+          "status": 200,
+          "usage": {
+            "completion_tokens": 78,
+            "prompt_tokens": 1433,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1511
+          }
+        },
+        {
+          "call": 2,
+          "elapsed_sec": 29.049331570000504,
+          "error": null,
+          "status": 200,
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 2062,
+            "prompt_tokens_details": {
+              "cached_tokens": 1429
+            },
+            "total_tokens": 2100
+          }
+        },
+        {
+          "call": 3,
+          "elapsed_sec": 90.95562291899842,
+          "error": "HTTPError",
+          "status": null,
+          "usage": null
+        }
+      ],
+      "read_operations": 10,
+      "receipt_ids_roundtrip": 2,
+      "source_unchanged": true,
+      "task_elapsed_sec": 184.15348512100172,
+      "terminal_count": 1,
+      "terminal_sha256": "711a67fdb9151991a6f85978bfd66925a084ad46f3b2381246275536574eae5a",
+      "tool_calls": 2,
+      "variant": "baseline",
+      "verifier_exit": 0,
+      "write_operations": 3
+    },
+    {
+      "complete": true,
+      "deterministic_inventory": true,
+      "handoff_paths_present": true,
+      "hashes": {
+        "bike-audit.json": "a3a2a7eae653e317843d20f4b536b158da74b41d9bfbc9274153a4afd36d2576",
+        "bike-monthly.csv": "2912270a1fe70edc2027df82900457d80e9383c24b4e2480b53779e7b59fe39b",
+        "bike-results.zip": "a9a228c2162699bb818facb8e0651ddeb52a8595fe2c49a049fe1c013f8b96b8"
+      },
+      "independent_verification": {
+        "archive_verified": true,
+        "audit": {
+          "absent_hour_slots": 165,
+          "calendar_hour_slots": 17544,
+          "casual": 620017,
+          "daily_counts_reconciled": 731,
+          "date_end": "2012-12-31",
+          "date_start": "2011-01-01",
+          "day_sha256": "a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be",
+          "days": 731,
+          "hour_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+          "monthly_groups": 48,
+          "observed_hours": 17379,
+          "registered": 2672662,
+          "rentals": 3292679,
+          "scope": "Historical counts only; absent hour slots are not independently classified as zero or missing.",
+          "source_url": "https://doi.org/10.24432/C5W894"
+        },
+        "checks_passed": 1191,
+        "checks_total": 1191
+      },
+      "inventory": {
+        "all_declared_bytes_verified": true,
+        "missing_required": [],
+        "phase": "final_current_readback",
+        "semantic_approval": false,
+        "verified": [
+          {
+            "path": "bike-audit.json",
+            "sha256": "a3a2a7eae653e317843d20f4b536b158da74b41d9bfbc9274153a4afd36d2576"
+          },
+          {
+            "path": "bike-monthly.csv",
+            "sha256": "2912270a1fe70edc2027df82900457d80e9383c24b4e2480b53779e7b59fe39b"
+          },
+          {
+            "path": "bike-results.zip",
+            "sha256": "a9a228c2162699bb818facb8e0651ddeb52a8595fe2c49a049fe1c013f8b96b8"
+          }
+        ]
+      },
+      "narration_timeout": false,
+      "provider_attempts": 2,
+      "provider_responses": 2,
+      "provider_usage": [
+        {
+          "call": 1,
+          "elapsed_sec": 72.23003959500056,
+          "error": null,
+          "status": 200,
+          "usage": {
+            "completion_tokens": 78,
+            "prompt_tokens": 1433,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1511
+          }
+        },
+        {
+          "call": 2,
+          "elapsed_sec": 45.512005634998786,
+          "error": null,
+          "status": 200,
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 2062,
+            "prompt_tokens_details": {
+              "cached_tokens": 1429
+            },
+            "total_tokens": 2100
+          }
+        }
+      ],
+      "read_operations": 10,
+      "receipt_ids_roundtrip": 1,
+      "source_unchanged": true,
+      "task_elapsed_sec": 118.16639205999672,
+      "terminal_count": 1,
+      "terminal_sha256": "884dff3fafdfd0a8cb8bf2033664d3924ea95ac6b08310beec689266cca827fd",
+      "tool_calls": 2,
+      "variant": "checkpoint",
+      "verifier_exit": 0,
+      "write_operations": 3
+    }
+  ],
+  "elapsed_reduction_percent": 35.83266046670084,
+  "experiment": "EXP029",
+  "first_model_request_identical": true,
+  "limitations": [
+    "One matched pair using reused real data, not independent dataset generalization.",
+    "Baseline natural provider timeout after verified outputs; no intentional fault injection.",
+    "Second tool receipt not returned to model in early variant because it terminates after actual file checks; no missing tool action.",
+    "Final inventory proves bytes only; independent verification separate.",
+    "True evaluator cancellation fallback source-audited, not live tested.",
+    "No official PLE data/task/score or submission."
+  ],
+  "model": "Qwen/Qwen3-4B-GGUF Q4_K_M revision bc640142c66e1fdd12af0bd68f40445458f3869b",
+  "official_manifest_metadata": {
+    "final_message_true": 14,
+    "reference_commit": "40357c967e22240509792623c54ffd4a61e044d3",
+    "tasks": 29
+  },
+  "official_score": null,
+  "protocol_sha256": "378a305e239a8e51b1a40cbf13e89a9017a0223ac537d205e87f0e1bff6ad642",
+  "scope": "Matched genuine real-data normal production serve.py entry; local file peer, not official grading",
+  "source_archive_sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+  "source_url": "https://doi.org/10.24432/C5W894",
+  "weights_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+}

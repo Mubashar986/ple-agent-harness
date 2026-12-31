@@ -203,6 +203,33 @@ class Runtime:
         self.verified={}
         self.tool_calls=0
         self.mcp={}
+    def checkpoint(self,verified=None,phase="last_verified_before_interruption"):
+        """Compact receipt-backed handoff; never present byte integrity as semantics."""
+        v=self.verified if verified is None else verified
+        required=declared_outputs(self.session.instruction,self.session.workdir)
+        rel=lambda p:posixpath.relpath(p,posixpath.normpath(self.session.workdir))
+        inventory={"phase":phase,"verified":[{"path":rel(p),"sha256":h} for p,h in sorted(v.items())],
+                   "missing_required":None if required is None else sorted(rel(p) for p in required-set(v)),
+                   "all_declared_bytes_verified":None if required is None else required<=set(v),
+                   "semantic_approval":False}
+        self.session.final_message="Artifact inventory (byte receipts only; not engineering or grader approval): "+json.dumps(inventory,sort_keys=True,separators=(",",":"))
+        return self.session.final_message
+    async def checked_write(self,path,data):
+        # A prior receipt is stale once an overwrite is attempted.
+        self.verified.pop(path,None)
+        self.checkpoint()
+        await self.session.write_file(path,data)
+    def record_verified(self,path,digest):
+        self.verified[path]=digest
+        self.checkpoint()
+    async def current_receipts(self):
+        current={}
+        for p,h in self.verified.items():
+            if self.session.cancelled.is_set():break
+            try:
+                if hashlib.sha256(await self.session.read_file(p)).hexdigest()==h:current[p]=h
+            except taskbridge.TaskError:pass
+        return current
     async def tools(self):
         # Advertise only explicit in-task, read-only MCP tools. Never external
         # email/sending, arbitrary commands, privilege changes or destructive actions.
@@ -258,11 +285,11 @@ class Runtime:
                 raise ValueError("write_verified only supports text extensions; use zip_verified for ZIP")
             raw=args["content"].encode()
             if len(raw)>MAX_TOOL_BYTES:raise ValueError("write size limit")
-            await self.session.write_file(path,raw)
+            await self.checked_write(path,raw)
             got=await self.session.read_file(path)
             if got!=raw:raise ValueError("readback mismatch")
             h=hashlib.sha256(got).hexdigest()
-            self.verified[path]=h
+            self.record_verified(path,h)
             return {"status":"verified_bytes","path":path,"sha256":h,"size":len(got),
                     "semantic_validation":"not implied by byte readback"}
         if name=="numeric_pdf_verified":
@@ -280,12 +307,12 @@ class Runtime:
             checks=inspect_numeric_pdf(pdf,stats,digest)
             if self.session.cancelled.is_set():
                 raise ValueError("task cancelled")
-            await self.session.write_file(path,pdf)
+            await self.checked_write(path,pdf)
             got=await self.session.read_file(path)
             if got!=pdf:raise ValueError("PDF readback mismatch")
             inspect_numeric_pdf(got,stats,digest)
             h=hashlib.sha256(got).hexdigest()
-            self.verified[path]=h
+            self.record_verified(path,h)
             return {"status":"verified_pdf_bytes","path":path,"size":len(got),"sha256":h,"source_sha256":digest,"statistics":stats,"extracted_fields_checked":checks,"semantic_validation":"descriptive calculations and byte integrity; not design or safety certification"}
         if name=="route_verified":
             validate(args,["source_path","route_path","report_path","source_url"])
@@ -305,11 +332,11 @@ class Runtime:
             outputs=[]
             for p,data in [(route,csv_data),(report,json_data)]:
                 if self.session.cancelled.is_set():raise ValueError("task cancelled")
-                await self.session.write_file(p,data)
+                await self.checked_write(p,data)
                 got=await self.session.read_file(p)
                 if got!=data:raise ValueError("route output readback mismatch")
                 digest=hashlib.sha256(got).hexdigest()
-                self.verified[p]=digest
+                self.record_verified(p,digest)
                 outputs.append({"path":p,"size":len(got),"sha256":digest})
             return {"status":"verified_route_bytes","outputs":outputs,"metrics":metrics,
                     "semantic_validation":"solver optimality and cycle checks; independent reference comparison separate"}
@@ -328,11 +355,11 @@ class Runtime:
             outputs=[]
             for p,data in [(predictions,csv_data),(report,json_data)]:
                 if self.session.cancelled.is_set():raise ValueError("task cancelled")
-                await self.session.write_file(p,data)
+                await self.checked_write(p,data)
                 got=await self.session.read_file(p)
                 if got!=data:raise ValueError("historical regression readback mismatch")
                 digest=hashlib.sha256(got).hexdigest()
-                self.verified[p]=digest
+                self.record_verified(p,digest)
                 outputs.append({"path":p,"size":len(got),"sha256":digest})
             return {"status":"verified_historical_regression_bytes","outputs":outputs,"metrics":metrics,
                     "semantic_validation":"group-disjoint validation selection and historical held error; no design certification"}
@@ -349,11 +376,11 @@ class Runtime:
             outputs=[]
             for p,data in [(monthly,c),(report,j)]:
                 if self.session.cancelled.is_set():raise ValueError("task cancelled")
-                await self.session.write_file(p,data)
+                await self.checked_write(p,data)
                 got=await self.session.read_file(p)
                 if got!=data:raise ValueError("reconciliation readback mismatch")
                 digest=hashlib.sha256(got).hexdigest()
-                self.verified[p]=digest
+                self.record_verified(p,digest)
                 outputs.append({"path":p,"size":len(got),"sha256":digest})
             return {"status":"verified_hourly_daily_reconciliation","outputs":outputs,"metrics":audit}
         if name=="zip_verified":
@@ -383,13 +410,13 @@ class Runtime:
             inspect_verified_zip(raw,source)
             if self.session.cancelled.is_set():
                 raise ValueError("task cancelled")
-            await self.session.write_file(path,raw)
+            await self.checked_write(path,raw)
             got=await self.session.read_file(path)
             if got!=raw:
                 raise ValueError("archive readback bytes mismatch")
             manifest=inspect_verified_zip(got,source)
             h=hashlib.sha256(got).hexdigest()
-            self.verified[path]=h
+            self.record_verified(path,h)
             return {"status":"verified_archive_bytes","path":path,"sha256":h,"size":len(got),"members":manifest,"semantic_validation":"archive structure and member byte integrity, not engineering correctness"}
         if name in self.mcp and type(args) is dict:
             client,tool=self.mcp[name]
@@ -423,6 +450,7 @@ async def solve(session):
     try:required=declared_outputs(session.instruction,session.workdir)
     except (ValueError,TypeError):return "INCOMPLETE: invalid declared-output contract."
     runtime=Runtime(session)
+    artifact_only=required is not None and session.instruction.splitlines().count("Final handoff: artifact inventory only")==1
     tools=await runtime.tools()
     messages=[{"role":"system","content":SYSTEM},
               {"role":"user","content":session.instruction}]
@@ -464,6 +492,12 @@ async def solve(session):
                 result={"error":str(exc)[:300]}
             messages.append({"role":"tool","tool_call_id":call["id"],"content":json.dumps(result,ensure_ascii=False)})
             await session.log(f"turn={turn+1} tool={name} {'error' if 'error' in result else 'returned'}")
+        if artifact_only and required<=set(runtime.verified) and not session.cancelled.is_set():
+            current=await runtime.current_receipts()
+            if required<=set(current) and not session.cancelled.is_set():
+                return runtime.checkpoint(current,"final_current_readback")
+            runtime.verified=current
+            runtime.checkpoint()
     else:
         status="Configured model-call budget reached."
     # Re-read committed deliverables: identify byte changes, do not pretend
@@ -475,6 +509,8 @@ async def solve(session):
                 verified.append({"path":p,"sha256":h})
         except taskbridge.TaskError:
             pass
+    if not session.cancelled.is_set():
+        runtime.checkpoint({x["path"]:x["sha256"] for x in verified},"final_current_readback")
     footer="\nVerified current file bytes (not semantic approval): "+json.dumps(verified)
     if not output_verified(session.instruction,[x["path"] for x in verified],session.workdir) and bool(re.search(FILE_REQUEST_RE,session.instruction,re.I)):
         return "INCOMPLETE: required output contract has no full verified write set. Model summary is not evidence of delivery."+footer
