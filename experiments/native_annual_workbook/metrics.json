@@ -1,0 +1,331 @@
+{
+  "changed_contract_repair": {
+    "complete": true,
+    "completion_tokens_observed": 115,
+    "controller_archive_events": [
+      {
+        "text": "controller: packaged explicit archive manifest from current verified members",
+        "type": "log"
+      }
+    ],
+    "hashes": {
+      "emissions-audit.json": "82f943498d85c49e2dc13b7c51ae50904975948b70c99060ac351c5150b3c081",
+      "emissions-results.zip": "680c9ebc9c2c44e7df30d4d0fe4269392c7c1555bc4f3d3c12909f4c9e52582a",
+      "emissions-summary.xlsx": "40ac4c25dd3287fdb62a8d32d260e3e8aec20ecb3349ac8beaa6219dc0c3edc3"
+    },
+    "independent_verification": {
+      "archive_members_verified": 2,
+      "audit_aggregate_checks": 66,
+      "equal_year_means": {
+        "CO": "2.3735475340576956823396710816931188674526597780664",
+        "NOX": "65.265930272937325380789863061930540064865389180728"
+      },
+      "exact_formula_strings_verified": 25,
+      "formula_cached_values_verified": 25,
+      "no_cached_formula_errors": true,
+      "rows": 36733,
+      "sheets": [
+        "Summary",
+        "Sources"
+      ],
+      "source_cells_verified": 73466,
+      "weighted_means": {
+        "CO": "2.3724682489126943075708491002640677320120872240220",
+        "NOX": "65.293067269212969264693871995208667955244602945580"
+      },
+      "workbook_source_cells_verified": 50
+    },
+    "prompt_tokens_observed": 2033,
+    "provider_attempts": 1,
+    "provider_responses": 1,
+    "read_operations": 15,
+    "task_elapsed_sec": 120.57283823400212,
+    "tool_calls": 1,
+    "usage_returned_responses": 1,
+    "verifier_exit": 0,
+    "write_operations": 3
+  },
+  "experiment": "EXP034",
+  "no_official_score": true,
+  "primary_artifacts_success": 1,
+  "primary_full_partial_verified": {
+    "archive_members_verified": 0,
+    "audit_aggregate_checks": 66,
+    "equal_year_means": {
+      "CO": "2.3735475340576956823396710816931188674526597780664",
+      "NOX": "65.265930272937325380789863061930540064865389180728"
+    },
+    "exact_formula_strings_verified": 25,
+    "formula_cached_values_verified": 25,
+    "no_cached_formula_errors": true,
+    "rows": 36733,
+    "sheets": [
+      "Summary",
+      "Sources"
+    ],
+    "source_cells_verified": 73466,
+    "weighted_means": {
+      "CO": "2.3724682489126943075708491002640677320120872240220",
+      "NOX": "65.293067269212969264693871995208667955244602945580"
+    },
+    "workbook_source_cells_verified": 50
+  },
+  "primary_full_read_text_errors": 4,
+  "primary_matched": {
+    "all_verified_output_bytes_identical": false,
+    "experiment": "EXP034",
+    "first_requests_matched_except_tools": true,
+    "groups": {
+      "adaptive": {
+        "cached_prompt_tokens_mean": 1053,
+        "completion_tokens_observed_mean": 155,
+        "first_request_bytes_mean": 4551,
+        "prompt_tokens_observed_mean": 2507,
+        "provider_attempts_mean": 2,
+        "runs": 1,
+        "task_elapsed_sec_mean": 81.96189891600807,
+        "uncached_prompt_tokens_mean": 1454,
+        "verified": 1
+      },
+      "full": {
+        "cached_prompt_tokens_mean": 12771,
+        "completion_tokens_observed_mean": 492,
+        "first_request_bytes_mean": 8409,
+        "prompt_tokens_observed_mean": 15675,
+        "provider_attempts_mean": 6,
+        "runs": 1,
+        "task_elapsed_sec_mean": 187.20844667201163,
+        "uncached_prompt_tokens_mean": 2904,
+        "verified": 0
+      }
+    },
+    "independently_verified_semantics_identical": false,
+    "order": [
+      "01-full",
+      "02-adaptive"
+    ],
+    "reductions_descriptive_not_significance": {
+      "first_request_bytes_percent": 45.87941491259365,
+      "prompt_tokens_observed_percent": 84.00637958532695,
+      "task_elapsed_sec_percent": 56.21890979117788,
+      "uncached_prompt_tokens_percent": 49.93112947658402
+    },
+    "runs": [
+      {
+        "advertised_tools": [
+          "read_text",
+          "csv_aggregate",
+          "write_verified",
+          "numeric_pdf_verified",
+          "route_verified",
+          "historical_regression_verified",
+          "historical_reconciliation_verified",
+          "measurement_audit_verified",
+          "hourly_profile_verified",
+          "zip_verified",
+          "annual_workbook_verified"
+        ],
+        "cached_prompt_tokens": 12771,
+        "complete": false,
+        "completion_tokens_observed": 492,
+        "fallback_events": [],
+        "first_request_bytes": 8409,
+        "menus": [
+          [
+            "read_text",
+            "csv_aggregate",
+            "write_verified",
+            "numeric_pdf_verified",
+            "route_verified",
+            "historical_regression_verified",
+            "historical_reconciliation_verified",
+            "measurement_audit_verified",
+            "hourly_profile_verified",
+            "zip_verified",
+            "annual_workbook_verified"
+          ],
+          [
+            "read_text",
+            "csv_aggregate",
+            "write_verified",
+            "numeric_pdf_verified",
+            "route_verified",
+            "historical_regression_verified",
+            "historical_reconciliation_verified",
+            "measurement_audit_verified",
+            "hourly_profile_verified",
+            "zip_verified",
+            "annual_workbook_verified"
+          ],
+          [
+            "read_text",
+            "csv_aggregate",
+            "write_verified",
+            "numeric_pdf_verified",
+            "route_verified",
+            "historical_regression_verified",
+            "historical_reconciliation_verified",
+            "measurement_audit_verified",
+            "hourly_profile_verified",
+            "zip_verified",
+            "annual_workbook_verified"
+          ],
+          [
+            "read_text",
+            "csv_aggregate",
+            "write_verified",
+            "numeric_pdf_verified",
+            "route_verified",
+            "historical_regression_verified",
+            "historical_reconciliation_verified",
+            "measurement_audit_verified",
+            "hourly_profile_verified",
+            "zip_verified",
+            "annual_workbook_verified"
+          ],
+          [
+            "read_text",
+            "csv_aggregate",
+            "write_verified",
+            "numeric_pdf_verified",
+            "route_verified",
+            "historical_regression_verified",
+            "historical_reconciliation_verified",
+            "measurement_audit_verified",
+            "hourly_profile_verified",
+            "zip_verified",
+            "annual_workbook_verified"
+          ],
+          [
+            "read_text",
+            "csv_aggregate",
+            "write_verified",
+            "numeric_pdf_verified",
+            "route_verified",
+            "historical_regression_verified",
+            "historical_reconciliation_verified",
+            "measurement_audit_verified",
+            "hourly_profile_verified",
+            "zip_verified",
+            "annual_workbook_verified"
+          ]
+        ],
+        "per_call_usage": [
+          {
+            "cached": 0,
+            "completion": 115,
+            "elapsed_sec": 66.45678950699221,
+            "prompt": 2013
+          },
+          {
+            "cached": 2009,
+            "completion": 269,
+            "elapsed_sec": 57.399965984004666,
+            "prompt": 2408
+          },
+          {
+            "cached": 2404,
+            "completion": 27,
+            "elapsed_sec": 17.472250820006593,
+            "prompt": 2743
+          },
+          {
+            "cached": 2739,
+            "completion": 27,
+            "elapsed_sec": 21.644510293001076,
+            "prompt": 2790
+          },
+          {
+            "cached": 2786,
+            "completion": 27,
+            "elapsed_sec": 11.453552684994065,
+            "prompt": 2837
+          },
+          {
+            "cached": 2833,
+            "completion": 27,
+            "elapsed_sec": 9.45132867700886,
+            "prompt": 2884
+          }
+        ],
+        "prompt_tokens_observed": 15675,
+        "provider_attempts": 6,
+        "provider_responses": 6,
+        "read_operations": 13,
+        "run": "01-full",
+        "source_unchanged": true,
+        "task_elapsed_sec": 187.20844667201163,
+        "tool_calls": 5,
+        "unadvertised_calls": [],
+        "uncached_prompt_tokens": 2904,
+        "usage_returned_responses": 6,
+        "variant": "full",
+        "write_operations": 2
+      },
+      {
+        "advertised_tools": [
+          "read_text",
+          "csv_aggregate",
+          "zip_verified",
+          "annual_workbook_verified"
+        ],
+        "cached_prompt_tokens": 1053,
+        "complete": true,
+        "completion_tokens_observed": 155,
+        "fallback_events": [],
+        "first_request_bytes": 4551,
+        "hashes": {
+          "emissions-audit.json": "82f943498d85c49e2dc13b7c51ae50904975948b70c99060ac351c5150b3c081",
+          "emissions-results.zip": "93cec2489ea67e2d6705093810ecd054c64d0562391aa4e9b384af088a98afed",
+          "emissions-summary.xlsx": "de10471a5dcdc858087f43112a03cb0eed4b063fa632ae2ed4b904f15aaf44ae"
+        },
+        "menus": [
+          [
+            "read_text",
+            "csv_aggregate",
+            "zip_verified",
+            "annual_workbook_verified"
+          ],
+          [
+            "read_text",
+            "csv_aggregate",
+            "zip_verified",
+            "annual_workbook_verified"
+          ]
+        ],
+        "per_call_usage": [
+          {
+            "cached": 0,
+            "completion": 115,
+            "elapsed_sec": 54.729461694005295,
+            "prompt": 1057
+          },
+          {
+            "cached": 1053,
+            "completion": 40,
+            "elapsed_sec": 24.820974203001242,
+            "prompt": 1450
+          }
+        ],
+        "prompt_tokens_observed": 2507,
+        "provider_attempts": 2,
+        "provider_responses": 2,
+        "read_operations": 13,
+        "run": "02-adaptive",
+        "source_unchanged": true,
+        "task_elapsed_sec": 81.96189891600807,
+        "tool_calls": 2,
+        "unadvertised_calls": [],
+        "uncached_prompt_tokens": 1454,
+        "usage_returned_responses": 2,
+        "variant": "adaptive",
+        "verifier_exit": 0,
+        "write_operations": 3
+      }
+    ]
+  },
+  "recovery_not_matched_comparison": true,
+  "successful_workbook_semantics_same": true,
+  "total_actual_trials": 3,
+  "total_full_deliveries": 2
+}

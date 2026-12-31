@@ -1,0 +1,12 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+const root=process.argv[2],names=["01-full","02-adaptive"];
+const get=p=>JSON.parse(fs.readFileSync(p,"utf8"));
+const requests=names.map(n=>get(`${root}/${n}/request-01.json`));
+const strip=({tools,...other})=>other;
+assert.deepEqual(strip(requests[0]),strip(requests[1]));
+for(const t of requests[1].tools)assert.deepEqual(t,requests[0].tools.find(x=>x.function.name===t.function.name));
+const selected=requests[1].tools.map(t=>t.function.name);
+assert(selected.includes("annual_workbook_verified")&&selected.includes("zip_verified"));
+const outcomes=names.map(n=>get(`${root}/${n}/result.json`));
+console.log(JSON.stringify({matchedExceptSchemas:true,fullTools:requests[0].tools.length,adaptiveTools:selected,successful:outcomes.map(r=>r.complete),sameIndependentSemantics:outcomes.every(r=>r.complete)&&JSON.stringify(outcomes[0].independent_verification)===JSON.stringify(outcomes[1].independent_verification)},null,2));

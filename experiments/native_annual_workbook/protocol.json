@@ -1,0 +1,13 @@
+{
+ "experiment":"EXP034",
+ "source":"UCI Gas Turbine CO and NOx Emission Data Set (2019), DOI 10.24432/C5WC95, CC BY 4.0",
+ "archive_url":"https://archive.ics.uci.edu/static/public/551/gas+turbine+co+and+nox+emission+data+set.zip",
+ "archive_sha256":"55fdb1acc25f05bd9c77aac285c424e9154ffb0dbf1bbadb56b69a1142231295",
+ "scope":"All five actual annual files 2011–2015; retain only exact CO and NOx concentration cells, both mg/m3, no machinery inputs or intervention. Historical descriptive concentrations, not total pollutant mass, causal claim, health advice or operational engineering.",
+ "question":"Can actual native model calls assemble a source-bound formula workbook across five real annual files, while independently reproducing aggregate and pooled results?",
+ "rule":"Per year count, exact decimal sum/min/max for each concentration; pooled mean = total sum / total count, separate unweighted mean of five yearly means. Preserve all rows, no imputation; reject nonnumeric/blank values or missing files. Source pages and SHA in audit.",
+ "outputs":["emissions-summary.xlsx","emissions-audit.json","emissions-results.zip"],
+ "verification":"Independent Decimal/pandas from raw archived files, exact projected cells and annual counts/sums/extrema, actual native XLSX formula strings and cached values; source provenance, ZIP members and readback. Visual workbook render/reopen; semantic equality across trials, not require XLSX byte equality if exporter metadata differs.",
+ "model":"Actual Qwen3-4B Q4_K_M pinned weights, llama.cpp b13852, fresh local CPU6 processes, context4096, max output512, fixed temp0/timeout120 seconds, deadline420. Two trials one full one adaptive; optional locally configured workbook builder, not enabled by default or claimed official compatible. Same input, prompts, authority, tool settings apart from advertisement.",
+ "limits":"Historical observations only; no invented data, injected failure, or simulated performance; one pair not a general speed/accuracy claim."
+}

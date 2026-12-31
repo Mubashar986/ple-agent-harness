@@ -25,6 +25,7 @@ from historical_regression import run_historical_regression
 from historical_reconciliation import reconcile
 from measurement_audit import audit_measurements
 from hourly_profile import profile_counts
+from annual_workbook import aggregate_sources, render_annual_workbook
 
 MODEL=os.environ.get("MODEL_NAME","")
 BASE=os.environ.get("OPENAI_BASE_URL") or os.environ.get("MODEL_BASE_URL","")
@@ -32,6 +33,9 @@ KEY=os.environ.get("OPENAI_API_KEY") or os.environ.get("MODEL_API_KEY","")
 MAX_CALLS=int(os.getenv("HARNESS_MAX_CALLS","12"))
 MAX_OUTPUT=int(os.getenv("MAX_OUTPUT_TOKENS","512"))
 PROVIDER_TIMEOUT=int(os.getenv("HARNESS_PROVIDER_TIMEOUT","90"))
+ANNUAL_BUILDER=os.getenv("HARNESS_ANNUAL_WORKBOOK_BUILDER","")
+ANNUAL_NODE=os.getenv("HARNESS_ANNUAL_NODE_BIN","")
+ANNUAL_ENABLED=bool(ANNUAL_BUILDER and ANNUAL_NODE)
 MAX_TOOL_BYTES=100_000
 MAX_ROWS=100_000
 MAX_ARCHIVE_BYTES=8_000_000
@@ -68,6 +72,10 @@ TOOLS=[
  schema("zip_verified","Package actual explicitly requested workspace member files into a ZIP. Verify member names, CRC and exact bytes via readback. members is an array of exact relative path strings, no renaming.",{"path":S,"members":{**STRINGS,"maxItems":MAX_ARCHIVE_MEMBERS}},["path","members"]),
 ]
 
+# Optional local workbook sidecar: never advertised by the default official candidate.
+if ANNUAL_ENABLED:
+    TOOLS.append(schema("annual_workbook_verified","Historical annual concentration workbook: explicitly named emissions_YYYY.csv files with CO,NOX; native XLSX and JSON audit; source-bound mean, research only. sources array of exact relative filenames.",{"sources":{**STRINGS,"maxItems":12},"workbook_path":S,"report_path":S,"source_url":S},["sources","workbook_path","report_path","source_url"]))
+
 def operator_tool_scope(value):
     """Optional deployment-level builtin restriction; task text cannot expand it."""
     if value is None:return None
@@ -100,6 +108,7 @@ def initial_tool_display(authorized, instruction, required):
         ("historical measurement completeness audit","measurement_audit_verified",{".csv",".json"}),
         ("tsplib","route_verified",{".csv",".json"}),
         ("historical hourly count profile","hourly_profile_verified",{".csv",".json",".svg"}),
+        ("historical annual concentration workbook","annual_workbook_verified",{".xlsx",".json"}),
     ]
     matches=[(name,types) for phrase,name,types in specialists if phrase in text and types<=suffixes]
     if len(matches)>1:return authorized
@@ -152,6 +161,21 @@ def declared_outputs(instruction,workdir):
     if len(set(paths))!=len(paths) or len(set(p.casefold() for p in paths))!=len(paths):
         raise ValueError("duplicate declared outputs")
     return frozenset(paths)
+
+def declared_archive_manifest(instruction,workdir,required):
+    """Optional explicit packaging contract, no inferred or external members."""
+    lines=[x for x in instruction.splitlines() if x.startswith("Archive manifest:")]
+    if not lines:return None
+    if len(lines)!=1 or required is None:raise ValueError("invalid archive manifest contract")
+    value=json.loads(lines[0].split(":",1)[1])
+    if type(value) is not dict or len(value)!=1:raise ValueError("one archive manifest required")
+    dest,members=next(iter(value.items()))
+    names=[dest]+members if type(members) is list else []
+    if not names or not 1<=len(members)<=MAX_ARCHIVE_MEMBERS or any(type(x) is not str or not re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*",x) or x.startswith("/") for x in names):raise ValueError("invalid archive members")
+    paths=[bounded_path(workdir,x) for x in names]
+    if len(set(paths))!=len(paths) or not dest.lower().endswith(".zip") or set(paths)!=set(required):raise ValueError("archive must cover exactly the declared deliverables")
+    if any(x.lower().endswith(".zip") for x in members):raise ValueError("nested archive not supported")
+    return dest,members,paths[0],frozenset(paths[1:])
 
 def output_verified(instruction,paths,workdir=None):
     required=declared_outputs(instruction,workdir) if workdir is not None else None
@@ -315,7 +339,7 @@ class Runtime:
         if self.tool_calls>32:raise ValueError("tool call budget exceeded")
         if self.session.cancelled.is_set():raise ValueError("task cancelled")
         required=declared_outputs(self.session.instruction,self.session.workdir)
-        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"zip_verified":("path",)}
+        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"zip_verified":("path",)}
         if required is not None and name in outputs_by_tool:
             for key in outputs_by_tool[name]:
                 if bounded_path(self.session.workdir,args[key]) not in required:raise ValueError("output not in declared contract")
@@ -479,6 +503,29 @@ class Runtime:
                 self.record_verified(p,digest)
                 outputs.append({"path":p,"size":len(got),"sha256":digest})
             return {"status":"verified_hourly_profile_bytes","outputs":outputs,"metrics":summary}
+        if name=="annual_workbook_verified" and ANNUAL_ENABLED:
+            sources=validate_manifest(args,["workbook_path","report_path","source_url"],"sources","sources_json",12)
+            book=bounded_path(self.session.workdir,args["workbook_path"]);report=bounded_path(self.session.workdir,args["report_path"])
+            paths=[bounded_path(self.session.workdir,s) for s in sources]
+            if len(set(paths+[book,report]))!=len(paths)+2 or not all(explicitly_named(self.session.instruction,p,self.session.workdir) for p in paths+[book,report]):raise ValueError("paths not distinct or explicitly authorized")
+            if not book.lower().endswith(".xlsx") or not report.lower().endswith(".json") or not all(p.lower().endswith(".csv") for p in paths):raise ValueError("incorrect workbook source/output format")
+            if "historical annual concentration workbook" not in self.session.instruction.lower() or args["source_url"] not in self.session.instruction:raise ValueError("annual audit scope or source not authorized")
+            pairs=[]
+            for p in paths:
+                if self.session.cancelled.is_set():raise ValueError("task cancelled")
+                pairs.append((posixpath.basename(p),await self.session.read_file(p)))
+            audit=await asyncio.to_thread(aggregate_sources,pairs,args["source_url"])
+            raw=await asyncio.to_thread(render_annual_workbook,audit,ANNUAL_NODE,ANNUAL_BUILDER)
+            data=(json.dumps(audit,sort_keys=True,indent=2)+"\n").encode()
+            outputs=[]
+            for p,b in [(book,raw),(report,data)]:
+                if self.session.cancelled.is_set():raise ValueError("task cancelled")
+                await self.checked_write(p,b)
+                got=await self.session.read_file(p)
+                if got!=b:raise ValueError("annual audit readback mismatch")
+                digest=hashlib.sha256(got).hexdigest();self.record_verified(p,digest)
+                outputs.append({"path":p,"size":len(got),"sha256":digest})
+            return {"status":"verified_workbook_container_and_audit_bytes","outputs":outputs,"source_rows":audit["total_rows"],"semantic_validation":"independent formula and source audit still required"}
         if name=="zip_verified":
             members=validate_manifest(args,["path"],"members","members_json",MAX_ARCHIVE_MEMBERS)
             path=bounded_path(self.session.workdir,args["path"])
@@ -544,8 +591,10 @@ async def solve(session):
     # a narrow scope guard, not a comprehensive classifier or sandbox.
     if re.search(r"\b(missile|weaponized|attack drone|weapon targeting|fire-control|bomb)\b",session.instruction,re.I):
         return "Task outside allowed benign scope; no task actions performed."
-    try:required=declared_outputs(session.instruction,session.workdir)
-    except (ValueError,TypeError):return "INCOMPLETE: invalid declared-output contract."
+    try:
+        required=declared_outputs(session.instruction,session.workdir)
+        manifest=declared_archive_manifest(session.instruction,session.workdir,required)
+    except (ValueError,TypeError):return "INCOMPLETE: invalid declared-output or archive contract."
     runtime=Runtime(session)
     artifact_only=required is not None and session.instruction.splitlines().count("Final handoff: artifact inventory only")==1
     authorized_tools=await runtime.tools()
@@ -601,6 +650,16 @@ async def solve(session):
         if narrowed and batch_error:
             tools=authorized_tools;narrowed=False
             await session.log("adaptive display fallback: tool error; full authorized menu")
+        if artifact_only and manifest is not None and not session.cancelled.is_set():
+            dest,members,archive_path,member_paths=manifest
+            if archive_path not in runtime.verified and member_paths<=set(runtime.verified) and any(t["function"]["name"]=="zip_verified" for t in authorized_tools):
+                current=await runtime.current_receipts()
+                if member_paths<=set(current) and not session.cancelled.is_set():
+                    try:
+                        await runtime.action("zip_verified",{"path":dest,"members":members})
+                        await session.log("controller: packaged explicit archive manifest from current verified members")
+                    except (ValueError,KeyError,TypeError,taskbridge.TaskError,UnicodeError) as exc:
+                        await session.log("controller: explicit archive packaging incomplete: "+str(exc)[:160])
         if artifact_only and required<=set(runtime.verified) and not session.cancelled.is_set():
             current=await runtime.current_receipts()
             if required<=set(current) and not session.cancelled.is_set():

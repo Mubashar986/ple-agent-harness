@@ -1,0 +1,5 @@
+{
+ "reason":"Real primary full-menu trial produced correct native workbook and JSON, no ZIP after six calls, four read_text errors on large source files. Adaptive primary completed in two calls. Preserve both; attempt a bounded repair on the same actual full menu.",
+ "change":"Task explicitly supplies Archive manifest JSON mapping required ZIP to the exact set of other required outputs; terminal artifact-only mode. Controller may package only if every member has current verified bytes and zip_verified is already authorized. No source files or guessed members. Controller action is separately logged, not described as model-selected. Default behavior unchanged absent manifest.",
+ "test":"One real full-menu recovery run, same five measured files and model settings but changed instruction/logic. Not a matched policy comparison. Expect complete independently verified artifacts; if not, retain failure."
+}
