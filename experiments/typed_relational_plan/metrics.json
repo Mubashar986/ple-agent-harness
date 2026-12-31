@@ -1,0 +1,294 @@
+{
+  "experiment": "EXP037",
+  "groups": {
+    "direct": {
+      "actual_responses": 2,
+      "attempts": 2,
+      "complete": 0,
+      "completion_tokens": [
+        193,
+        150
+      ],
+      "inference_sec": [
+        89.14695935799682,
+        72.0130993519997
+      ],
+      "prompt_tokens": [
+        292,
+        286
+      ]
+    },
+    "typed": {
+      "actual_responses": 2,
+      "attempts": 2,
+      "complete": 2,
+      "completion_tokens": [
+        24,
+        24
+      ],
+      "inference_sec": [
+        16.613343188990257,
+        15.729364847997203
+      ],
+      "prompt_tokens": [
+        364,
+        358
+      ]
+    }
+  },
+  "matched_per_dataset_except_interface": {
+    "control": true,
+    "holdout": true
+  },
+  "primary_qwen": [
+    {
+      "actual_provider_response": true,
+      "complete": false,
+      "dataset": "control",
+      "elapsed_sec": 89.14848832599819,
+      "error": "OperationalError: near \"ON\": syntax error",
+      "finish_reason": "stop",
+      "host_compiled": false,
+      "inference_sec": 89.14695935799682,
+      "query_sha256": "1e04d8e303a40ca6179a79fbeb50ea6c5966e3f0e0c00815fadfc2ec3ec0387c",
+      "run": "01-control-direct",
+      "usage": {
+        "completion_tokens": 193,
+        "prompt_tokens": 292,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 485
+      },
+      "variant": "direct",
+      "verification": {}
+    },
+    {
+      "actual_provider_response": true,
+      "artifact_sha256": "8ab4d0dfd55256bee6fb17cc4fa451a4710536ecbb7cb3ffea81a9f25dcf2d98",
+      "complete": true,
+      "dataset": "control",
+      "elapsed_sec": 16.62734125299903,
+      "finish_reason": "stop",
+      "host_compiled": true,
+      "inference_sec": 16.613343188990257,
+      "plan": {
+        "join": "full",
+        "keys": [
+          "country_id",
+          "year"
+        ],
+        "metadata_join": "inner"
+      },
+      "query_sha256": "4ff22b70a05fd17ac17069739353f0cdf0a440fe05d33daa8c2b2ceb0d8eec62",
+      "run": "02-control-typed",
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 364,
+        "prompt_tokens_details": {
+          "cached_tokens": 264
+        },
+        "total_tokens": 388
+      },
+      "variant": "typed",
+      "verification": {
+        "actual_rows": 567,
+        "actual_status_counts": {
+          "both": 288,
+          "left_only": 159,
+          "right_only": 120
+        },
+        "complete": true,
+        "duplicate_keys": 0,
+        "expected_cells": 2268,
+        "expected_keys": 567,
+        "expected_status_counts": {
+          "both": 288,
+          "left_only": 159,
+          "right_only": 120
+        },
+        "mismatch_count": 0,
+        "missing_by_status": {},
+        "missing_keys": 0,
+        "ordered": true,
+        "unexpected_keys": 0,
+        "verified_cells": 2268
+      }
+    },
+    {
+      "actual_provider_response": true,
+      "artifact_sha256": "228f4f9c8c2c36b9dfacbf81a2dee46e087d5469430123bfb44b1a5d646ad110",
+      "complete": true,
+      "dataset": "holdout",
+      "elapsed_sec": 15.754631659990991,
+      "finish_reason": "stop",
+      "host_compiled": true,
+      "inference_sec": 15.729364847997203,
+      "plan": {
+        "join": "full",
+        "keys": [
+          "country_id",
+          "year"
+        ],
+        "metadata_join": "inner"
+      },
+      "query_sha256": "4ff22b70a05fd17ac17069739353f0cdf0a440fe05d33daa8c2b2ceb0d8eec62",
+      "run": "03-holdout-typed",
+      "usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 358,
+        "prompt_tokens_details": {
+          "cached_tokens": 46
+        },
+        "total_tokens": 382
+      },
+      "variant": "typed",
+      "verification": {
+        "actual_rows": 645,
+        "actual_status_counts": {
+          "both": 447,
+          "right_only": 198
+        },
+        "complete": true,
+        "duplicate_keys": 0,
+        "expected_cells": 2580,
+        "expected_keys": 645,
+        "expected_status_counts": {
+          "both": 447,
+          "right_only": 198
+        },
+        "mismatch_count": 0,
+        "missing_by_status": {},
+        "missing_keys": 0,
+        "ordered": true,
+        "unexpected_keys": 0,
+        "verified_cells": 2580
+      }
+    },
+    {
+      "actual_provider_response": true,
+      "complete": false,
+      "dataset": "holdout",
+      "elapsed_sec": 72.01436334500613,
+      "error": "OperationalError: near \"ON\": syntax error",
+      "finish_reason": "stop",
+      "host_compiled": false,
+      "inference_sec": 72.0130993519997,
+      "query_sha256": "7b7f2f3bcaa138fcd191d9dc36e1c975752910260ac61bece36d5222f40f87b1",
+      "run": "04-holdout-direct",
+      "usage": {
+        "completion_tokens": 150,
+        "prompt_tokens": 286,
+        "prompt_tokens_details": {
+          "cached_tokens": 258
+        },
+        "total_tokens": 436
+      },
+      "variant": "direct",
+      "verification": {}
+    }
+  ],
+  "scope": "Same real task/profile per pair; typed host handles syntax/serialization with limited choices, not arbitrary SQL capability. Two data pairs, one model attempt each condition, no broad causal timing claim. Separate Gemini UI settings, 1 pair on holdout only. No official score.",
+  "source_profile_js": {
+    "control": {
+      "intersection": 288,
+      "left": 447,
+      "left_only": 159,
+      "right": 408,
+      "right_only": 120,
+      "union": 567
+    },
+    "holdout": {
+      "intersection": 447,
+      "left": 447,
+      "left_only": 0,
+      "right": 645,
+      "right_only": 198,
+      "union": 645
+    }
+  },
+  "supplemental_gemini_ui": [
+    {
+      "actual_provider_response": true,
+      "artifact_sha256": "228f4f9c8c2c36b9dfacbf81a2dee46e087d5469430123bfb44b1a5d646ad110",
+      "complete": true,
+      "dataset": "holdout",
+      "host_compiled": true,
+      "model": "Gemini 3.8 Flash",
+      "plan": {
+        "join": "full",
+        "keys": [
+          "country_id",
+          "year"
+        ],
+        "metadata_join": "left"
+      },
+      "query_sha256": "f5723121a4d24cbe36c870b4cb35c7b6fe0a4d245d3d231a7a3d356d25d6fcae",
+      "run": "ui-typed",
+      "settings": "Medium thinking, no API key selected, optional tools off; new separate chat typed then direct; actual visible response transcribed, no raw source data sent",
+      "supplemental": true,
+      "token_scope": "UI display total, no prompt/completion breakdown",
+      "ui_displayed_tokens": 403,
+      "ui_reported_seconds": 5.0,
+      "variant": "typed",
+      "verification": {
+        "actual_rows": 645,
+        "actual_status_counts": {
+          "both": 447,
+          "right_only": 198
+        },
+        "complete": true,
+        "duplicate_keys": 0,
+        "expected_cells": 2580,
+        "expected_keys": 645,
+        "expected_status_counts": {
+          "both": 447,
+          "right_only": 198
+        },
+        "mismatch_count": 0,
+        "missing_by_status": {},
+        "missing_keys": 0,
+        "ordered": true,
+        "unexpected_keys": 0,
+        "verified_cells": 2580
+      }
+    },
+    {
+      "actual_provider_response": true,
+      "artifact_sha256": "228f4f9c8c2c36b9dfacbf81a2dee46e087d5469430123bfb44b1a5d646ad110",
+      "complete": true,
+      "dataset": "holdout",
+      "host_compiled": false,
+      "model": "Gemini 3.8 Flash",
+      "query_sha256": "f88ac80eaa9a8608c5bbee1eeab6d9bf2b7f1120dddeb489d456bfe20935f8c7",
+      "run": "ui-direct",
+      "settings": "Medium thinking, no API key selected, optional tools off; new separate chat typed then direct; actual visible response transcribed, no raw source data sent",
+      "supplemental": true,
+      "token_scope": "UI display total, no prompt/completion breakdown",
+      "ui_displayed_tokens": 539,
+      "ui_reported_seconds": 12.0,
+      "variant": "direct",
+      "verification": {
+        "actual_rows": 645,
+        "actual_status_counts": {
+          "both": 447,
+          "right_only": 198
+        },
+        "complete": true,
+        "duplicate_keys": 0,
+        "expected_cells": 2580,
+        "expected_keys": 645,
+        "expected_status_counts": {
+          "both": 447,
+          "right_only": 198
+        },
+        "mismatch_count": 0,
+        "missing_by_status": {},
+        "missing_keys": 0,
+        "ordered": true,
+        "unexpected_keys": 0,
+        "verified_cells": 2580
+      }
+    }
+  ]
+}
