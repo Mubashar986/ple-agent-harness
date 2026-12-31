@@ -1,0 +1,41 @@
+{
+  "source": "https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip",
+  "doi": "10.24432/C5PK67",
+  "license": "CC BY 4.0",
+  "author": "I-Cheng Yeh",
+  "sha256": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7",
+  "rows": 1030,
+  "unique_mixtures": 428,
+  "splits": {
+    "train": {
+      "rows": 389,
+      "mixtures": 170
+    },
+    "validation": {
+      "rows": 202,
+      "mixtures": 86
+    },
+    "calibration": {
+      "rows": 232,
+      "mixtures": 86
+    },
+    "test": {
+      "rows": 207,
+      "mixtures": 86
+    }
+  },
+  "seeds": [
+    1701,
+    1702,
+    1703
+  ],
+  "group_key": [
+    "cement",
+    "slag",
+    "ash",
+    "water",
+    "superplasticizer",
+    "coarse",
+    "fine"
+  ]
+}

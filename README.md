@@ -70,3 +70,7 @@ UCI Combined Cycle Power Plant, Tüfekci & Kaya (2014), DOI 10.24432/C5002N CC B
 - `controller.py`, `verifier.py` — preliminary deterministic source/artifact verification scaffold. Not yet evaluated on real-world order records.
 
 Previous fictional regression fixtures have been removed from the current branch at the owner's request and excluded from performance reporting. Future experiments use genuine permitted data and actual model inference. Private design and learning documents, credentials and gated data remain outside the public repository. Official PLE access and runner validation remain pending.
+
+## EXP-017: Generated executable uncertainty pipeline
+
+On 1,030 real UCI concrete measurements (428 mixtures), actual Gemini Hydrogen generated a script that ran three classical fits and produced four verified artifacts. Held group-disjoint 207 rows: RMSE 7.1069 MPa vs mean 15.4856; empirical interval coverage 192/207 rows but only 73/86 entire mixtures. No structural safety or official PLE claim. Reproducible code and summary: [EXP017](experiments/concrete_grouped_uncertainty/README.md).

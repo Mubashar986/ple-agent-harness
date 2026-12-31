@@ -1,0 +1,29 @@
+{
+  "task_contract": "pass",
+  "model": "gemini-4-hydrogen",
+  "model_ui_generation_seconds": 12.7,
+  "classical_fits": 3,
+  "held_rows": 207,
+  "held_mixtures": 86,
+  "selected": "hist_gradient",
+  "validation_rmse": {
+    "ridge": 10.337609894750955,
+    "extra_trees": 5.885001880979397,
+    "hist_gradient": 5.642687794665569,
+    "mean": 17.1852529275094
+  },
+  "calibration_n": 232,
+  "quantile_k": 210,
+  "radius_mpa": 13.622608462487452,
+  "held_rmse_mpa": 7.106851553838002,
+  "held_mae_mpa": 5.224201485297186,
+  "baseline_rmse_mpa": 15.485623024941557,
+  "baseline_mae_mpa": 12.497500643609682,
+  "row_covered": 192,
+  "row_coverage": 0.927536231884058,
+  "all_rows_covered_mixtures": 73,
+  "all_rows_covered_mixture_fraction": 0.8488372093023255,
+  "mean_interval_width_mpa": 27.245216924974905,
+  "nominal_row_target": 0.9,
+  "scope": "Historical measured material regression; empirical observations only. Mixture dependence invalidates naive row exchangeability guarantee. One code-generation task; manual relay, not official PLE or structural validation."
+}
