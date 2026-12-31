@@ -1,0 +1,1 @@
+{"type":"object","properties":{"rows":{"type":"array","minItems":33,"maxItems":33,"items":{"type":"object","properties":{"page":{"type":"integer"},"state":{"type":"string"},"values":{"type":"array","minItems":8,"maxItems":8,"items":{"type":"number","nullable":true}}},"required":["page","state","values"]}}},"required":["rows"]}

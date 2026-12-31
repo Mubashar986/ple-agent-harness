@@ -1,0 +1,18 @@
+{
+  "direct": {
+    "pass": true,
+    "findings": [],
+    "action": "accept presence only"
+  },
+  "structured": {
+    "pass": false,
+    "findings": [
+      {
+        "page": 4,
+        "state": "District of Columbia",
+        "reason": "values supplied for absent printed row"
+      }
+    ],
+    "action": "quarantine for review; no value rewriting"
+  }
+}
