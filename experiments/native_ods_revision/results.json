@@ -1,0 +1,100 @@
+{
+  "experiment": "EXP050",
+  "official_ple": false,
+  "model": "Qwen3-4B Q4_K_M local CPU",
+  "base_commit": "c120bb1c5af28026a266f2467db78ac5dd7f02f5",
+  "source_2025": "https://www.gov.uk/government/statistics/energy-consumption-in-the-uk-2025",
+  "source_2026": "https://www.gov.uk/government/statistics/energy-consumption-in-the-uk-2026",
+  "original_sha256": [
+    "8c9cc82cd974ce87da8327b8bfaa759cd3de14baee0254995e025ba984652c29",
+    "a189e006488eda830101d685db15c3e1a001befcd82ad34d05daca417df07977"
+  ],
+  "companion_crosschecks": 444,
+  "full_deterministic_replay_exact_cells": 392,
+  "selected_years": "1990..1999",
+  "attempts": [
+    {
+      "variant": "baseline",
+      "complete": false,
+      "task_elapsed_sec": 158.32062236399997,
+      "provider_attempts": 2,
+      "provider_responses": 1,
+      "tool_calls": 1,
+      "native_source_reads": [],
+      "both_originals_read": false,
+      "native_provenance_complete": false,
+      "read_operations": 1,
+      "write_operations": 0,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified"
+      ],
+      "revision_schema_required": [],
+      "first_request_bytes": 4544,
+      "prompt_tokens_observed": 987,
+      "completion_tokens_observed": 22,
+      "source_unchanged": true,
+      "independent_verification": null,
+      "hashes": null,
+      "deterministic_inventory": false,
+      "provider_error": "Second call HTTPError after 120.0807 sec; zero output writes"
+    },
+    {
+      "variant": "revision",
+      "complete": true,
+      "task_elapsed_sec": 45.785317248999945,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "tool_calls": 1,
+      "native_source_reads": [
+        {
+          "file": "primary2025.ods",
+          "sha256": "8c9cc82cd974ce87da8327b8bfaa759cd3de14baee0254995e025ba984652c29"
+        },
+        {
+          "file": "primary2026.ods",
+          "sha256": "a189e006488eda830101d685db15c3e1a001befcd82ad34d05daca417df07977"
+        }
+      ],
+      "both_originals_read": true,
+      "native_provenance_complete": true,
+      "read_operations": 8,
+      "write_operations": 2,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified",
+        "ods_revision_verified"
+      ],
+      "revision_schema_required": [
+        "path",
+        "old_path",
+        "new_path",
+        "sheet",
+        "old_headers",
+        "new_headers",
+        "first_year",
+        "last_year"
+      ],
+      "first_request_bytes": 5527,
+      "prompt_tokens_observed": 1252,
+      "completion_tokens_observed": 156,
+      "source_unchanged": true,
+      "independent_verification": {
+        "exact_cells": 77,
+        "total_cells": 77,
+        "shape": true,
+        "archive_exact": true,
+        "numeric_source_crosschecks": 444,
+        "complete": true
+      },
+      "hashes": {
+        "revision-results.zip": "1a656fef0170c6b67ae03d539ff115e38b4e625923b23963692a310ccc58138d",
+        "revision.csv": "982f2663b9615e1db339c3958edadaa59059e9fe80126fd1ef89824b43ec88d5"
+      },
+      "deterministic_inventory": true
+    }
+  ],
+  "interpretation": "One matched actual model pair. Generic run read the provided exact view, second provider attempt ended at 120 seconds without any output; semantic score unavailable. Typed run read both originals and delivered 77/77 exact cells and exact archive. This establishes successful completion in one pair, not a matched latency or accuracy gain against an incomplete run."
+}

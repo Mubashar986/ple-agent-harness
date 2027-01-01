@@ -47,6 +47,7 @@ ODS_BINDING=parse_ods_binding(os.getenv("HARNESS_ODS_SOURCE_BINDING"))
 if ODS_BINDING is not None and not ODS_JOIN_ENABLED:
     raise ValueError("source binding requires enabled ODS join")
 ODS_GROUPED_ENABLED=os.getenv("HARNESS_ODS_GROUPED")=="1"
+ODS_REVISION_ENABLED=os.getenv("HARNESS_ODS_REVISION")=="1"
 MAX_TOOL_BYTES=100_000
 MAX_ROWS=100_000
 MAX_ARCHIVE_BYTES=8_000_000
@@ -103,6 +104,9 @@ if ODS_JOIN_ENABLED:
         fn["parameters"]["required"].remove("ods_path")
 
 
+
+if ODS_REVISION_ENABLED:
+    TOOLS.append(schema("ods_revision_verified","Compare two designated original native ODS editions, not text views. Use exact ordered four normalized headers per edition including Year, two comparable measures, and context column. Joined common years, preserve old/new numeric strings, exact new-minus-old decimal deltas. Write verified CSV.",{"path":S,"old_path":S,"new_path":S,"sheet":S,"old_headers":{**STRINGS,"minItems":4,"maxItems":4},"new_headers":{**STRINGS,"minItems":4,"maxItems":4},"first_year":{"type":"integer"},"last_year":{"type":"integer"}},["path","old_path","new_path","sheet","old_headers","new_headers","first_year","last_year"]))
 
 if ODT_PROJECT_ENABLED:
     TOOLS.append(schema("odt_project_verified","Project exact requested columns from a native ODT table identified by a unique preceding caption prefix; resolves explicit vertical merges and preserves ordinary blanks and printed strings; writes verified CSV.",{"path":S,"source_path":S,"caption_prefix":S,"columns":{**STRINGS,"maxItems":12}},["path","source_path","caption_prefix","columns"]))
@@ -382,7 +386,7 @@ class Runtime:
         if self.tool_calls>32:raise ValueError("tool call budget exceeded")
         if self.session.cancelled.is_set():raise ValueError("task cancelled")
         required=declared_outputs(self.session.instruction,self.session.workdir)
-        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"numeric_docx_verified":("path",),"docx_project_verified":("path",),"odt_project_verified":("path",),"ods_join_verified":("path",),"ods_grouped_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
+        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"numeric_docx_verified":("path",),"docx_project_verified":("path",),"odt_project_verified":("path",),"ods_join_verified":("path",),"ods_grouped_verified":("path",),"ods_revision_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
         if required is not None and name in outputs_by_tool:
             for key in outputs_by_tool[name]:
                 if bounded_path(self.session.workdir,args[key]) not in required:raise ValueError("output not in declared contract")
@@ -435,6 +439,30 @@ class Runtime:
             if got!=payload:raise ValueError("CSV readback mismatch")
             h=hashlib.sha256(got).hexdigest();self.record_verified(path,h)
             return {"status":"verified_native_ODS_grouped_bytes","path":path,"size":len(got),"sha256":h,"audit":audit,"semantic_validation":"independent source audit required"}
+        if name=="ods_revision_verified" and ODS_REVISION_ENABLED:
+            from ods_revision import compare_editions
+            keys={"path","old_path","new_path","sheet","old_headers","new_headers","first_year","last_year"}
+            if type(args) is not dict or set(args)!=keys or any(type(args[k]) is not str for k in ("path","old_path","new_path","sheet")) or any(type(args[k]) is not int for k in ("first_year","last_year")) or any(type(args[k]) is not list or any(type(x) is not str for x in args[k]) for k in ("old_headers","new_headers")):
+                raise ValueError("invalid revision arguments")
+            ins=self.session.instruction
+            path,old,new=[bounded_path(self.session.workdir,args[k]) for k in ("path","old_path","new_path")]
+            if len({path,old,new})!=3 or not path.endswith(".csv") or not all(p.endswith(".ods") for p in (old,new)) or not all(explicitly_named(ins,p,self.session.workdir) for p in (path,old,new)):
+                raise ValueError("native revision paths not authorized")
+            for role,key in (("Old original","old_path"),("New original","new_path")):
+                if [x for x in ins.splitlines() if x.startswith(role+":")]!=[role+": "+args[key]]:raise ValueError("source role mismatch")
+            if "native ods edition comparison" not in ins.lower() or f'Year range: {args["first_year"]}..{args["last_year"]}' not in ins or args["sheet"] not in ins:
+                raise ValueError("native revision scope")
+            for role,key in (("Old headers","old_headers"),("New headers","new_headers")):
+                lines=[x[len(role)+2:] for x in ins.splitlines() if x.startswith(role+": ")]
+                if len(lines)!=1 or json.loads(lines[0])!=args[key]:raise ValueError("exact header correspondence not authorized")
+            old_raw=await self.session.read_file(old);new_raw=await self.session.read_file(new)
+            payload,audit=await asyncio.to_thread(compare_editions,old_raw,new_raw,args["sheet"],args["old_headers"],args["new_headers"],args["first_year"],args["last_year"])
+            if self.session.cancelled.is_set():raise ValueError("task cancelled")
+            await self.checked_write(path,payload)
+            got=await self.session.read_file(path)
+            if got!=payload:raise ValueError("CSV readback mismatch")
+            h=hashlib.sha256(got).hexdigest();self.record_verified(path,h)
+            return {"status":"verified_native_ODS_edition_comparison","path":path,"size":len(got),"sha256":h,"audit":audit,"semantic_validation":"independent source audit required"}
         if name=="ods_join_verified" and ODS_JOIN_ENABLED:
             from ods_projection import project_ods_join
             string_keys=("path","left_sheet","right_sheet")+(("ods_path",) if ODS_BINDING is None else ())
