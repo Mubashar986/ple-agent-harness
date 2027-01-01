@@ -1,0 +1,40 @@
+{
+  "experiment": "EXP047-R1-UI",
+  "original_experiment": "EXP047",
+  "model": "gemini-3.8-flash",
+  "route": "signed-in Google AI Studio Playground, no API key selected, direct text",
+  "settings": {
+    "thinking": "High",
+    "grounding": false,
+    "maps": false,
+    "url_context": false,
+    "function_calling": false,
+    "code_execution": false,
+    "structured_outputs": false
+  },
+  "actual_responses": 1,
+  "ui_time_seconds": 22.1,
+  "ui_displayed_token_count": 1869,
+  "token_count_scope": "UI display only; no provider usage fields",
+  "source": "https://www.gov.uk/government/statistics/energy-consumption-in-the-uk-2026",
+  "source_hashes": {
+    "ODS": "a189e006488eda830101d685db15c3e1a001befcd82ad34d05daca417df07977",
+    "XLSX": "44444ea7e84873a0b65471e7ed5181cfc0746e5d0fd064a2f4cb2769d73a8446",
+    "view": "dd31f6bac119d902446fd1266324fbfa131133e83e3bbcc30f361781d0f048a7"
+  },
+  "result": {
+    "exact_cells": 66,
+    "total_cells": 66,
+    "shape": true,
+    "archive_exact": true,
+    "numeric_source_crosschecks": 448,
+    "complete": true
+  },
+  "manual_relay": "CSV transcribed verbatim from UI response, ZIP manually packaged; no native tools",
+  "native_api_rerun_complete": false,
+  "official_ple": false,
+  "hashes": {
+    "energy-results.zip": "2b1510bc0f4a20d67dd6fd1a4a477c1919c7e86b5acd204c7ee07c78597f00fd",
+    "energy.csv": "770d3e4c1f7b6260eb1f2c46662b1f965641988ab9964954cc641b1288f1f67a"
+  }
+}
