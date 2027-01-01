@@ -1,0 +1,43 @@
+{
+  "experiment": "EXP046-R1-UI",
+  "original_experiment": "EXP046",
+  "model": "gemini-4-hydrogen",
+  "route": "signed-in Google AI Studio Playground, no API key selected, direct text",
+  "settings": {
+    "thinking": "High",
+    "grounding": false,
+    "url_context": false,
+    "function_calling": false,
+    "code_execution": false,
+    "structured_outputs": false
+  },
+  "actual_responses": 1,
+  "ui_time_seconds": 5.9,
+  "ui_displayed_token_count": 874,
+  "token_count_scope": "UI displayed count; no provider usage fields",
+  "source": "https://www.gov.uk/government/statistics/planning-inspectorate-statistical-release-19-august-2021",
+  "source_hashes": {
+    "ODT": "4358fc6b809ccc20618f5048f829425cb1acb779e18042f7f50ba5d63f985d0e",
+    "PDF": "0bdea0c7b3c43fb823bb81031822610e5179e28118a8a328c47707ee8215bac9",
+    "XLSX": "8217c9d4949f03658dd7df1b93c02346fde79046d9a29aad3af029614df5603a",
+    "view": "30891ae4a2e587d107d5a1831722c1143e1857d2a09f7865387ed81b3cc3301e"
+  },
+  "result": {
+    "exact_cells": 65,
+    "total_cells": 65,
+    "shape": [
+      13,
+      5
+    ],
+    "numeric_pdf_crosschecks": 36,
+    "workbook_rounding_checks": 36,
+    "archive_exact": true
+  },
+  "manual_relay": "CSV transcribed verbatim from rendered response, checked against actual model line, ZIP manually packaged; no autonomous file tools",
+  "native_api_rerun_complete": false,
+  "official_ple": false,
+  "hashes": {
+    "timeliness.csv": "16672e10cb5f9a18096d0ded58975866ca498dbb688167675fd719989a9aa3f0",
+    "timeliness-results.zip": "deaa2ae719d37b5c0faf8abed793d62fd58a96dc1686abc5739c03d6397c32eb"
+  }
+}
