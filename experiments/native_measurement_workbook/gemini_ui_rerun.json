@@ -1,0 +1,59 @@
+{
+  "experiment": "EXP051-R1",
+  "model": "Gemini Helium",
+  "provider": "Google AI Studio signed-in free UI, Low; no key selected; tools off",
+  "actual_model_responses": 1,
+  "native_api_calls": 0,
+  "ui_duration_seconds": 11.6,
+  "ui_displayed_tokens": 2598,
+  "local_cpu_seconds": 0.6501627609977731,
+  "source_url": "https://catalog.data.gov/dataset/srm-2197-lot-ll-198-low-energy-charpy-v-notch-specimens-self-verification-2-mm-striker",
+  "source_sha256": "6d9ede48d117dbc68a764d9b81769786a9add4dab0be44dc4e78391cf4e1bc71",
+  "protocol": "Original source and independent verifier; standalone code manually transcribed from response edit view, no modifications saved; not matched native tool/API experiment",
+  "historical_api_attempts": "Two Gemini 3.8 Flash and one Helium HTTP503, no response",
+  "verification": {
+    "complete": true,
+    "source_rows": 72,
+    "source_cells": 144,
+    "groups": 3,
+    "formula_cells": 15,
+    "cached_values": 15,
+    "csv_cells": 24,
+    "chart_ranges": 2,
+    "chart_cache_points": 6,
+    "archive_exact": true,
+    "stats": [
+      [
+        "SI",
+        24,
+        20.235,
+        0.8158964128624043,
+        18.49,
+        21.74
+      ],
+      [
+        "TK",
+        23,
+        17.41913043478261,
+        1.1664277752783114,
+        15.28,
+        19.18
+      ],
+      [
+        "TO",
+        25,
+        19.6848,
+        0.8474379033297956,
+        17.99,
+        20.67
+      ]
+    ]
+  },
+  "visual_review": "Summary and Measurements inspected; formula caches and chart data passed. Rendered chart auto-starts at 16 J; explicit zero baseline desirable for bar chart. Caveat wraps over several lines. No live spreadsheet-app recalculation tested.",
+  "official_ple": false,
+  "artifacts_sha256": {
+    "summary.csv": "c3ba6d7c7e0eb0cf91f001c794e36af712153c452756983b96aecee6092e53c2",
+    "measurements.xlsx": "534f8b35a1309b34f36f306415106dce8fbc774ca9705291a6c4e56df80e450f",
+    "measurement-results.zip": "2b2eb09ae519a0848e124750dcfbb131eb4fb494a37caa6f60ab4092a9cf44f0"
+  }
+}
