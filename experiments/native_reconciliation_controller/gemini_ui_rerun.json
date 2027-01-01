@@ -1,0 +1,47 @@
+{
+  "experiment": "EXP028 historical real-data replay",
+  "source": "https://doi.org/10.24432/C5W894",
+  "license": "CC BY 4.0",
+  "archive_sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+  "route": "Google AI Studio UI; manual verbatim code transcription, execution and repair; not native API or matched comparison",
+  "attempts": [
+    {
+      "model": "gemini-3.8-flash",
+      "thinking": "High",
+      "observed_ui_seconds": 186,
+      "display_tokens": 1369,
+      "outcome": "Stopped after 180 seconds still streaming; partial code, no execution or artifacts"
+    },
+    {
+      "model": "gemini-helium",
+      "thinking": "Low",
+      "observed_ui_seconds": 8.0,
+      "display_tokens": 2296,
+      "outcome": "Complete script, 3 outputs, original verifier failed on boolean vs integer daily_counts_reconciled"
+    },
+    {
+      "model": "gemini-helium",
+      "thinking": "Low",
+      "observed_ui_seconds": 3.4,
+      "display_tokens_cumulative": 2423,
+      "outcome": "One field replacement requested and returned; exact unchanged verifier passed"
+    }
+  ],
+  "initial_script_elapsed_seconds_measured_shell": 0.185,
+  "repaired_script_elapsed_seconds_measured_shell": 0.391,
+  "checks_passed": 1191,
+  "checks_total": 1191,
+  "days": 731,
+  "hours": 17379,
+  "groups": 48,
+  "rentals": 3292679,
+  "absent_hour_slots": 165,
+  "archive_verified": true,
+  "csv_unchanged_by_repair": true,
+  "output_sha256": {
+    "bike-monthly.csv": "2912270a1fe70edc2027df82900457d80e9383c24b4e2480b53779e7b59fe39b",
+    "bike-audit.json": "5d9606850662a0fb9cad49ac3a18142cb11827727ce75bd73003917e068a0787",
+    "bike-results.zip": "131c8ac7dbad8e8c3062e03dc7bf98f989aab2f700d597988bcb7267e517bedc"
+  },
+  "limitations": "Prompt did not explicitly state type for daily_counts_reconciled; repair informed by actual checker. Different model, thinking and prompt length; no speed attribution. UI displayed token totals are not native API usage. Not official PLE."
+}
