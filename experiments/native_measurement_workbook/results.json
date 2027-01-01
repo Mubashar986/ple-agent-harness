@@ -1,0 +1,75 @@
+{
+  "experiment": "EXP051",
+  "official_ple": false,
+  "model": "Qwen3-4B Q4_K_M local CPU",
+  "base_commit": "019208f8372ee06f9404c789cca6ccfd2bae979d",
+  "source": "https://catalog.data.gov/dataset/srm-2197-lot-ll-198-low-energy-charpy-v-notch-specimens-self-verification-2-mm-striker",
+  "source_sha256": "6d9ede48d117dbc68a764d9b81769786a9add4dab0be44dc4e78391cf4e1bc71",
+  "attempt": {
+    "complete": true,
+    "task_elapsed_sec": 30.64277215799939,
+    "provider_attempts": 1,
+    "provider_responses": 1,
+    "tool_calls": 1,
+    "native_source_reads": [
+      {
+        "file": "original.xlsx",
+        "sha256": "6d9ede48d117dbc68a764d9b81769786a9add4dab0be44dc4e78391cf4e1bc71"
+      }
+    ],
+    "read_operations": 11,
+    "write_operations": 3,
+    "advertised_tools": [
+      "zip_verified",
+      "measurement_workbook_verified"
+    ],
+    "prompt_tokens_observed": 839,
+    "completion_tokens_observed": 94,
+    "source_unchanged": true,
+    "deterministic_inventory": true,
+    "independent_verification": {
+      "complete": true,
+      "source_rows": 72,
+      "source_cells": 144,
+      "groups": 3,
+      "formula_cells": 15,
+      "cached_values": 15,
+      "csv_cells": 24,
+      "chart_ranges": 2,
+      "chart_cache_points": 6,
+      "archive_exact": true,
+      "stats": [
+        [
+          "SI",
+          24,
+          20.235,
+          0.8158964128624043,
+          18.49,
+          21.74
+        ],
+        [
+          "TK",
+          23,
+          17.41913043478261,
+          1.1664277752783114,
+          15.28,
+          19.18
+        ],
+        [
+          "TO",
+          25,
+          19.6848,
+          0.8474379033297956,
+          17.99,
+          20.67
+        ]
+      ]
+    },
+    "hashes": {
+      "measurement-results.zip": "0903c4e5da10891498fcd2352c992dd721a81d39fa9489ccdc9c5cbaf1cb0bd6",
+      "measurements.xlsx": "c192a732c3a5a462110b3d2e236ac6de2e82666f3cec482b099ca0ffe15cd57a",
+      "summary.csv": "cdf12e1ee19818de824c55a5db699dc5c742baebb69d4850096490f70cbfe810"
+    }
+  },
+  "interpretation": "One real typed capability run. Historical descriptive statistics only, no certification or safety decision, no baseline comparison or model training. Native editable formulas and caches verified independently; no spreadsheet-app recalculation or rendering claim."
+}

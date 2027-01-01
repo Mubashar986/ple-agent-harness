@@ -47,6 +47,7 @@ ODS_BINDING=parse_ods_binding(os.getenv("HARNESS_ODS_SOURCE_BINDING"))
 if ODS_BINDING is not None and not ODS_JOIN_ENABLED:
     raise ValueError("source binding requires enabled ODS join")
 ODS_GROUPED_ENABLED=os.getenv("HARNESS_ODS_GROUPED")=="1"
+MEASUREMENT_WORKBOOK_ENABLED=os.getenv("HARNESS_MEASUREMENT_WORKBOOK")=="1"
 ODS_REVISION_ENABLED=os.getenv("HARNESS_ODS_REVISION")=="1"
 MAX_TOOL_BYTES=100_000
 MAX_ROWS=100_000
@@ -104,6 +105,9 @@ if ODS_JOIN_ENABLED:
         fn["parameters"]["required"].remove("ods_path")
 
 
+
+if MEASUREMENT_WORKBOOK_ENABLED:
+    TOOLS.append(schema("measurement_workbook_verified","Build native editable historical descriptive measurement XLSX and CSV from exact original Machine/Energy (J) worksheet, grouped count/mean/sample SD/min/max. Not conformity or certification.",{"source_path":S,"sheet":S,"workbook_path":S,"csv_path":S,"source_url":S},["source_path","sheet","workbook_path","csv_path","source_url"]))
 
 if ODS_REVISION_ENABLED:
     TOOLS.append(schema("ods_revision_verified","Compare two designated original native ODS editions, not text views. Use exact ordered four normalized headers per edition including Year, two comparable measures, and context column. Joined common years, preserve old/new numeric strings, exact new-minus-old decimal deltas. Write verified CSV.",{"path":S,"old_path":S,"new_path":S,"sheet":S,"old_headers":{**STRINGS,"minItems":4,"maxItems":4},"new_headers":{**STRINGS,"minItems":4,"maxItems":4},"first_year":{"type":"integer"},"last_year":{"type":"integer"}},["path","old_path","new_path","sheet","old_headers","new_headers","first_year","last_year"]))
@@ -386,7 +390,7 @@ class Runtime:
         if self.tool_calls>32:raise ValueError("tool call budget exceeded")
         if self.session.cancelled.is_set():raise ValueError("task cancelled")
         required=declared_outputs(self.session.instruction,self.session.workdir)
-        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"numeric_docx_verified":("path",),"docx_project_verified":("path",),"odt_project_verified":("path",),"ods_join_verified":("path",),"ods_grouped_verified":("path",),"ods_revision_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
+        outputs_by_tool={"measurement_workbook_verified":("workbook_path","csv_path"),"write_verified":("path",),"numeric_pdf_verified":("path",),"numeric_docx_verified":("path",),"docx_project_verified":("path",),"odt_project_verified":("path",),"ods_join_verified":("path",),"ods_grouped_verified":("path",),"ods_revision_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
         if required is not None and name in outputs_by_tool:
             for key in outputs_by_tool[name]:
                 if bounded_path(self.session.workdir,args[key]) not in required:raise ValueError("output not in declared contract")
@@ -439,6 +443,24 @@ class Runtime:
             if got!=payload:raise ValueError("CSV readback mismatch")
             h=hashlib.sha256(got).hexdigest();self.record_verified(path,h)
             return {"status":"verified_native_ODS_grouped_bytes","path":path,"size":len(got),"sha256":h,"audit":audit,"semantic_validation":"independent source audit required"}
+        if name=="measurement_workbook_verified" and MEASUREMENT_WORKBOOK_ENABLED:
+            from native_measurement import build_measurement
+            validate(args,["source_path","sheet","workbook_path","csv_path","source_url"])
+            ins=self.session.instruction
+            src,wb,csvpath=[bounded_path(self.session.workdir,args[k]) for k in ("source_path","workbook_path","csv_path")]
+            if len({src,wb,csvpath})!=3 or not src.endswith(".xlsx") or not wb.endswith(".xlsx") or not csvpath.endswith(".csv") or not all(explicitly_named(ins,p,self.session.workdir) for p in (src,wb,csvpath)):
+                raise ValueError("native workbook scope")
+            if "historical descriptive measurement workbook" not in ins.lower() or f'Original: {args["source_path"]}' not in ins.splitlines() or f'Sheet: {args["sheet"]}' not in ins.splitlines() or f'Source URL: {args["source_url"]}' not in ins.splitlines():
+                raise ValueError("source designation mismatch")
+            raw=await self.session.read_file(src)
+            payload,table,audit=await asyncio.to_thread(build_measurement,raw,args["sheet"],args["source_url"])
+            for path,content in ((wb,payload),(csvpath,table)):
+                if self.session.cancelled.is_set():raise ValueError("task cancelled")
+                await self.checked_write(path,content)
+                got=await self.session.read_file(path)
+                if got!=content:raise ValueError("readback")
+                self.record_verified(path,hashlib.sha256(got).hexdigest())
+            return {"status":"verified_native_workbook_bytes","audit":audit,"semantic_validation":"independent source and formula verification required"}
         if name=="ods_revision_verified" and ODS_REVISION_ENABLED:
             from ods_revision import compare_editions
             keys={"path","old_path","new_path","sheet","old_headers","new_headers","first_year","last_year"}
