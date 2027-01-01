@@ -1,0 +1,116 @@
+{
+  "experiment": "EXP049",
+  "official_ple": false,
+  "model": "Qwen3-4B Q4_K_M local CPU",
+  "base_commit": "437364c86ebf736a30c14750ff75b3f321617cc2",
+  "source_2025": "https://www.gov.uk/government/statistics/energy-consumption-in-the-uk-2025",
+  "source_2026": "https://www.gov.uk/government/statistics/energy-consumption-in-the-uk-2026",
+  "frozen_parser_sha256": "6dbf95162287fc1a082bad08afa81d631a88273880bd38b9d9906cf7ca1284fa",
+  "source_digests": {
+    "archive_2025": "8c9cc82cd974ce87da8327b8bfaa759cd3de14baee0254995e025ba984652c29",
+    "original_2026": "a189e006488eda830101d685db15c3e1a001befcd82ad34d05daca417df07977",
+    "companion_2026": "44444ea7e84873a0b65471e7ed5181cfc0746e5d0fd064a2f4cb2769d73a8446"
+  },
+  "attempts": [
+    {
+      "variant": "raw-path",
+      "complete": true,
+      "task_elapsed_sec": 44.49348520199999,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "tool_calls": 1,
+      "native_source_reads": [
+        {
+          "file": "primary2026.ods",
+          "sha256": "a189e006488eda830101d685db15c3e1a001befcd82ad34d05daca417df07977"
+        }
+      ],
+      "authoritative_source_read": true,
+      "archive_source_reads": 0,
+      "read_operations": 7,
+      "write_operations": 2,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified",
+        "ods_join_verified"
+      ],
+      "join_schema_required": [
+        "path",
+        "ods_path",
+        "left_sheet",
+        "right_sheet",
+        "first_year",
+        "last_year",
+        "columns"
+      ],
+      "first_request_bytes": 5020,
+      "prompt_tokens_observed": 1140,
+      "completion_tokens_observed": 124,
+      "source_unchanged": true,
+      "independent_verification": {
+        "exact_cells": 42,
+        "total_cells": 42,
+        "shape": true,
+        "archive_exact": true,
+        "numeric_source_crosschecks": 448,
+        "complete": true
+      },
+      "hashes": {
+        "energy-results.zip": "1b7ffc602562159f3bb4c61498294cbf292757b1fd294b994d977a4e791940b2",
+        "energy.csv": "e5d1e6296cabfe9932fc33e939b8fa3d1013c53b87df5d1c755e02f8b260e70a"
+      },
+      "deterministic_inventory": true
+    },
+    {
+      "variant": "bound-role",
+      "complete": true,
+      "task_elapsed_sec": 49.71315217299991,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "tool_calls": 1,
+      "native_source_reads": [
+        {
+          "file": "primary2026.ods",
+          "sha256": "a189e006488eda830101d685db15c3e1a001befcd82ad34d05daca417df07977"
+        }
+      ],
+      "authoritative_source_read": true,
+      "archive_source_reads": 0,
+      "read_operations": 7,
+      "write_operations": 2,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified",
+        "ods_join_verified"
+      ],
+      "join_schema_required": [
+        "path",
+        "left_sheet",
+        "right_sheet",
+        "first_year",
+        "last_year",
+        "columns"
+      ],
+      "first_request_bytes": 4806,
+      "prompt_tokens_observed": 1082,
+      "completion_tokens_observed": 111,
+      "source_unchanged": true,
+      "independent_verification": {
+        "exact_cells": 42,
+        "total_cells": 42,
+        "shape": true,
+        "archive_exact": true,
+        "numeric_source_crosschecks": 448,
+        "complete": true
+      },
+      "hashes": {
+        "energy-results.zip": "1b7ffc602562159f3bb4c61498294cbf292757b1fd294b994d977a4e791940b2",
+        "energy.csv": "e5d1e6296cabfe9932fc33e939b8fa3d1013c53b87df5d1c755e02f8b260e70a"
+      },
+      "deterministic_inventory": true
+    }
+  ],
+  "interpretation": "One actual matched pair. Both arms read the requested 2026 original and produced identical correct outputs. The bound schema removed one argument and reduced observed prompt and completion tokens, but elapsed time increased; no demonstrated accuracy or latency benefit. No broader security or official benchmark claim."
+}

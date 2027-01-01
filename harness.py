@@ -27,6 +27,7 @@ from measurement_audit import audit_measurements
 from hourly_profile import profile_counts
 from annual_workbook import aggregate_sources, render_annual_workbook
 from typed_relational import build as build_relational
+from source_binding import parse_ods_binding, validate_task_binding, verify_bound_bytes
 
 MODEL=os.environ.get("MODEL_NAME","")
 BASE=os.environ.get("OPENAI_BASE_URL") or os.environ.get("MODEL_BASE_URL","")
@@ -42,6 +43,9 @@ DOCX_ENABLED=os.getenv("HARNESS_NUMERIC_DOCX")=="1"
 DOCX_PROJECT_ENABLED=os.getenv("HARNESS_DOCX_PROJECT")=="1"
 ODT_PROJECT_ENABLED=os.getenv("HARNESS_ODT_PROJECT")=="1"
 ODS_JOIN_ENABLED=os.getenv("HARNESS_ODS_JOIN")=="1"
+ODS_BINDING=parse_ods_binding(os.getenv("HARNESS_ODS_SOURCE_BINDING"))
+if ODS_BINDING is not None and not ODS_JOIN_ENABLED:
+    raise ValueError("source binding requires enabled ODS join")
 ODS_GROUPED_ENABLED=os.getenv("HARNESS_ODS_GROUPED")=="1"
 MAX_TOOL_BYTES=100_000
 MAX_ROWS=100_000
@@ -91,6 +95,13 @@ if ODS_GROUPED_ENABLED:
 
 if ODS_JOIN_ENABLED:
     TOOLS.append(schema("ods_join_verified","Join two named native ODS worksheets by unique Year. Read the ORIGINAL .ods workbook, never a text/CSV view. Preserve cached numeric values and exact ordered headers, check shared fields, skip blank padding; write verified CSV.",{"path":{"type":"string","description":"Output CSV path explicitly requested by task"},"ods_path":{"type":"string","pattern":"[.]ods$","description":"Path of the original native .ods workbook, NOT source-view.txt or any text/CSV extraction"},"left_sheet":S,"right_sheet":S,"first_year":{"type":"integer"},"last_year":{"type":"integer"},"columns":{**STRINGS,"maxItems":16}},["path","ods_path","left_sheet","right_sheet","first_year","last_year","columns"]))
+    if ODS_BINDING is not None:
+        # Do not expose a redundant source-path choice to the model.
+        fn=TOOLS[-1]["function"]
+        fn["description"]="Join two native ODS worksheets using the operator-bound requested original workbook. Preserve cached values and exact headers; check shared fields, skip blank padding; write verified CSV."
+        fn["parameters"]["properties"].pop("ods_path")
+        fn["parameters"]["required"].remove("ods_path")
+
 
 
 if ODT_PROJECT_ENABLED:
@@ -311,6 +322,7 @@ class Runtime:
         self.tool_calls=0
         self.mcp={}
         self.operator_scope=operator_tool_scope(os.getenv("HARNESS_ALLOWED_BUILTINS"))
+        validate_task_binding(ODS_BINDING,session.instruction)
     def checkpoint(self,verified=None,phase="last_verified_before_interruption"):
         """Compact receipt-backed handoff; never present byte integrity as semantics."""
         v=self.verified if verified is None else verified
@@ -425,16 +437,19 @@ class Runtime:
             return {"status":"verified_native_ODS_grouped_bytes","path":path,"size":len(got),"sha256":h,"audit":audit,"semantic_validation":"independent source audit required"}
         if name=="ods_join_verified" and ODS_JOIN_ENABLED:
             from ods_projection import project_ods_join
-            keys={"path","ods_path","left_sheet","right_sheet","first_year","last_year","columns"}
-            if type(args) is not dict or set(args)!=keys or any(type(args[k]) is not str for k in ("path","ods_path","left_sheet","right_sheet")) or any(type(args[k]) is not int for k in ("first_year","last_year")) or type(args["columns"]) is not list or any(type(c) is not str for c in args["columns"]):
+            string_keys=("path","left_sheet","right_sheet")+(("ods_path",) if ODS_BINDING is None else ())
+            keys=set(string_keys)|{"first_year","last_year","columns"}
+            if type(args) is not dict or set(args)!=keys or any(type(args[k]) is not str for k in string_keys) or any(type(args[k]) is not int for k in ("first_year","last_year")) or type(args["columns"]) is not list or any(type(c) is not str for c in args["columns"]):
                 raise ValueError("invalid ODS join arguments")
-            path=bounded_path(self.session.workdir,args["path"]); source=bounded_path(self.session.workdir,args["ods_path"])
+            path=bounded_path(self.session.workdir,args["path"])
+            source=bounded_path(self.session.workdir,args["ods_path"] if ODS_BINDING is None else ODS_BINDING[0])
             instruction=self.session.instruction
             if not explicitly_named(instruction,path,self.session.workdir) or not path.lower().endswith(".csv") or not explicitly_named(instruction,source,self.session.workdir) or not source.lower().endswith(".ods"):
                 raise ValueError("Use the explicitly authorized original .ods workbook in ods_path, never the text view; CSV destination must be explicitly requested")
             if "native ods annual join" not in instruction.lower() or any(v not in instruction for v in (args["left_sheet"],args["right_sheet"],*args["columns"])) or f'Year range: {args["first_year"]}..{args["last_year"]}' not in instruction:
                 raise ValueError("ODS sheet, column or year range not authorized")
             raw=await self.session.read_file(source)
+            verify_bound_bytes(ODS_BINDING,raw)
             payload,audit=await asyncio.to_thread(project_ods_join,raw,args["left_sheet"],args["right_sheet"],args["first_year"],args["last_year"],args["columns"])
             if self.session.cancelled.is_set():raise ValueError("task cancelled")
             await self.checked_write(path,payload)
@@ -745,7 +760,8 @@ async def solve(session):
         required=declared_outputs(session.instruction,session.workdir)
         manifest=declared_archive_manifest(session.instruction,session.workdir,required)
     except (ValueError,TypeError):return "INCOMPLETE: invalid declared-output or archive contract."
-    runtime=Runtime(session)
+    try:runtime=Runtime(session)
+    except (ValueError,TypeError):return "INCOMPLETE: invalid operator source binding or tool scope."
     artifact_only=required is not None and session.instruction.splitlines().count("Final handoff: artifact inventory only")==1
     authorized_tools=await runtime.tools()
     adaptive=os.getenv("HARNESS_ADAPTIVE_DISPLAY")=="1"
