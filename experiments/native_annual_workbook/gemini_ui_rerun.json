@@ -1,0 +1,52 @@
+{
+  "experiment": "EXP034-R1",
+  "model": "Gemini Helium",
+  "provider": "Google AI Studio free signed-in UI; Low; tools off; no API key selected",
+  "actual_model_responses": 1,
+  "native_api_calls": 0,
+  "ui_duration_seconds": 15.3,
+  "ui_displayed_tokens": 4153,
+  "local_cpu_seconds": 0.6495200450008269,
+  "source": "https://doi.org/10.24432/C5WC95",
+  "source_archive_sha256": "55fdb1acc25f05bd9c77aac285c424e9154ffb0dbf1bbadb56b69a1142231295",
+  "protocol": "same public archive and original independent verifier; UI-generated standalone code, not matched native full/adaptive experiment",
+  "code_transfer": "manual verbatim transcription from response edit view, no edits saved",
+  "verification": {
+    "archive_members_verified": 2,
+    "audit_aggregate_checks": 66,
+    "equal_year_means": {
+      "CO": "2.3735475340576956823396710816931188674526597780664",
+      "NOX": "65.265930272937325380789863061930540064865389180728"
+    },
+    "exact_formula_strings_verified": 25,
+    "formula_cached_values_verified": 25,
+    "no_cached_formula_errors": true,
+    "rows": 36733,
+    "sheets": [
+      "Summary",
+      "Sources"
+    ],
+    "source_cells_verified": 73466,
+    "weighted_means": {
+      "CO": "2.3724682489126943075708491002640677320120872240220",
+      "NOX": "65.293067269212969264693871995208667955244602945580"
+    },
+    "workbook_source_cells_verified": 50
+  },
+  "js_validation": {
+    "rows": 36733,
+    "checks": 55,
+    "pass": true
+  },
+  "rendered_sheets_inspected": [
+    "Summary",
+    "Sources"
+  ],
+  "official_ple": false,
+  "artifacts_sha256": {
+    "emissions-summary.xlsx": "9be99814e4feae0cc93ebe3fccaa170e118d72c0ac649715ec56d693f1c0f265",
+    "emissions-audit.json": "07abad62ef47e42a8b76989344b969422a439ab83596702ca7c0d03ac8b056f8",
+    "emissions-results.zip": "fc7f24a7f5380a54eed5b77ff6472e0d9d1522406dbd7ad1561ed43e719b202c"
+  },
+  "dependency": "xlsxwriter 3.3.5"
+}
