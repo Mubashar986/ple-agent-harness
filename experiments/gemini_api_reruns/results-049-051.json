@@ -1,0 +1,191 @@
+{
+  "date": "2027-01-01",
+  "status": "three of 46 previous tasks with verified Gemini API artifact; fourth attempted but blocked",
+  "verified_prior_tasks": 3,
+  "completed_matched_pairs": 0,
+  "official_dev_artifacts": 0,
+  "no_local_model": true,
+  "no_mock_data": true,
+  "EXP049": {
+    "original_commit": "c120bb1c5af28026a266f2467db78ac5dd7f02f5",
+    "original_source_is_public": true,
+    "runs": [
+      {
+        "arm": "hydrogen-049-raw-path",
+        "categorization": "verified 42/42 with 448 source checks",
+        "request_files": 1,
+        "response_files": 1,
+        "sanitized_completed_calls": [
+          {
+            "call": 1,
+            "status": 200,
+            "elapsed_sec": 5.534188275998531,
+            "usage": {
+              "completion_tokens": 155,
+              "prompt_tokens": 1062,
+              "total_tokens": 1306
+            },
+            "tool_names": [
+              "read_text",
+              "ods_join_verified"
+            ]
+          }
+        ],
+        "result": {
+          "provider_model": "gemini-4-hydrogen",
+          "variant": "raw-path",
+          "complete": true,
+          "provider_attempts": 1,
+          "provider_responses": 1,
+          "task_elapsed_sec": 5.636072156001319,
+          "prompt_tokens_observed": 1062,
+          "completion_tokens_observed": 155,
+          "read_operations": 8,
+          "write_operations": 2,
+          "independent_verification": {
+            "exact_cells": 42,
+            "total_cells": 42,
+            "shape": true,
+            "archive_exact": true,
+            "numeric_source_crosschecks": 448,
+            "complete": true
+          },
+          "hashes": {
+            "energy-results.zip": "1b7ffc602562159f3bb4c61498294cbf292757b1fd294b994d977a4e791940b2",
+            "energy.csv": "e5d1e6296cabfe9932fc33e939b8fa3d1013c53b87df5d1c755e02f8b260e70a"
+          },
+          "source_unchanged": true
+        }
+      },
+      {
+        "arm": "hydrogen-049-bound-role",
+        "categorization": "deadline interruption, no observed provider response, zero writes",
+        "request_files": 1,
+        "response_files": 0,
+        "sanitized_completed_calls": [],
+        "result": {
+          "provider_model": "gemini-4-hydrogen",
+          "variant": "bound-role",
+          "complete": false,
+          "provider_attempts": 1,
+          "provider_responses": 0,
+          "task_elapsed_sec": 120.25751634900007,
+          "prompt_tokens_observed": 0,
+          "completion_tokens_observed": 0,
+          "read_operations": 0,
+          "write_operations": 0,
+          "source_unchanged": true
+        }
+      },
+      {
+        "arm": "hydrogen-049-bound-retry",
+        "categorization": "second deadline interruption, no observed response, zero writes",
+        "request_files": 1,
+        "response_files": 0,
+        "sanitized_completed_calls": [],
+        "result": {
+          "provider_model": "gemini-4-hydrogen",
+          "variant": "bound-role",
+          "complete": false,
+          "provider_attempts": 1,
+          "provider_responses": 0,
+          "task_elapsed_sec": 120.14404043300055,
+          "prompt_tokens_observed": 0,
+          "completion_tokens_observed": 0,
+          "read_operations": 0,
+          "write_operations": 0,
+          "source_unchanged": true
+        }
+      }
+    ]
+  },
+  "EXP051": {
+    "original_commit": "33e6f58669ee7139ad74fe9e5312000430a17758",
+    "runs": [
+      {
+        "arm": "flash38-051-native",
+        "categorization": "service HTTP503, no response",
+        "request_files": 1,
+        "response_files": 0,
+        "sanitized_completed_calls": [
+          {
+            "call": 1,
+            "http_status": 503,
+            "error": "HTTPError",
+            "elapsed_sec": 4.097662692000085,
+            "tool_names": []
+          }
+        ],
+        "result": {
+          "provider_model": "gemini-3.8-flash",
+          "variant": "native",
+          "complete": false,
+          "provider_attempts": 1,
+          "provider_responses": 0,
+          "task_elapsed_sec": 4.125362859000234,
+          "prompt_tokens_observed": 0,
+          "completion_tokens_observed": 0,
+          "read_operations": 0,
+          "write_operations": 0,
+          "source_unchanged": true
+        }
+      },
+      {
+        "arm": "flash38-051-retry",
+        "categorization": "service HTTP503, no response",
+        "request_files": 1,
+        "response_files": 0,
+        "sanitized_completed_calls": [
+          {
+            "call": 1,
+            "http_status": 503,
+            "error": "HTTPError",
+            "elapsed_sec": 4.155038655999306,
+            "tool_names": []
+          }
+        ],
+        "result": {
+          "provider_model": "gemini-3.8-flash",
+          "variant": "native",
+          "complete": false,
+          "provider_attempts": 1,
+          "provider_responses": 0,
+          "task_elapsed_sec": 4.190044113000113,
+          "prompt_tokens_observed": 0,
+          "completion_tokens_observed": 0,
+          "read_operations": 0,
+          "write_operations": 0,
+          "source_unchanged": true
+        }
+      },
+      {
+        "arm": "helium-051-native",
+        "categorization": "service HTTP503, no response",
+        "request_files": 1,
+        "response_files": 0,
+        "sanitized_completed_calls": [
+          {
+            "call": 1,
+            "http_status": 503,
+            "error": "HTTPError",
+            "elapsed_sec": 46.628675350000776,
+            "tool_names": []
+          }
+        ],
+        "result": {
+          "provider_model": "gemini-helium",
+          "variant": "native",
+          "complete": false,
+          "provider_attempts": 1,
+          "provider_responses": 0,
+          "task_elapsed_sec": 46.685123265000584,
+          "prompt_tokens_observed": 0,
+          "completion_tokens_observed": 0,
+          "read_operations": 0,
+          "write_operations": 0,
+          "source_unchanged": true
+        }
+      }
+    ]
+  }
+}
