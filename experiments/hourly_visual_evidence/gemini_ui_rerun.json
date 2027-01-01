@@ -1,0 +1,55 @@
+{
+  "experiment": "EXP033-R1",
+  "historical_protocol": "same public source and original independent verifier; UI code synthesis only, not matched native full/adaptive experiment",
+  "model": "Gemini Helium",
+  "provider": "Google AI Studio signed-in free Playground; no selected API key; tools off; Low",
+  "actual_model_responses": 1,
+  "native_api_calls": 0,
+  "ui_seconds": 15.4,
+  "ui_displayed_tokens": 3879,
+  "local_cpu_seconds": 0.49009257800207706,
+  "source_archive_sha256": "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+  "source": "https://doi.org/10.24432/C5X60B",
+  "code_transfer": "manual verbatim transcription from completed response edit view; no saved edits",
+  "verification": {
+    "archive_members_verified": 3,
+    "audit_fields_verified": 12,
+    "chart_scale": 6000,
+    "profile_cells_verified": 216,
+    "source_cells_verified": 96408,
+    "source_raw_sha256": "749c90d720360a4215bb15345526073c079ba4cc95e3fa558796d083f85fce9e",
+    "source_rows": 48204,
+    "summary": {
+      "agreed_count_sum": 133518143,
+      "agreed_labels": 40575,
+      "conflict_labels": 0,
+      "extra_rows_over_unique_labels": 7629,
+      "first_label": "2012-10-02 09:00:00",
+      "last_label": "2018-09-30 23:00:00",
+      "multirow_labels": 5445,
+      "reported_rows_count_sum": 157136284,
+      "source_rows": 48204,
+      "source_sha256": "3cd1608f01c6f7d061d62ab6cf2a881b04510e65420b5e12265288b41e148a50",
+      "source_url": "https://doi.org/10.24432/C5X60B",
+      "unique_timestamp_labels": 40575
+    },
+    "svg_coordinates_verified": 168,
+    "svg_data_marks_verified": 48,
+    "svg_hour_labels_verified": 24
+  },
+  "js_validation": {
+    "rows": 48204,
+    "labels": 40575,
+    "profile_cells": 216,
+    "audit_fields": 4,
+    "pass": true
+  },
+  "rendered_chart_inspected": true,
+  "official_ple": false,
+  "outputs_sha256": {
+    "traffic-results.zip": "d75995799de7f652366f245473b8e59e16123c83cf70fd40724219650338c1fa",
+    "traffic-hour-chart.svg": "8729c0775b7126e2e5e7703ccf839cbc875dffbbaafa1635f4cbb7020683ad7e",
+    "traffic-audit.json": "be8581b4006aa752c302d48c1688dc43a1ee1aeeaf23fcbd11f580aa3d880feb",
+    "traffic-hour-profile.csv": "6e6df8aede015ed34a2a717cdb84bdc1c2cc17b1f235554eb76cf86b1b246478"
+  }
+}
