@@ -1,0 +1,74 @@
+{
+  "experiment": "EXP045",
+  "scope": "matched real local Qwen model attempts, source-bound ODT capability added in treatment; not official PLE score",
+  "runs": [
+    {
+      "variant": "baseline",
+      "complete": false,
+      "task_elapsed_sec": 120.1425855490088,
+      "provider_attempts": 1,
+      "provider_responses": 0,
+      "tool_calls": 0,
+      "read_operations": 0,
+      "write_operations": 0,
+      "independent_verification": null,
+      "prompt_tokens_observed": 0,
+      "completion_tokens_observed": 0,
+      "source_unchanged": true,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified"
+      ],
+      "hashes": null,
+      "handoff_paths_present": false,
+      "deterministic_inventory": false
+    },
+    {
+      "variant": "projection",
+      "complete": true,
+      "task_elapsed_sec": 49.88064055600262,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "tool_calls": 1,
+      "read_operations": 7,
+      "write_operations": 2,
+      "independent_verification": {
+        "exact_cells": 65,
+        "total_cells": 65,
+        "shape": true,
+        "archive_exact": true,
+        "numeric_source_crosschecks": 36,
+        "complete": true
+      },
+      "prompt_tokens_observed": 1004,
+      "completion_tokens_observed": 75,
+      "source_unchanged": true,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified",
+        "odt_project_verified"
+      ],
+      "hashes": {
+        "timeliness-results.zip": "2a66600c26b1c8bc41640c3fb5bb99c37494a1ba2d0a003c001cdf33689f3011",
+        "timeliness.csv": "8f5598f10fdd60b0512cfaacd56a24a0c4c20c7ce1cd2464c3f726e7899a02e5"
+      },
+      "handoff_paths_present": true,
+      "deterministic_inventory": true
+    }
+  ],
+  "source_preflight": {
+    "odt_pdf_exact_numeric": 36,
+    "xlsx_numeric_rounding_match": 36,
+    "total_xlsx_checks": 36,
+    "source_hashes": {
+      "july.odt": "4b1247d0f689f5fc7ea67f9f8e71bf19a668f40ca408d1845e12a0b2ca57e236",
+      "july.pdf": "1c28fd4c3b0aa2e23791c9843b008609b216cd0ac32b1d94db7ccafa54c1a40a",
+      "july.xlsx": "128957ea2d16206be0415d535d8cf7726df22fbfac1da4aa6289b4355951b6ba",
+      "july-source-view.txt": "f01b59988cc05ff65c96d513474b3ce60443c7fe1d88c075f9bd39758b67f449"
+    },
+    "status": "source preflight, no inference"
+  },
+  "conclusion": "Baseline provider timed out before returned response and no files; treatment selected native typed operation in one actual response, 65/65 exact fields, 13x5, exact archive. Success for this one treatment, but baseline timeout means no controlled semantic accuracy comparison; CPU time variable. No model training."
+}

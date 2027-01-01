@@ -40,6 +40,7 @@ ANNUAL_ENABLED=bool(ANNUAL_BUILDER and ANNUAL_NODE)
 RELATIONAL_ENABLED=os.getenv("HARNESS_TYPED_RELATIONAL")=="1"
 DOCX_ENABLED=os.getenv("HARNESS_NUMERIC_DOCX")=="1"
 DOCX_PROJECT_ENABLED=os.getenv("HARNESS_DOCX_PROJECT")=="1"
+ODT_PROJECT_ENABLED=os.getenv("HARNESS_ODT_PROJECT")=="1"
 MAX_TOOL_BYTES=100_000
 MAX_ROWS=100_000
 MAX_ARCHIVE_BYTES=8_000_000
@@ -82,6 +83,9 @@ if ANNUAL_ENABLED:
 
 if DOCX_PROJECT_ENABLED:
     TOOLS.append(schema("docx_project_verified","Project all rows of one native Word table matched by exact unique preceding caption prefix. Select exact column header strings in desired order. Resolve explicit merged cells only; true blanks preserved. Write verified CSV.",{"path":S,"source_path":S,"caption_prefix":S,"columns":{**STRINGS,"maxItems":12}},["path","source_path","caption_prefix","columns"]))
+
+if ODT_PROJECT_ENABLED:
+    TOOLS.append(schema("odt_project_verified","Project exact requested columns from a native ODT table identified by a unique preceding caption prefix; resolves explicit vertical merges and preserves ordinary blanks and printed strings; writes verified CSV.",{"path":S,"source_path":S,"caption_prefix":S,"columns":{**STRINGS,"maxItems":12}},["path","source_path","caption_prefix","columns"]))
 
 if DOCX_ENABLED:
     TOOLS.append(schema("numeric_docx_verified","Create native editable DOCX descriptive measurement memo with actual count, mean, min, max and sample SD; exact authorized CSV columns and source URL, no predictions.",{"path":S,"source_path":S,"columns":{**STRINGS,"maxItems":6},"source_url":S},["path","source_path","columns","source_url"]))
@@ -357,7 +361,7 @@ class Runtime:
         if self.tool_calls>32:raise ValueError("tool call budget exceeded")
         if self.session.cancelled.is_set():raise ValueError("task cancelled")
         required=declared_outputs(self.session.instruction,self.session.workdir)
-        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"numeric_docx_verified":("path",),"docx_project_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
+        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"numeric_docx_verified":("path",),"docx_project_verified":("path",),"odt_project_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
         if required is not None and name in outputs_by_tool:
             for key in outputs_by_tool[name]:
                 if bounded_path(self.session.workdir,args[key]) not in required:raise ValueError("output not in declared contract")
@@ -391,6 +395,25 @@ class Runtime:
             self.record_verified(path,h)
             return {"status":"verified_bytes","path":path,"sha256":h,"size":len(got),
                     "semantic_validation":"not implied by byte readback"}
+        if name=="odt_project_verified" and ODT_PROJECT_ENABLED:
+            from odt_projection import project_odt
+            cols=validate_manifest(args,["path","source_path","caption_prefix"],"columns","columns_json",12)
+            path=bounded_path(self.session.workdir,args["path"])
+            source=bounded_path(self.session.workdir,args["source_path"])
+            if not explicitly_named(self.session.instruction,path,self.session.workdir) or not path.lower().endswith(".csv"):
+                raise ValueError("CSV destination not explicitly requested")
+            if not explicitly_named(self.session.instruction,source,self.session.workdir) or not source.lower().endswith(".odt"):
+                raise ValueError("ODT source not explicitly authorized")
+            if args["caption_prefix"] not in self.session.instruction or "native odt table projection" not in self.session.instruction.lower():
+                raise ValueError("caption or projection scope not authorized")
+            raw=await self.session.read_file(source)
+            payload,audit=await asyncio.to_thread(project_odt,raw,args["caption_prefix"],cols)
+            if self.session.cancelled.is_set():raise ValueError("task cancelled")
+            await self.checked_write(path,payload)
+            got=await self.session.read_file(path)
+            if got!=payload:raise ValueError("CSV readback mismatch")
+            h=hashlib.sha256(got).hexdigest();self.record_verified(path,h)
+            return {"status":"verified_native_ODT_projection_bytes","path":path,"size":len(got),"sha256":h,"audit":audit,"semantic_validation":"independent source audit required"}
         if name=="docx_project_verified" and DOCX_PROJECT_ENABLED:
             from docx_projection import project_docx
             cols=validate_manifest(args,["path","source_path","caption_prefix"],"columns","columns_json",12)
