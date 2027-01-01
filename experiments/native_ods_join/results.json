@@ -1,0 +1,99 @@
+{
+  "experiment": "EXP047",
+  "official_ple": false,
+  "model": "Qwen3-4B Q4_K_M local CPU",
+  "parent_commit": "1809b0915cdd178884b3fcab30c478edc933c781",
+  "parser_sha256": "6dbf95162287fc1a082bad08afa81d631a88273880bd38b9d9906cf7ca1284fa",
+  "initial_harness_sha256": "cd5e512320fbb8ac1fc6aea5df9a2772d58c5868ce1c1cb9629659b6bfd82e46",
+  "repaired_harness_sha256": "0ebffbb8f8794a00377d296ce5e9b2bad3f2805ba232a552f873913f6677b343",
+  "source": "https://www.gov.uk/government/statistics/energy-consumption-in-the-uk-2026",
+  "source_sha256": {
+    "ODS": "a189e006488eda830101d685db15c3e1a001befcd82ad34d05daca417df07977",
+    "XLSX": "44444ea7e84873a0b65471e7ed5181cfc0746e5d0fd064a2f4cb2769d73a8446"
+  },
+  "cross_format_numeric_checks": 448,
+  "shared_year_and_primary_checks": 112,
+  "blank_logical_cells_not_materialized_per_selected_sheet": 17179868954,
+  "deterministic_preflight_full_exact_cells": 342,
+  "attempts": [
+    {
+      "variant": "baseline",
+      "complete": false,
+      "task_elapsed_sec": 192.5339101409918,
+      "provider_attempts": 5,
+      "provider_responses": 4,
+      "tool_calls": 6,
+      "read_operations": 6,
+      "write_operations": 0,
+      "prompt_tokens_observed": 7201,
+      "completion_tokens_observed": 182,
+      "source_unchanged": true,
+      "deterministic_inventory": false,
+      "verifier_exit": null,
+      "independent_verification": null,
+      "hashes": null,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified"
+      ]
+    },
+    {
+      "variant": "projection",
+      "complete": false,
+      "task_elapsed_sec": 125.98912996100262,
+      "provider_attempts": 6,
+      "provider_responses": 6,
+      "tool_calls": 4,
+      "read_operations": 2,
+      "write_operations": 0,
+      "prompt_tokens_observed": 11276,
+      "completion_tokens_observed": 384,
+      "source_unchanged": true,
+      "deterministic_inventory": false,
+      "verifier_exit": null,
+      "independent_verification": null,
+      "hashes": null,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified",
+        "ods_join_verified"
+      ]
+    },
+    {
+      "variant": "projection-repair",
+      "complete": true,
+      "task_elapsed_sec": 37.96687617299904,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "tool_calls": 1,
+      "read_operations": 7,
+      "write_operations": 2,
+      "prompt_tokens_observed": 1104,
+      "completion_tokens_observed": 120,
+      "source_unchanged": true,
+      "deterministic_inventory": true,
+      "verifier_exit": 0,
+      "independent_verification": {
+        "exact_cells": 66,
+        "total_cells": 66,
+        "shape": true,
+        "archive_exact": true,
+        "numeric_source_crosschecks": 448,
+        "complete": true
+      },
+      "hashes": {
+        "energy-results.zip": "b0b93675a1570e2dcddcc00381a3a15c8fcad5c76361a3d0601066f0974a4afe",
+        "energy.csv": "770d3e4c1f7b6260eb1f2c46662b1f965641988ab9964954cc641b1288f1f67a"
+      },
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified",
+        "ods_join_verified"
+      ]
+    }
+  ],
+  "interpretation": "Initial pre-registered pair both incomplete: baseline fifth request timed out; initial native arm twice supplied text view as source and was correctly denied before writes. No output-cell grade for either. Exploratory post-failure schema typing ods_path rather than source_path, explicit original .ods and specific error, same immutable parser/credentials/data/limits, genuine first-call success 66/66. Not an independently held-out comparison or statistical performance claim."
+}
