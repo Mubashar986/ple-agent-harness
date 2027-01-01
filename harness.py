@@ -39,6 +39,7 @@ ANNUAL_NODE=os.getenv("HARNESS_ANNUAL_NODE_BIN","")
 ANNUAL_ENABLED=bool(ANNUAL_BUILDER and ANNUAL_NODE)
 RELATIONAL_ENABLED=os.getenv("HARNESS_TYPED_RELATIONAL")=="1"
 DOCX_ENABLED=os.getenv("HARNESS_NUMERIC_DOCX")=="1"
+DOCX_PROJECT_ENABLED=os.getenv("HARNESS_DOCX_PROJECT")=="1"
 MAX_TOOL_BYTES=100_000
 MAX_ROWS=100_000
 MAX_ARCHIVE_BYTES=8_000_000
@@ -79,6 +80,9 @@ TOOLS=[
 if ANNUAL_ENABLED:
     TOOLS.append(schema("annual_workbook_verified","Historical annual concentration workbook: explicitly named emissions_YYYY.csv files with CO,NOX; native XLSX and JSON audit; source-bound mean, research only. sources array of exact relative filenames.",{"sources":{**STRINGS,"maxItems":12},"workbook_path":S,"report_path":S,"source_url":S},["sources","workbook_path","report_path","source_url"]))
 
+if DOCX_PROJECT_ENABLED:
+    TOOLS.append(schema("docx_project_verified","Project all rows of one native Word table matched by exact unique preceding caption prefix. Select exact column header strings in desired order. Resolve explicit merged cells only; true blanks preserved. Write verified CSV.",{"path":S,"source_path":S,"caption_prefix":S,"columns":{**STRINGS,"maxItems":12}},["path","source_path","caption_prefix","columns"]))
+
 if DOCX_ENABLED:
     TOOLS.append(schema("numeric_docx_verified","Create native editable DOCX descriptive measurement memo with actual count, mean, min, max and sample SD; exact authorized CSV columns and source URL, no predictions.",{"path":S,"source_path":S,"columns":{**STRINGS,"maxItems":6},"source_url":S},["path","source_path","columns","source_url"]))
 
@@ -111,6 +115,8 @@ def initial_tool_display(authorized, instruction, required):
         wanted.add("zip_verified"); covered.add(".zip")
     if ".pdf" in suffixes and "descriptive" in text and ("numeric" in text or "statistics" in text):
         wanted.add("numeric_pdf_verified");covered.add(".pdf")
+    if ".csv" in suffixes and "native table projection" in text:
+        wanted.add("docx_project_verified");covered.add(".csv")
     if ".docx" in suffixes and "descriptive measurement memo" in text:
         wanted.add("numeric_docx_verified");covered.add(".docx")
     specialists=[
@@ -351,7 +357,7 @@ class Runtime:
         if self.tool_calls>32:raise ValueError("tool call budget exceeded")
         if self.session.cancelled.is_set():raise ValueError("task cancelled")
         required=declared_outputs(self.session.instruction,self.session.workdir)
-        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"numeric_docx_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
+        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"numeric_docx_verified":("path",),"docx_project_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
         if required is not None and name in outputs_by_tool:
             for key in outputs_by_tool[name]:
                 if bounded_path(self.session.workdir,args[key]) not in required:raise ValueError("output not in declared contract")
@@ -385,6 +391,25 @@ class Runtime:
             self.record_verified(path,h)
             return {"status":"verified_bytes","path":path,"sha256":h,"size":len(got),
                     "semantic_validation":"not implied by byte readback"}
+        if name=="docx_project_verified" and DOCX_PROJECT_ENABLED:
+            from docx_projection import project_docx
+            cols=validate_manifest(args,["path","source_path","caption_prefix"],"columns","columns_json",12)
+            path=bounded_path(self.session.workdir,args["path"])
+            source=bounded_path(self.session.workdir,args["source_path"])
+            if not explicitly_named(self.session.instruction,path,self.session.workdir) or not path.lower().endswith(".csv"):
+                raise ValueError("CSV destination not explicitly requested")
+            if not explicitly_named(self.session.instruction,source,self.session.workdir) or not source.lower().endswith(".docx"):
+                raise ValueError("Word source not explicitly authorized")
+            if args["caption_prefix"] not in self.session.instruction or "native table projection" not in self.session.instruction.lower():
+                raise ValueError("caption or projection scope not authorized")
+            raw=await self.session.read_file(source)
+            payload,audit=await asyncio.to_thread(project_docx,raw,args["caption_prefix"],cols)
+            if self.session.cancelled.is_set():raise ValueError("task cancelled")
+            await self.checked_write(path,payload)
+            got=await self.session.read_file(path)
+            if got!=payload:raise ValueError("CSV readback mismatch")
+            h=hashlib.sha256(got).hexdigest();self.record_verified(path,h)
+            return {"status":"verified_native_table_projection_bytes","path":path,"size":len(got),"sha256":h,"audit":audit,"semantic_validation":"independent source audit required"}
         if name=="numeric_docx_verified" and DOCX_ENABLED:
             from numeric_docx import render_numeric_docx, inspect_numeric_docx
             cols=validate_manifest(args,["path","source_path","source_url"],"columns","columns_json",6)

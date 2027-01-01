@@ -1,0 +1,79 @@
+{
+  "experiment": "EXP043",
+  "scope": "actual published historical source, native matched pair and separate exploratory UI supplement, not official PLE",
+  "runs": [
+    {
+      "variant": "baseline",
+      "complete": false,
+      "task_elapsed_sec": 87.57486863200029,
+      "provider_responses": 1,
+      "tool_calls": 3,
+      "write_operations": 2,
+      "read_operations": 6,
+      "source_unchanged": true,
+      "verifier_exit": 1,
+      "prompt_tokens_observed": 1861,
+      "completion_tokens_observed": 188,
+      "hashes": {
+        "timeliness-results.zip": "c2a783682204894614edfc6dd172655918a4ee2707380390863d99f1d280d6d4",
+        "timeliness.csv": "a7d1e4ab06bfde21e03671de34aaa717f5a2008cf1634a89e5e2f6b3ad346ba8"
+      },
+      "independent_verification": {
+        "shape_exact": false,
+        "correct_cells": 5,
+        "expected_cells": 65,
+        "merge_continuations_raw_xml": 8,
+        "ordinary_empty_raw_xml": 1,
+        "pdf_numeric_cells": 36,
+        "archive_exact": true,
+        "complete": false
+      }
+    },
+    {
+      "variant": "projection",
+      "complete": true,
+      "task_elapsed_sec": 80.43911997399118,
+      "provider_responses": 1,
+      "tool_calls": 1,
+      "write_operations": 2,
+      "read_operations": 7,
+      "source_unchanged": true,
+      "verifier_exit": 0,
+      "prompt_tokens_observed": 2027,
+      "completion_tokens_observed": 75,
+      "hashes": {
+        "timeliness-results.zip": "fa329457b2656dbf607a7d4defb7f2d13c567ee3a1e07f0284170e23fb352086",
+        "timeliness.csv": "4a6500f2096b33ccf5f78dc9b980804813ac722fcd51e25881c9007010cdbffc"
+      },
+      "independent_verification": {
+        "shape_exact": true,
+        "correct_cells": 65,
+        "expected_cells": 65,
+        "merge_continuations_raw_xml": 8,
+        "ordinary_empty_raw_xml": 1,
+        "pdf_numeric_cells": 36,
+        "archive_exact": true,
+        "complete": true
+      }
+    }
+  ],
+  "exploratory_gemini": {
+    "model": "gemini-3.8-flash",
+    "mode": "free AI Studio UI; Medium thinking; all optional tools off; no API key selected",
+    "actual_responses": 1,
+    "ui_response_seconds": 8.0,
+    "displayed_conversation_tokens": 893,
+    "note": "Manual relay of observed code block, no native model endpoint or model file write; archive made manually by deterministic builder. Not matched native comparison.",
+    "independent_verification": {
+      "shape_exact": true,
+      "correct_cells": 65,
+      "expected_cells": 65,
+      "merge_continuations_raw_xml": 8,
+      "ordinary_empty_raw_xml": 1,
+      "pdf_numeric_cells": 36,
+      "archive_exact": true,
+      "complete": true
+    }
+  },
+  "baseline_failure": "model issued read and invented text write in same tool batch before receiving source; native byte integrity not semantic correctness"
+}
