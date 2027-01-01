@@ -1,0 +1,84 @@
+{
+  "experiment": "EXP046",
+  "official_ple": false,
+  "model": "Qwen3-4B Q4_K_M local CPU",
+  "frozen_commit": "e19c71ed4239a8e8291c540eac7a6978a8bc6924",
+  "parser_sha256": "01b4fb8e53a1d8e35f6e61b7f2ca3031067cf3b284abe7f55b04a1a4fe38f32b",
+  "source": "https://www.gov.uk/government/statistics/planning-inspectorate-statistical-release-19-august-2021",
+  "source_sha256": {
+    "ODT": "4358fc6b809ccc20618f5048f829425cb1acb779e18042f7f50ba5d63f985d0e",
+    "PDF": "0bdea0c7b3c43fb823bb81031822610e5179e28118a8a328c47707ee8215bac9",
+    "XLSX": "8217c9d4949f03658dd7df1b93c02346fde79046d9a29aad3af029614df5603a"
+  },
+  "independent_xlsx_rounding_checks": 36,
+  "source_structural_covered_cells": 8,
+  "source_ordinary_blank_cells": 1,
+  "attempts": [
+    {
+      "variant": "baseline",
+      "complete": false,
+      "task_elapsed_sec": 39.71137630200246,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "tool_calls": 4,
+      "read_operations": 7,
+      "write_operations": 2,
+      "prompt_tokens_observed": 842,
+      "completion_tokens_observed": 259,
+      "source_unchanged": true,
+      "deterministic_inventory": true,
+      "verifier_exit": 1,
+      "independent_verification": {
+        "exact_cells": 5,
+        "total_cells": 65,
+        "shape": false,
+        "archive_exact": true,
+        "numeric_source_crosschecks": 36,
+        "complete": false
+      },
+      "hashes": {
+        "timeliness-results.zip": "f25d5444a6a9405f867705782bc9fdc100e38187e031358bc8133ca1d51dfe1c",
+        "timeliness.csv": "03afa332fa1b75f83fe279fcd6bf4e8b4176473e05fc3549704bf1f0b3803f0b"
+      },
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified"
+      ]
+    },
+    {
+      "variant": "projection",
+      "complete": true,
+      "task_elapsed_sec": 24.99581729399506,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "tool_calls": 1,
+      "read_operations": 7,
+      "write_operations": 2,
+      "prompt_tokens_observed": 1003,
+      "completion_tokens_observed": 75,
+      "source_unchanged": true,
+      "deterministic_inventory": true,
+      "verifier_exit": 0,
+      "independent_verification": {
+        "exact_cells": 65,
+        "total_cells": 65,
+        "shape": true,
+        "archive_exact": true,
+        "numeric_source_crosschecks": 36,
+        "complete": true
+      },
+      "hashes": {
+        "timeliness-results.zip": "e6c16a8cb370e41eca76d4389ace09a7958857a96bad7c438b3effcc643e2266",
+        "timeliness.csv": "16672e10cb5f9a18096d0ded58975866ca498dbb688167675fd719989a9aa3f0"
+      },
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified",
+        "odt_project_verified"
+      ]
+    }
+  ],
+  "interpretation": "One actual matched pair: baseline wrote invented rows and numbers before consuming read results, although archive transport passed. Frozen projection selected the correct table and headers. Adjacent edition of same rolling source, not a broad independent benchmark; single-pair latency is descriptive, no universal performance claim."
+}
