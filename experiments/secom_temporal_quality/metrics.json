@@ -1,0 +1,205 @@
+{
+  "actual_gemini_verdict": {
+    "explanation": "The model achieved zero true positives, missing all 16 failures, and its test AP fell below the prior baseline.",
+    "false_alarms": 0,
+    "missed_failures": 16,
+    "prior_ap": 0.05211726384364821,
+    "selected_ap": 0.04952009160815993,
+    "selected_balanced_accuracy": 0.5,
+    "verdict": "reject_operational_use"
+  },
+  "actual_model_responses": 3,
+  "actual_plan": {
+    "missing_cutoff": 0.3,
+    "models": [
+      "logistic",
+      "random_forest",
+      "hist_gradient"
+    ]
+  },
+  "experiment": "EXP040",
+  "independent": {
+    "complete": true,
+    "note": "Does not independently reimplement fitted estimators; checks recorded predictions and independent raw labels/metrics. Replay of estimators handled separately.",
+    "retained_features": 440,
+    "selection_frozen": true,
+    "test_days": 15,
+    "test_rows": 307,
+    "train_days": 59,
+    "train_rows": 969,
+    "validation_days": 12,
+    "validation_rows": 291,
+    "verified_metric_fields": 84,
+    "verified_test_prediction_rows": 307,
+    "verified_verdict_fields": 6
+  },
+  "pdf_sha256": "9a7de847b3cf082b57e396e68349d45ce0e9b70ce9a7c77a575cb0681ab30123",
+  "primary_fits": 3,
+  "profile": {
+    "eligible_features_by_missing_cutoff": {
+      "0.3": 440,
+      "0.5": 444,
+      "1.0": 468
+    },
+    "measured_features": 590,
+    "raw_columns_note": "actual matrix has 590 feature columns; labels file supplies target and timestamp separately",
+    "source_documentation_features": 591,
+    "source_rows": 1567,
+    "split_ranges": [
+      {
+        "first": "2008-07-19",
+        "label": "train",
+        "last": "2008-09-20",
+        "rows": 969
+      },
+      {
+        "first": "2008-09-21",
+        "label": "validation",
+        "last": "2008-10-02",
+        "rows": 291
+      },
+      {
+        "first": "2008-10-03",
+        "label": "test",
+        "last": "2008-10-17",
+        "rows": 307
+      }
+    ],
+    "test_rows": 307,
+    "train_all_null_columns": 0,
+    "train_constant_or_all_null_columns": 122,
+    "train_fail": 76,
+    "train_missing_fraction": 0.05092267058473702,
+    "train_pass": 893,
+    "train_rows": 969,
+    "validation_rows": 291
+  },
+  "replay": {
+    "report.json": {
+      "exact": true,
+      "sha256": "9cb2c993225d9a45018d6b80b306f2ac56e4bb31d3e90581be1a8de6e0fdd2c8"
+    },
+    "test_predictions.csv": {
+      "exact": true,
+      "sha256": "36dd50095e688b4de297a3a2cb84005c5e021b919cb107ce33ff85601bf76f9d"
+    },
+    "trained.joblib": {
+      "exact": true,
+      "sha256": "379d268b25a6e6f675606b4495093953b1b0c72c5b7c1ead7704dfaf200a98f8"
+    },
+    "validation.json": {
+      "exact": true,
+      "sha256": "db7f5a590e294afd6e0a5e6d024cc750404091c5b64116021f289d7ad700a3cb"
+    }
+  },
+  "reproduction_fits": 3,
+  "scope": "Actual free Gemini 3.8 Flash manual tool relay, historical temporal quality classification; no official PLE score.",
+  "selection": {
+    "model": "hist_gradient",
+    "threshold": 0.9
+  },
+  "source_sha256": "eea568baf3c2229096d7d294cf0b096b5502bd96d92c0b80a65b84714059be8e",
+  "test_prior": {
+    "accuracy": 0.9478827361563518,
+    "average_precision": 0.05211726384364821,
+    "balanced_accuracy": 0.5,
+    "fail": 16,
+    "false_positive_rate": 0.0,
+    "fn": 16,
+    "fp": 0,
+    "pass": 291,
+    "precision": 0.0,
+    "recall": 0.0,
+    "rows": 307,
+    "threshold": 0.5,
+    "tn": 291,
+    "tp": 0
+  },
+  "test_selected": {
+    "accuracy": 0.9478827361563518,
+    "average_precision": 0.04952009160815993,
+    "balanced_accuracy": 0.5,
+    "fail": 16,
+    "false_positive_rate": 0.0,
+    "fn": 16,
+    "fp": 0,
+    "pass": 291,
+    "precision": 0.0,
+    "recall": 0.0,
+    "rows": 307,
+    "threshold": 0.9,
+    "tn": 291,
+    "tp": 0
+  },
+  "ui_seconds": [
+    4.7,
+    3.1,
+    4.0
+  ],
+  "validation": {
+    "hist_gradient": {
+      "accuracy": 0.9587628865979382,
+      "average_precision": 0.06727493286335186,
+      "balanced_accuracy": 0.5,
+      "fail": 12,
+      "false_positive_rate": 0.0,
+      "fn": 12,
+      "fp": 0,
+      "pass": 279,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rows": 291,
+      "threshold": 0.9,
+      "tn": 279,
+      "tp": 0
+    },
+    "logistic": {
+      "accuracy": 0.9175257731958762,
+      "average_precision": 0.034442722100183995,
+      "balanced_accuracy": 0.478494623655914,
+      "fail": 12,
+      "false_positive_rate": 0.043010752688172046,
+      "fn": 12,
+      "fp": 12,
+      "pass": 279,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rows": 291,
+      "threshold": 0.9,
+      "tn": 267,
+      "tp": 0
+    },
+    "prior": {
+      "accuracy": 0.9587628865979382,
+      "average_precision": 0.041237113402061855,
+      "balanced_accuracy": 0.5,
+      "fail": 12,
+      "false_positive_rate": 0.0,
+      "fn": 12,
+      "fp": 0,
+      "pass": 279,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rows": 291,
+      "threshold": 0.5,
+      "tn": 279,
+      "tp": 0
+    },
+    "random_forest": {
+      "accuracy": 0.15807560137457044,
+      "average_precision": 0.06620304995688318,
+      "balanced_accuracy": 0.5609318996415771,
+      "fail": 12,
+      "false_positive_rate": 0.8781362007168458,
+      "fn": 0,
+      "fp": 245,
+      "pass": 279,
+      "precision": 0.04669260700389105,
+      "recall": 1.0,
+      "rows": 291,
+      "threshold": 0.1,
+      "tn": 34,
+      "tp": 12
+    }
+  }
+}

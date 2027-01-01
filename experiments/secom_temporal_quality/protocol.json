@@ -1,0 +1,13 @@
+{
+ "experiment":"EXP040",
+ "source":"McCann, M. & Johnston, A. (2008). SECOM [Dataset]. UCI Machine Learning Repository. DOI 10.24432/C54305, CC BY 4.0. Actual semiconductor process measurements and pass/fail line test labels.",
+ "source_url":"https://archive.ics.uci.edu/static/public/179/secom.zip",
+ "source_sha256":"eea568baf3c2229096d7d294cf0b096b5502bd96d92c0b80a65b84714059be8e",
+ "question":"Can actual Gemini-guided bounded model selection produce a leakage-controlled, time-held-out quality classification artifact and honest failure metrics?",
+ "split":"Sort by parsed timestamp then original row. Use whole calendar days, boundaries at first cumulative day totals >=60% and >=80%; train before first boundary inclusive, validation up to second inclusive, test afterward. Choose boundaries using timestamp/count only, no target. Profile exposes training labels, train missingness, validation size and test size only. No test metrics before model choice.",
+ "plan":"One actual free Gemini 3.8 Flash response selects a missingness cutoff among 0.3/0.5/1.0, and 2–3 distinct candidate models from logistic, random_forest, hist_gradient. Include deterministic prior baseline. Training-only feature filter removes all-null and constant columns and > cutoff missingness. No resampling or synthetic data.",
+ "selection":"Training only fits. Validation AP determines model candidate (highest AP, lexical tie); baseline displayed but not eligible selected candidate. Threshold maximizes validation balanced accuracy at fixed grid 0.1...0.9, ties choose highest threshold. Second actual model response must select validation winner and exact threshold before test. Test untouched until accepted choice; no retraining or retuning after test. Actual predictions derived from actual trained estimators.",
+ "acceptance":"Independent reference validates split disjoint dates, predictions unique and match original labels, confusion counts, AP, balanced accuracy, accuracy, precision, recall and false alarms versus recorded scores, all artifact bytes and hashes. Report negative results. Not real factory deployment, process causality, or official PLE evaluation. Tool calls manually relayed from authorized free Google AI Studio, not automated provider API.",
+ "settings":{"seed":42,"threads":1,"provider":"Gemini 3.8 Flash free UI, Medium thinking, no API key selected, optional tools disabled"},
+ "dependencies":{"python":"3.x","scikit-learn":"1.8.0","numpy":"2.3.5","pandas":"2.2.3"}
+}
