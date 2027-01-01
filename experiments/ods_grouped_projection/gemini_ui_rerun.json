@@ -1,0 +1,40 @@
+{
+  "experiment": "EXP048-R1-UI",
+  "original_experiment": "EXP048",
+  "model": "gemini-4-hydrogen",
+  "route": "signed-in Google AI Studio Playground, no API key selected, direct text",
+  "settings": {
+    "thinking": "High",
+    "grounding": false,
+    "url_context": false,
+    "function_calling": false,
+    "code_execution": false,
+    "structured_outputs": false
+  },
+  "actual_responses": 1,
+  "ui_time_seconds": 10.1,
+  "ui_displayed_token_count": 2705,
+  "token_count_scope": "UI display only; no provider usage fields",
+  "source": "https://www.gov.uk/government/statistics/energy-consumption-in-the-uk-2020",
+  "source_hashes": {
+    "ODS": "e9cfe5142f981774c4a9308c122ea5b9754b92b13bc9233eb8d8a8225cbd9881",
+    "XLSX": "e1036b1cfc43ff596c9b647dcc5468b543f641827a9332adcbd7472edcb5dc91",
+    "view": "6e7ac4c665f22742b475de57784a7bf72cce104e58610f3dedb26f0f10f98f96"
+  },
+  "result": {
+    "exact_cells": 77,
+    "total_cells": 77,
+    "shape": true,
+    "archive_exact": true,
+    "numeric_source_crosschecks": 1550,
+    "source_subtotal_checks": 50,
+    "complete": true
+  },
+  "manual_relay": "CSV transcribed verbatim from rendered response, ZIP manually packaged; no native tools",
+  "native_api_rerun_complete": false,
+  "official_ple": false,
+  "hashes": {
+    "fuel-totals-results.zip": "6a8955215001f7c3398d4a918717b7f5c6ae901312ff723dabc18faaa271dec8",
+    "fuel-totals.csv": "d520219873a3e49b48e5d8547d730e2e48881f6a3eec17504a2da7c4e3c37602"
+  }
+}
