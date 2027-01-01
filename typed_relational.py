@@ -12,7 +12,7 @@ def _rows(raw, fields, limit=1500):
         out.append(x)
     return out
 
-def build(left,right,metadata,join,keys,metadata_join,source_url):
+def build(left,right,metadata,join,keys,metadata_join,source_url,required_union=False):
     if join not in ("inner","left","right","full") or keys!=["country_id","year"] or metadata_join not in ("inner","left"):
         raise ValueError("unsupported plan: unique compound keys required")
     meta={}
@@ -30,6 +30,12 @@ def build(left,right,metadata,join,keys,metadata_join,source_url):
     l,r=measure(left),measure(right)
     sets={"full":l.keys()|r.keys(),"left":set(l),"right":set(r),"inner":l.keys()&r.keys()}
     keys_out=sets[join]
+    # Model chooses the relation; the authorized contract independently checks
+    # exact keys after metadata filtering, without substituting its own plan.
+    actual_keys={k for k in keys_out if metadata_join=="left" or k[0] in meta}
+    if required_union and actual_keys!=l.keys()|r.keys():
+        missing=(l.keys()|r.keys())-actual_keys
+        raise ValueError(f"key coverage contract failed: selected plan yields {len(actual_keys)} keys; actual union {len(l.keys()|r.keys())}; missing {len(missing)} keys ({len(missing & (l.keys()-r.keys()))} left-only, {len(missing & (r.keys()-l.keys()))} right-only). Choose a plan retaining all observed keys")
     if len(keys_out)>1500:raise ValueError("output row limit exceeded")
     buf=io.StringIO(newline="");w=csv.writer(buf)
     w.writerow(["country_id","year","region","left_value","right_value","status"])

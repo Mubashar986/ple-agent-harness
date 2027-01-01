@@ -1,0 +1,51 @@
+{
+  "experiment": "EXP039",
+  "source": "World Bank WDI public historical measurement indicators, CC BY 4.0 dataset, API original exact snapshots January 1 PKT. FAO/AQUASTAT and JMP (water); PM2.5 estimated annual exposure and clean cooking access are reported estimates, not sensor observations. No imputation or invented values.",
+  "data": {
+    "water": {
+      "period": "2020:2022",
+      "sha256": {
+        "left.json": "4cb91845472b215992a00adcc90d06c2048157635f88d07619baa39578469825",
+        "right.json": "1d729f1ff7ada806cc10655748e3e55c7fcb51fd37c50adde930fe7136d29eda",
+        "countries.json": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce"
+      },
+      "left_indicator": "ER.H2O.FWTL.ZS",
+      "left_unit": "Annual freshwater withdrawals, total (% of internal resources)",
+      "right_indicator": "SH.STA.BASS.ZS",
+      "right_unit": "People using at least basic sanitation services (% of population)"
+    },
+    "air": {
+      "period": "2020:2022",
+      "sha256": {
+        "left.json": "afaa95a435e3ebc09f87c7edc909fa732b41f37e00bd6ccb049e654628ae713c",
+        "right.json": "4b86b9da949f65d75c9e5c341da23d0b759113ec2aeab910f0539e05c614ca9b",
+        "countries.json": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce"
+      },
+      "left_indicator": "EN.ATM.PM25.MC.M3",
+      "left_unit": "PM2.5 air pollution, mean annual exposure (micrograms per cubic meter)",
+      "right_indicator": "EG.CFT.ACCS.ZS",
+      "right_unit": "Access to clean fuels and technologies for cooking (% of population)"
+    }
+  },
+  "order": [
+    {
+      "dataset": "water",
+      "contract": false
+    },
+    {
+      "dataset": "water",
+      "contract": true
+    },
+    {
+      "dataset": "air",
+      "contract": true
+    },
+    {
+      "dataset": "air",
+      "contract": false
+    }
+  ],
+  "question": "Does an explicit union-key coverage invariant improve native model-selected delivery on two new asymmetric WDI pairs?",
+  "model_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "comparison": "Same Qwen3-4B local CPU, adaptive menu, same task/source per pair, explicit coverage line and pre-write set guard only as bundled intervention. No isolated causal attribution; 4 real runs, no extra retries beyond native existing budget. Newly selected indicator pairs, same WDI domain. Archive actual outcomes/failures. Key-set equality primary, exact per-field and artifact checks independently. Not official score."
+}

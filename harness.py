@@ -521,14 +521,9 @@ class Runtime:
             for p in paths[:3]:
                 if self.session.cancelled.is_set():raise ValueError("task cancelled")
                 raws.append(await self.session.read_file(p))
-            raw,audit,metrics=await asyncio.to_thread(build_relational,*raws,args["join"],args["keys"],args["metadata_join"],args["source_url"])
-            # Optional explicit invariant: reject an incomplete plan before writes,
-            # rather than silently replacing the model's selected topology.
             coverage_lines=[x for x in self.session.instruction.splitlines() if x.startswith("Required key coverage:")]
-            if coverage_lines:
-                if coverage_lines!=["Required key coverage: union"]:raise ValueError("unsupported key coverage contract")
-                if metrics["output_rows"]!=metrics["actual_union"]:
-                    raise ValueError(f"key coverage contract failed: selected plan yields {metrics['output_rows']} rows, observed union is {metrics['actual_union']}; choose a plan retaining all observed keys")
+            if coverage_lines and coverage_lines!=["Required key coverage: union"]:raise ValueError("unsupported key coverage contract")
+            raw,audit,metrics=await asyncio.to_thread(build_relational,*raws,args["join"],args["keys"],args["metadata_join"],args["source_url"],bool(coverage_lines))
             outputs=[]
             for p,b in zip(paths[3:],[raw,audit]):
                 if self.session.cancelled.is_set():raise ValueError("task cancelled")

@@ -1,0 +1,15 @@
+{
+  "observed_plan": {
+    "join": "left",
+    "keys": [
+      "country_id",
+      "year"
+    ],
+    "metadata_join": "left"
+  },
+  "original_bytes_match": true,
+  "guard_rejected_recorded_failure": true,
+  "error": "key coverage contract failed: selected plan yields 529 keys; actual union 628; missing 99 keys (0 left-only, 99 right-only). Choose a plan retaining all observed keys",
+  "writes_performed": 0,
+  "new_model_calls": 0
+}

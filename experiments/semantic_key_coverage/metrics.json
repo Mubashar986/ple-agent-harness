@@ -1,0 +1,241 @@
+{
+  "experiment": "EXP039",
+  "guarded_pass": 2,
+  "plain_pass": 1,
+  "runs": [
+    {
+      "actual_model_plans": [
+        {
+          "join": "left",
+          "keys": [
+            "country_id",
+            "year"
+          ],
+          "metadata_join": "left"
+        }
+      ],
+      "actual_semantic_check": {
+        "actual_rows": 529,
+        "actual_status_counts": {
+          "both": 503,
+          "left_only": 26
+        },
+        "complete": false,
+        "duplicate_keys": 0,
+        "examples": [],
+        "expected_cells": 2512,
+        "expected_keys": 628,
+        "expected_status_counts": {
+          "both": 503,
+          "left_only": 26,
+          "right_only": 99
+        },
+        "mismatch_count": 0,
+        "missing_by_status": {
+          "right_only": 99
+        },
+        "missing_keys": 99,
+        "ordered": true,
+        "unexpected_keys": 0,
+        "verified_cells": 2116
+      },
+      "complete": false,
+      "completion_tokens_observed": 94,
+      "contract": false,
+      "coverage_rejection_errors": [],
+      "dataset": "water",
+      "deterministic_inventory": true,
+      "fallback_events": [],
+      "handoff_paths_present": true,
+      "hashes": {
+        "audit.json": "18c223f673dabb662ff54cf04461e9b8ab947b25bc2d17ab9d95d5b22c6cb631",
+        "measurements.csv": "6d0d19572e768c9513919aefd01d4ec739e5934d05fb893e6711c539f5334570",
+        "results.zip": "f47d5f9d221c5eff8c4d7ea19eea93548bcc1c79af49ee02423bf4dca4bae6e2"
+      },
+      "prompt_tokens_observed": 1158,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "read_operations": 13,
+      "run": "water-plain",
+      "source_unchanged": true,
+      "task_elapsed_sec": 92.54465917800553,
+      "tool_calls": 1,
+      "verifier_exit": 1,
+      "write_operations": 3
+    },
+    {
+      "actual_model_plans": [
+        {
+          "join": "full",
+          "keys": [
+            "country_id",
+            "year"
+          ],
+          "metadata_join": "left"
+        }
+      ],
+      "actual_semantic_check": {
+        "actual_rows": 628,
+        "actual_status_counts": {
+          "both": 503,
+          "left_only": 26,
+          "right_only": 99
+        },
+        "complete": true,
+        "duplicate_keys": 0,
+        "examples": [],
+        "expected_cells": 2512,
+        "expected_keys": 628,
+        "expected_status_counts": {
+          "both": 503,
+          "left_only": 26,
+          "right_only": 99
+        },
+        "mismatch_count": 0,
+        "missing_by_status": {},
+        "missing_keys": 0,
+        "ordered": true,
+        "unexpected_keys": 0,
+        "verified_cells": 2512
+      },
+      "complete": true,
+      "completion_tokens_observed": 94,
+      "contract": true,
+      "coverage_rejection_errors": [],
+      "dataset": "water",
+      "deterministic_inventory": true,
+      "fallback_events": [],
+      "handoff_paths_present": true,
+      "hashes": {
+        "audit.json": "eeabd3716d437c163a440160d8cc134f4930ff8d2f9333df03eba30ad88506d2",
+        "measurements.csv": "76b4d201f89da4ac150dd15437419b55a7c830309f7fed8104b2d2ba4fa95788",
+        "results.zip": "7673840b82564197bf0d3ec3b343647818dbd700d274836a925f2d1aeda0696b"
+      },
+      "prompt_tokens_observed": 1164,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "read_operations": 13,
+      "run": "water-coverage",
+      "source_unchanged": true,
+      "task_elapsed_sec": 76.99777392599208,
+      "tool_calls": 1,
+      "verifier_exit": 0,
+      "write_operations": 3
+    },
+    {
+      "actual_model_plans": [
+        {
+          "join": "full",
+          "keys": [
+            "country_id",
+            "year"
+          ],
+          "metadata_join": "left"
+        }
+      ],
+      "actual_semantic_check": {
+        "actual_rows": 600,
+        "actual_status_counts": {
+          "both": 576,
+          "left_only": 24
+        },
+        "complete": true,
+        "duplicate_keys": 0,
+        "examples": [],
+        "expected_cells": 2400,
+        "expected_keys": 600,
+        "expected_status_counts": {
+          "both": 576,
+          "left_only": 24
+        },
+        "mismatch_count": 0,
+        "missing_by_status": {},
+        "missing_keys": 0,
+        "ordered": true,
+        "unexpected_keys": 0,
+        "verified_cells": 2400
+      },
+      "complete": true,
+      "completion_tokens_observed": 94,
+      "contract": true,
+      "coverage_rejection_errors": [],
+      "dataset": "air",
+      "deterministic_inventory": true,
+      "fallback_events": [],
+      "handoff_paths_present": true,
+      "hashes": {
+        "audit.json": "144678861622ad99f13e7e7b72a10830722c422fc486d3c28a379352675310fb",
+        "measurements.csv": "62e06b0c8f8b2761bc4957faf3667878bb64d3a919b1e6578907c92a485a9b60",
+        "results.zip": "3988935266e57ce3e90cb47937fc6de741f5c2ab74640ca28f91667b1374b597"
+      },
+      "prompt_tokens_observed": 1172,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "read_operations": 13,
+      "run": "air-coverage",
+      "source_unchanged": true,
+      "task_elapsed_sec": 83.69294059000094,
+      "tool_calls": 1,
+      "verifier_exit": 0,
+      "write_operations": 3
+    },
+    {
+      "actual_model_plans": [
+        {
+          "join": "full",
+          "keys": [
+            "country_id",
+            "year"
+          ],
+          "metadata_join": "left"
+        }
+      ],
+      "actual_semantic_check": {
+        "actual_rows": 600,
+        "actual_status_counts": {
+          "both": 576,
+          "left_only": 24
+        },
+        "complete": true,
+        "duplicate_keys": 0,
+        "examples": [],
+        "expected_cells": 2400,
+        "expected_keys": 600,
+        "expected_status_counts": {
+          "both": 576,
+          "left_only": 24
+        },
+        "mismatch_count": 0,
+        "missing_by_status": {},
+        "missing_keys": 0,
+        "ordered": true,
+        "unexpected_keys": 0,
+        "verified_cells": 2400
+      },
+      "complete": true,
+      "completion_tokens_observed": 94,
+      "contract": false,
+      "coverage_rejection_errors": [],
+      "dataset": "air",
+      "deterministic_inventory": true,
+      "fallback_events": [],
+      "handoff_paths_present": true,
+      "hashes": {
+        "audit.json": "144678861622ad99f13e7e7b72a10830722c422fc486d3c28a379352675310fb",
+        "measurements.csv": "62e06b0c8f8b2761bc4957faf3667878bb64d3a919b1e6578907c92a485a9b60",
+        "results.zip": "3988935266e57ce3e90cb47937fc6de741f5c2ab74640ca28f91667b1374b597"
+      },
+      "prompt_tokens_observed": 1166,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "read_operations": 13,
+      "run": "air-plain",
+      "source_unchanged": true,
+      "task_elapsed_sec": 74.59515043599822,
+      "tool_calls": 1,
+      "verifier_exit": 0,
+      "write_operations": 3
+    }
+  ],
+  "scope": "Same Qwen3-4B local CPU, adaptive menu, same task/source per pair, explicit coverage line and pre-write set guard only as bundled intervention. No isolated causal attribution; 4 real runs, no extra retries beyond native existing budget. Newly selected indicator pairs, same WDI domain. Archive actual outcomes/failures. Key-set equality primary, exact per-field and artifact checks independently. Not official score."
+}
