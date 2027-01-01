@@ -1,0 +1,131 @@
+{
+  "experiment": "EXP044",
+  "scope": "real native Qwen local CPU, actual public ODT/PDF table, development only; no official PLE score",
+  "preflight": {
+    "odt_pdf_exact_numeric": 36,
+    "xlsx_numeric_rounding_match": 36,
+    "total_xlsx_checks": 36,
+    "source_hashes": {
+      "july.odt": "4b1247d0f689f5fc7ea67f9f8e71bf19a668f40ca408d1845e12a0b2ca57e236",
+      "july.pdf": "1c28fd4c3b0aa2e23791c9843b008609b216cd0ac32b1d94db7ccafa54c1a40a",
+      "july.xlsx": "128957ea2d16206be0415d535d8cf7726df22fbfac1da4aa6289b4355951b6ba",
+      "july-source-view.txt": "f01b59988cc05ff65c96d513474b3ce60443c7fe1d88c075f9bd39758b67f449"
+    },
+    "status": "source preflight, no inference"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "complete": false,
+      "task_elapsed_sec": 219.40574381500483,
+      "provider_attempts": 6,
+      "provider_responses": 6,
+      "tool_calls": 6,
+      "read_operations": 6,
+      "write_operations": 0,
+      "independent_verification": null,
+      "barrier_errors": [],
+      "prompt_tokens_observed": 14612,
+      "completion_tokens_observed": 215,
+      "source_unchanged": true,
+      "advertised_tools": [
+        "read_text",
+        "csv_aggregate",
+        "write_verified",
+        "numeric_pdf_verified",
+        "route_verified",
+        "historical_regression_verified",
+        "historical_reconciliation_verified",
+        "measurement_audit_verified",
+        "hourly_profile_verified",
+        "zip_verified"
+      ],
+      "menu": "full",
+      "semantic_outcome": "no output"
+    },
+    {
+      "variant": "barrier",
+      "complete": false,
+      "task_elapsed_sec": 133.2573656309978,
+      "provider_attempts": 6,
+      "provider_responses": 6,
+      "tool_calls": 6,
+      "read_operations": 6,
+      "write_operations": 0,
+      "independent_verification": null,
+      "barrier_errors": [],
+      "prompt_tokens_observed": 14612,
+      "completion_tokens_observed": 215,
+      "source_unchanged": true,
+      "advertised_tools": [
+        "read_text",
+        "csv_aggregate",
+        "write_verified",
+        "numeric_pdf_verified",
+        "route_verified",
+        "historical_regression_verified",
+        "historical_reconciliation_verified",
+        "measurement_audit_verified",
+        "hourly_profile_verified",
+        "zip_verified"
+      ],
+      "menu": "full",
+      "semantic_outcome": "no output"
+    },
+    {
+      "variant": "baseline",
+      "complete": false,
+      "task_elapsed_sec": 81.58636050400673,
+      "provider_attempts": 2,
+      "provider_responses": 2,
+      "tool_calls": 2,
+      "read_operations": 7,
+      "write_operations": 2,
+      "independent_verification": {
+        "exact_cells": 5,
+        "total_cells": 65,
+        "shape": false,
+        "archive_exact": true,
+        "numeric_source_crosschecks": 36,
+        "complete": false
+      },
+      "barrier_errors": [],
+      "prompt_tokens_observed": 2197,
+      "completion_tokens_observed": 407,
+      "source_unchanged": true,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified"
+      ],
+      "menu": "scoped",
+      "semantic_outcome": "failed semantic gate"
+    },
+    {
+      "variant": "barrier",
+      "complete": false,
+      "task_elapsed_sec": 143.29118266799196,
+      "provider_attempts": 2,
+      "provider_responses": 1,
+      "tool_calls": 1,
+      "read_operations": 1,
+      "write_operations": 0,
+      "independent_verification": null,
+      "barrier_errors": [],
+      "prompt_tokens_observed": 830,
+      "completion_tokens_observed": 24,
+      "source_unchanged": true,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified"
+      ],
+      "menu": "scoped",
+      "semantic_outcome": "no output"
+    }
+  ],
+  "successful_semantic_deliverables": 0,
+  "attempts": 4,
+  "premature_generic_write_attempts_observed": 0,
+  "conclusion": "Full menu twice exhausted six calls choosing wrong aggregation tool. Scoped baseline wrote pipe-delimited rows and unexpanded labels after seeing source, only 5 of 65 exact and shape invalid; scoped treatment second request timed out before write. Gate not tested on an actual premature write, no improvement established. Source fidelity check needed after visibility. No accepted model-produced outputs."
+}
