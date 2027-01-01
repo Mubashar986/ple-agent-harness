@@ -1,0 +1,75 @@
+{
+  "experiment": "EXP048",
+  "official_ple": false,
+  "model": "Qwen3-4B Q4_K_M local CPU",
+  "parent_commit": "d3cf3959356a32ed8cde47162ea4a27ec5c265d7",
+  "harness_sha256": "322e9d5dd43f8d43bd9c3cdc3406062d08c91037cb988a277959f4a7c60fdcd0",
+  "parser_sha256": "1ebfea4b4268654d46ad04012f817568c8365e6c58b2111d8f6e92db0a657f2e",
+  "source": "https://www.gov.uk/government/statistics/energy-consumption-in-the-uk-2020",
+  "source_sha256": {
+    "ODS": "e9cfe5142f981774c4a9308c122ea5b9754b92b13bc9233eb8d8a8225cbd9881",
+    "XLSX": "e1036b1cfc43ff596c9b647dcc5468b543f641827a9332adcbd7472edcb5dc91"
+  },
+  "cross_format_numeric_checks": 1550,
+  "actual_source_subtotal_checks": 50,
+  "deterministic_preflight_full_exact_cells": 357,
+  "attempts": [
+    {
+      "variant": "baseline",
+      "complete": false,
+      "task_elapsed_sec": 138.55064599399338,
+      "provider_attempts": 2,
+      "provider_responses": 1,
+      "tool_calls": 1,
+      "read_operations": 1,
+      "write_operations": 0,
+      "prompt_tokens_observed": 937,
+      "completion_tokens_observed": 27,
+      "source_unchanged": true,
+      "deterministic_inventory": false,
+      "verifier_exit": null,
+      "independent_verification": null,
+      "hashes": null,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified"
+      ]
+    },
+    {
+      "variant": "projection",
+      "complete": true,
+      "task_elapsed_sec": 35.95702269299363,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "tool_calls": 1,
+      "read_operations": 7,
+      "write_operations": 2,
+      "prompt_tokens_observed": 1208,
+      "completion_tokens_observed": 133,
+      "source_unchanged": true,
+      "deterministic_inventory": true,
+      "verifier_exit": 0,
+      "independent_verification": {
+        "exact_cells": 77,
+        "total_cells": 77,
+        "shape": true,
+        "archive_exact": true,
+        "numeric_source_crosschecks": 1550,
+        "source_subtotal_checks": 50,
+        "complete": true
+      },
+      "hashes": {
+        "fuel-totals-results.zip": "c871a03b740f2593901e8ae32a57d260b67299587f7a0aaafd90c4eca0d21cc7",
+        "fuel-totals.csv": "d520219873a3e49b48e5d8547d730e2e48881f6a3eec17504a2da7c4e3c37602"
+      },
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified",
+        "ods_grouped_verified"
+      ]
+    }
+  ],
+  "interpretation": "One actual matched pair. Baseline obtained source view then timed out on second provider request, zero writes and no semantic cell score. Typed arm selected the native ODS and exact group/subheader in one genuine response, all 77 cells passed. Different legacy format from EXP047, same statistical release family. No matched speed/accuracy claim when baseline timed out; not official scoring."
+}

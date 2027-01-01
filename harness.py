@@ -42,6 +42,7 @@ DOCX_ENABLED=os.getenv("HARNESS_NUMERIC_DOCX")=="1"
 DOCX_PROJECT_ENABLED=os.getenv("HARNESS_DOCX_PROJECT")=="1"
 ODT_PROJECT_ENABLED=os.getenv("HARNESS_ODT_PROJECT")=="1"
 ODS_JOIN_ENABLED=os.getenv("HARNESS_ODS_JOIN")=="1"
+ODS_GROUPED_ENABLED=os.getenv("HARNESS_ODS_GROUPED")=="1"
 MAX_TOOL_BYTES=100_000
 MAX_ROWS=100_000
 MAX_ARCHIVE_BYTES=8_000_000
@@ -84,6 +85,9 @@ if ANNUAL_ENABLED:
 
 if DOCX_PROJECT_ENABLED:
     TOOLS.append(schema("docx_project_verified","Project all rows of one native Word table matched by exact unique preceding caption prefix. Select exact column header strings in desired order. Resolve explicit merged cells only; true blanks preserved. Write verified CSV.",{"path":S,"source_path":S,"caption_prefix":S,"columns":{**STRINGS,"maxItems":12}},["path","source_path","caption_prefix","columns"]))
+
+if ODS_GROUPED_ENABLED:
+    TOOLS.append(schema("ods_grouped_verified","Read the original native .ods workbook (never the text view). Project exact leaf of explicitly named groups from a two-level annual table anchored by exact title and units, ascending inclusive year range, preserve native values. Output verified CSV.",{"path":{"type":"string","description":"Explicitly requested output CSV"},"ods_path":{"type":"string","pattern":"[.]ods$","description":"Original native .ods workbook, NOT a source view or text file"},"sheet":S,"title":S,"unit":S,"first_year":{"type":"integer"},"last_year":{"type":"integer"},"groups":{**STRINGS,"maxItems":12},"leaf":S},["path","ods_path","sheet","title","unit","first_year","last_year","groups","leaf"]))
 
 if ODS_JOIN_ENABLED:
     TOOLS.append(schema("ods_join_verified","Join two named native ODS worksheets by unique Year. Read the ORIGINAL .ods workbook, never a text/CSV view. Preserve cached numeric values and exact ordered headers, check shared fields, skip blank padding; write verified CSV.",{"path":{"type":"string","description":"Output CSV path explicitly requested by task"},"ods_path":{"type":"string","pattern":"[.]ods$","description":"Path of the original native .ods workbook, NOT source-view.txt or any text/CSV extraction"},"left_sheet":S,"right_sheet":S,"first_year":{"type":"integer"},"last_year":{"type":"integer"},"columns":{**STRINGS,"maxItems":16}},["path","ods_path","left_sheet","right_sheet","first_year","last_year","columns"]))
@@ -366,7 +370,7 @@ class Runtime:
         if self.tool_calls>32:raise ValueError("tool call budget exceeded")
         if self.session.cancelled.is_set():raise ValueError("task cancelled")
         required=declared_outputs(self.session.instruction,self.session.workdir)
-        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"numeric_docx_verified":("path",),"docx_project_verified":("path",),"odt_project_verified":("path",),"ods_join_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
+        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"numeric_docx_verified":("path",),"docx_project_verified":("path",),"odt_project_verified":("path",),"ods_join_verified":("path",),"ods_grouped_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
         if required is not None and name in outputs_by_tool:
             for key in outputs_by_tool[name]:
                 if bounded_path(self.session.workdir,args[key]) not in required:raise ValueError("output not in declared contract")
@@ -400,6 +404,25 @@ class Runtime:
             self.record_verified(path,h)
             return {"status":"verified_bytes","path":path,"sha256":h,"size":len(got),
                     "semantic_validation":"not implied by byte readback"}
+        if name=="ods_grouped_verified" and ODS_GROUPED_ENABLED:
+            from ods_grouped import project_grouped_ods
+            keys={"path","ods_path","sheet","title","unit","first_year","last_year","groups","leaf"}
+            if type(args) is not dict or set(args)!=keys or any(type(args[k]) is not str for k in ("path","ods_path","sheet","title","unit","leaf")) or any(type(args[k]) is not int for k in ("first_year","last_year")) or type(args["groups"]) is not list or any(type(c) is not str for c in args["groups"]):
+                raise ValueError("invalid ODS grouped arguments")
+            path=bounded_path(self.session.workdir,args["path"]);source=bounded_path(self.session.workdir,args["ods_path"])
+            instruction=self.session.instruction
+            if not explicitly_named(instruction,path,self.session.workdir) or not path.lower().endswith(".csv") or not explicitly_named(instruction,source,self.session.workdir) or not source.lower().endswith(".ods"):
+                raise ValueError("Use the explicitly authorized original .ods workbook in ods_path, never the text view; CSV destination must be explicitly requested")
+            if "native ods grouped projection" not in instruction.lower() or any(v not in instruction for v in (args["sheet"],args["title"],args["unit"],args["leaf"],*args["groups"])) or f'Year range: {args["first_year"]}..{args["last_year"]}' not in instruction:
+                raise ValueError("ODS sheet, title, unit, groups, leaf or year range not authorized")
+            raw=await self.session.read_file(source)
+            payload,audit=await asyncio.to_thread(project_grouped_ods,raw,args["sheet"],args["title"],args["unit"],args["first_year"],args["last_year"],args["groups"],args["leaf"])
+            if self.session.cancelled.is_set():raise ValueError("task cancelled")
+            await self.checked_write(path,payload)
+            got=await self.session.read_file(path)
+            if got!=payload:raise ValueError("CSV readback mismatch")
+            h=hashlib.sha256(got).hexdigest();self.record_verified(path,h)
+            return {"status":"verified_native_ODS_grouped_bytes","path":path,"size":len(got),"sha256":h,"audit":audit,"semantic_validation":"independent source audit required"}
         if name=="ods_join_verified" and ODS_JOIN_ENABLED:
             from ods_projection import project_ods_join
             keys={"path","ods_path","left_sheet","right_sheet","first_year","last_year","columns"}
