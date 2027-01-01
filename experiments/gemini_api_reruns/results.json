@@ -1,0 +1,248 @@
+{
+  "report": "Gemini actual API reruns, first two original tasks",
+  "date": "2027-01-01",
+  "original_distinct_real_experiments": 46,
+  "original_tasks_with_verified_typed_api_artifact": 2,
+  "full_generic_vs_typed_pairs_completed": 0,
+  "official_dev_artifacts": 0,
+  "official_dev_target": 29,
+  "not_official_grade": true,
+  "no_local_inference": true,
+  "no_mock_data": true,
+  "source_experiments": {
+    "EXP052": {
+      "harness_commit": "d2062a2d57b1b35ffe24a8d1a13c8831c3941b03",
+      "models": [
+        "gemini-4-hydrogen"
+      ],
+      "runs": [
+        {
+          "arm": "hydrogen-typed",
+          "status": "verified",
+          "observed_request_files": 1,
+          "observed_response_files": 1,
+          "completed_response_metadata": [
+            {
+              "call": 1,
+              "status": 200,
+              "usage": {
+                "completion_tokens": 88,
+                "prompt_tokens": 979,
+                "total_tokens": 1296
+              },
+              "elapsed_sec": 109.77124137500141,
+              "tool_names": [
+                "read_text",
+                "zip_temperature_consistency_verified"
+              ]
+            }
+          ],
+          "results": {
+            "provider_model": "gemini-4-hydrogen",
+            "variant": "typed",
+            "complete": true,
+            "provider_attempts": 1,
+            "provider_responses": 1,
+            "tool_calls": 2,
+            "task_elapsed_sec": 109.85156475599979,
+            "prompt_tokens_observed": 979,
+            "completion_tokens_observed": 88,
+            "read_operations": 8,
+            "write_operations": 2,
+            "native_provenance_complete": true,
+            "independent_verification": {
+              "exact_cells": 30,
+              "total_cells": 30,
+              "shape": true,
+              "archive_exact": true,
+              "source_rows": 148,
+              "selected_rows": 40,
+              "expected_groups": 4,
+              "complete": true
+            },
+            "hashes": {
+              "consistency-results.zip": "3acdd8ddf1f16fac15aebf1cb4cb1801bb33e3abe209398db9cc4eae6623aefa",
+              "consistency.csv": "d8125cc2401cd4ba7e2ab652cb8488a3602c26ec5bcd6ef82d351f439786caa1"
+            },
+            "source_unchanged": true
+          }
+        },
+        {
+          "arm": "hydrogen-baseline",
+          "status": "network policy interruption; no artifact; do not score",
+          "observed_request_files": 2,
+          "observed_response_files": 1,
+          "completed_response_metadata": [
+            {
+              "call": 1,
+              "status": 200,
+              "usage": {
+                "completion_tokens": 23,
+                "prompt_tokens": 811,
+                "total_tokens": 882
+              },
+              "elapsed_sec": 46.800947093001014,
+              "tool_names": [
+                "read_text"
+              ]
+            },
+            {
+              "call": 2,
+              "elapsed_sec": 0.15985922100117023,
+              "error": "URLError",
+              "tool_names": []
+            }
+          ],
+          "results": {}
+        },
+        {
+          "arm": "hydrogen-baseline-retry",
+          "status": "incomplete: second response finish_reason=length; third request no response observed before controller deadline; zero writes",
+          "observed_request_files": 3,
+          "observed_response_files": 2,
+          "completed_response_metadata": [
+            {
+              "call": 1,
+              "status": 200,
+              "usage": {
+                "completion_tokens": 23,
+                "prompt_tokens": 811,
+                "total_tokens": 927
+              },
+              "elapsed_sec": 6.03665524400094,
+              "tool_names": [
+                "read_text"
+              ]
+            },
+            {
+              "call": 2,
+              "status": 200,
+              "usage": {
+                "completion_tokens": 0,
+                "prompt_tokens": 2152,
+                "total_tokens": 3176
+              },
+              "elapsed_sec": 8.04601974400066,
+              "tool_names": []
+            }
+          ],
+          "results": {
+            "provider_model": "gemini-4-hydrogen",
+            "variant": "baseline",
+            "complete": false,
+            "provider_attempts": 3,
+            "provider_responses": 2,
+            "tool_calls": 1,
+            "task_elapsed_sec": 134.2074452500001,
+            "prompt_tokens_observed": 2963,
+            "completion_tokens_observed": 23,
+            "read_operations": 1,
+            "write_operations": 0,
+            "native_provenance_complete": false,
+            "source_unchanged": true
+          }
+        }
+      ]
+    },
+    "EXP050": {
+      "harness_commit": "019208f8372ee06f9404c789cca6ccfd2bae979d",
+      "models": [
+        "gemini-helium"
+      ],
+      "runs": [
+        {
+          "arm": "helium-050-revision",
+          "status": "verified",
+          "observed_request_files": 1,
+          "observed_response_files": 1,
+          "completed_response_metadata": [
+            {
+              "call": 1,
+              "status": 200,
+              "usage": {
+                "completion_tokens": 187,
+                "prompt_tokens": 1170,
+                "total_tokens": 1899
+              },
+              "elapsed_sec": 37.283016200999555,
+              "tool_names": [
+                "ods_revision_verified",
+                "read_text"
+              ]
+            }
+          ],
+          "results": {
+            "provider_model": "gemini-helium",
+            "variant": "revision",
+            "complete": true,
+            "provider_attempts": 1,
+            "provider_responses": 1,
+            "tool_calls": 2,
+            "task_elapsed_sec": 37.42244392500106,
+            "prompt_tokens_observed": 1170,
+            "completion_tokens_observed": 187,
+            "read_operations": 9,
+            "write_operations": 2,
+            "native_provenance_complete": true,
+            "independent_verification": {
+              "exact_cells": 77,
+              "total_cells": 77,
+              "shape": true,
+              "archive_exact": true,
+              "numeric_source_crosschecks": 444,
+              "complete": true
+            },
+            "hashes": {
+              "revision-results.zip": "1a656fef0170c6b67ae03d539ff115e38b4e625923b23963692a310ccc58138d",
+              "revision.csv": "982f2663b9615e1db339c3958edadaa59059e9fe80126fd1ef89824b43ec88d5"
+            },
+            "source_unchanged": true
+          }
+        },
+        {
+          "arm": "helium-050-baseline",
+          "status": "remote HTTP503 on second request; no artifact; do not score",
+          "observed_request_files": 2,
+          "observed_response_files": 1,
+          "completed_response_metadata": [
+            {
+              "call": 1,
+              "status": 200,
+              "usage": {
+                "completion_tokens": 23,
+                "prompt_tokens": 918,
+                "total_tokens": 994
+              },
+              "elapsed_sec": 58.77068769200014,
+              "tool_names": [
+                "read_text"
+              ]
+            },
+            {
+              "call": 2,
+              "elapsed_sec": 8.688883814998917,
+              "error": "HTTPError",
+              "http_status": 503,
+              "tool_names": []
+            }
+          ],
+          "results": {
+            "provider_model": "gemini-helium",
+            "variant": "baseline",
+            "complete": false,
+            "provider_attempts": 2,
+            "provider_responses": 1,
+            "tool_calls": 1,
+            "task_elapsed_sec": 67.5121465830016,
+            "prompt_tokens_observed": 918,
+            "completion_tokens_observed": 23,
+            "read_operations": 1,
+            "write_operations": 0,
+            "native_provenance_complete": false,
+            "source_unchanged": true
+          }
+        }
+      ]
+    }
+  }
+}
