@@ -1,0 +1,73 @@
+{
+  "experiment": "EXP042-R1-UI",
+  "original_experiment": "EXP042",
+  "model": "gemini-helium",
+  "route": "signed-in AI Studio Playground, no API key selected; manually transcribed generated code executed on full actual CSV locally; no local LLM or native provider tool calls",
+  "settings": {
+    "thinking": "High",
+    "all_tools_disabled": true
+  },
+  "source": "https://doi.org/10.24432/C5002N",
+  "source_sha256": {
+    "archive": "cc7b2a4977c0a44e8221c91d9a7e5746b3c68186cff7e5c61c70af6432b98c7a",
+    "CSV": "05a1a0d6741b33b7fb839fc56fd113d130b34a92ccdc1a7b567470a4d39b90c7"
+  },
+  "actual_responses": 2,
+  "attempts": [
+    {
+      "phase": "initial",
+      "ui_seconds": 19.6,
+      "ui_display_tokens": 2637,
+      "script_runtime_seconds_shell": 0.256,
+      "strict_verifier_exit": 1,
+      "table_cells_matching_verified_repair": 17,
+      "total_cells": 18,
+      "failure": "exact first header was Variable instead of Variable (unit in name)",
+      "files_created": 2,
+      "script_sha256": "a26ccfabdc06966400385d24384b1295fb432033c49ec4a04ebbd772611b2c9e"
+    },
+    {
+      "phase": "feedback repair",
+      "ui_seconds": 4.0,
+      "ui_display_tokens_cumulative": 2762,
+      "script_runtime_seconds_shell": 0.458,
+      "strict_verifier_exit": 0,
+      "one_line_model_supplied_change": true,
+      "verification": {
+        "original_measurement_cells_verified": 19136,
+        "table_cells_verified": 18,
+        "provenance_and_limits_checks": 6,
+        "rows": 9568,
+        "table": [
+          [
+            "temperature_degC",
+            "9568",
+            "19.651231",
+            "1.810000",
+            "37.110000",
+            "7.452473"
+          ],
+          [
+            "output_MW",
+            "9568",
+            "454.365009",
+            "420.260000",
+            "495.760000",
+            "17.066995"
+          ]
+        ],
+        "archive_exact": true,
+        "native_editable_table": true,
+        "source_sha256": "05a1a0d6741b33b7fb839fc56fd113d130b34a92ccdc1a7b567470a4d39b90c7",
+        "docx_sha256": "803e7a1061fb4f308bbfe2b80245b6d5ca543cab045e1899500509409e6234dc"
+      },
+      "script_sha256": "0a0448721b2388848af9b064b8fa8cb52ce1ffbf5a736c80a29e915b76988e8a",
+      "archive_sha256": "a4e1d0878338f80a652e23170a7f62112fd6bbcd322d00bd8d7005bd0f43ec6d"
+    }
+  ],
+  "token_count_scope": "UI displayed aggregate/context counts; no API usage fields",
+  "rendered_one_page": true,
+  "native_api_rerun_complete": false,
+  "official_ple": false,
+  "caveat": "Source schema/sample given to model, complete real CSV used by inspected local program. Controlled manual feedback and execution; not native harness or matched provider comparison. Initial report failed strict contract even though numeric rows matched."
+}
