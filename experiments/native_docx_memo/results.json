@@ -1,0 +1,116 @@
+{
+  "scope": "actual matched native tool integration, not official PLE score",
+  "runs": [
+    {
+      "run": "baseline",
+      "complete": false,
+      "verified_files": 0,
+      "actual_responses": 3,
+      "model_tool_calls": 3,
+      "writes": 0,
+      "task_elapsed_sec": null,
+      "prompt_tokens_observed": 5776,
+      "completion_tokens_observed": 246,
+      "hashes": {},
+      "adapter_failure": "actual missing-file read (fixed in corrected runs)"
+    },
+    {
+      "run": "docx",
+      "complete": true,
+      "verified_files": 2,
+      "actual_responses": 1,
+      "model_tool_calls": 1,
+      "writes": 2,
+      "task_elapsed_sec": 79.78145474000485,
+      "prompt_tokens_observed": 1965,
+      "completion_tokens_observed": 73,
+      "hashes": {
+        "measurement-memo.docx": "08e87bd8c6de40ae90e7b41c3c9845e4327a250eccda18da2790b1fb88f9aaf0",
+        "measurement-results.zip": "3d1a2c3c63b355b7d86001a2c0431897ba8658d5ed6a1caaf64aa668a24b1374"
+      },
+      "independent_verification": {
+        "original_measurement_cells_verified": 19136,
+        "table_cells_verified": 18,
+        "provenance_and_limits_checks": 6,
+        "rows": 9568,
+        "table": [
+          [
+            "temperature_degC",
+            "9568",
+            "19.651231",
+            "1.810000",
+            "37.110000",
+            "7.452473"
+          ],
+          [
+            "output_MW",
+            "9568",
+            "454.365009",
+            "420.260000",
+            "495.760000",
+            "17.066995"
+          ]
+        ],
+        "archive_exact": true,
+        "native_editable_table": true,
+        "source_sha256": "05a1a0d6741b33b7fb839fc56fd113d130b34a92ccdc1a7b567470a4d39b90c7",
+        "docx_sha256": "08e87bd8c6de40ae90e7b41c3c9845e4327a250eccda18da2790b1fb88f9aaf0"
+      }
+    },
+    {
+      "run": "baseline-repaired",
+      "complete": false,
+      "verified_files": 0,
+      "actual_responses": 6,
+      "model_tool_calls": 5,
+      "writes": 0,
+      "task_elapsed_sec": 208.5443508770113,
+      "prompt_tokens_observed": 12347,
+      "completion_tokens_observed": 351,
+      "hashes": {}
+    },
+    {
+      "run": "docx-repaired",
+      "complete": true,
+      "verified_files": 2,
+      "actual_responses": 1,
+      "model_tool_calls": 1,
+      "writes": 2,
+      "task_elapsed_sec": 84.83536109799752,
+      "prompt_tokens_observed": 1965,
+      "completion_tokens_observed": 73,
+      "hashes": {
+        "measurement-memo.docx": "08e87bd8c6de40ae90e7b41c3c9845e4327a250eccda18da2790b1fb88f9aaf0",
+        "measurement-results.zip": "3d1a2c3c63b355b7d86001a2c0431897ba8658d5ed6a1caaf64aa668a24b1374"
+      },
+      "independent_verification": {
+        "original_measurement_cells_verified": 19136,
+        "table_cells_verified": 18,
+        "provenance_and_limits_checks": 6,
+        "rows": 9568,
+        "table": [
+          [
+            "temperature_degC",
+            "9568",
+            "19.651231",
+            "1.810000",
+            "37.110000",
+            "7.452473"
+          ],
+          [
+            "output_MW",
+            "9568",
+            "454.365009",
+            "420.260000",
+            "495.760000",
+            "17.066995"
+          ]
+        ],
+        "archive_exact": true,
+        "native_editable_table": true,
+        "source_sha256": "05a1a0d6741b33b7fb839fc56fd113d130b34a92ccdc1a7b567470a4d39b90c7",
+        "docx_sha256": "08e87bd8c6de40ae90e7b41c3c9845e4327a250eccda18da2790b1fb88f9aaf0"
+      }
+    }
+  ]
+}

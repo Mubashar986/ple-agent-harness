@@ -103,3 +103,5 @@ The root harness now exposes bounded zip_verified over the actual bytes bridge, 
 ## EXP-024: Native PDF and ZIP controller workflow
 
 Gemini 3.8 Flash selected two actual actions (6.5s and 5.0s), first typed native PDF renderer then ZIP after genuine receipt. Source data: 1,030 real UCI concrete observations; 2,060 projected original cells and ten statistical fields independently checked. Four reads, two writes on real local WebSocket, byte-identical PDF and ZIP from fresh source replay. Model responses manually relayed, not a native API loop or official PLE evaluator. [Implementation and reproduction](experiments/native_pdf_controller/).
+
+- **EXP042:** Optional native editable Word measurement memo. Qwen3-4B actual inference produced DOCX + ZIP in 2/2 repetitions, baseline 0/2; verified 19,136 original values and 18 native table cells. One historical task; not an official score. [Protocol and reproduction](experiments/native_docx_memo/README.md).

@@ -38,12 +38,13 @@ ANNUAL_BUILDER=os.getenv("HARNESS_ANNUAL_WORKBOOK_BUILDER","")
 ANNUAL_NODE=os.getenv("HARNESS_ANNUAL_NODE_BIN","")
 ANNUAL_ENABLED=bool(ANNUAL_BUILDER and ANNUAL_NODE)
 RELATIONAL_ENABLED=os.getenv("HARNESS_TYPED_RELATIONAL")=="1"
+DOCX_ENABLED=os.getenv("HARNESS_NUMERIC_DOCX")=="1"
 MAX_TOOL_BYTES=100_000
 MAX_ROWS=100_000
 MAX_ARCHIVE_BYTES=8_000_000
 MAX_ARCHIVE_MEMBERS=16
 TEXT_SUFFIXES={".txt",".md",".csv",".json",".yaml",".yml",".py",".xml",".svg"}
-FILE_REQUEST_RE=r"\b[\w.-]+\.(?:json|csv|txt|md|yaml|yml|py|xml|svg|zip|xlsx|pdf|step|ifc)\b"
+FILE_REQUEST_RE=r"\b[\w.-]+\.(?:json|csv|txt|md|yaml|yml|py|xml|svg|zip|xlsx|pdf|docx|step|ifc)\b"
 REVIEW_RESERVE=15
 ALLOWED_OPERATIONS={"sum","mean","min","max","count"}
 BLOCKED_PARTS={"grader","graders","reference_answer","reference_answers","hidden","secrets","credentials",".git",".env"}
@@ -78,6 +79,9 @@ TOOLS=[
 if ANNUAL_ENABLED:
     TOOLS.append(schema("annual_workbook_verified","Historical annual concentration workbook: explicitly named emissions_YYYY.csv files with CO,NOX; native XLSX and JSON audit; source-bound mean, research only. sources array of exact relative filenames.",{"sources":{**STRINGS,"maxItems":12},"workbook_path":S,"report_path":S,"source_url":S},["sources","workbook_path","report_path","source_url"]))
 
+if DOCX_ENABLED:
+    TOOLS.append(schema("numeric_docx_verified","Create native editable DOCX descriptive measurement memo with actual count, mean, min, max and sample SD; exact authorized CSV columns and source URL, no predictions.",{"path":S,"source_path":S,"columns":{**STRINGS,"maxItems":6},"source_url":S},["path","source_path","columns","source_url"]))
+
 if RELATIONAL_ENABLED:
     TOOLS.append(schema("typed_relational_verified","Historical relational measurement join. Three exact named CSV sources: left and right (country_id,year,value), metadata (country_id,region). Choose join type preserving requested coverage; keys must be country_id and year. Choose metadata inner/left. Writes CSV and audit JSON. No imputation.",{"left_path":S,"right_path":S,"metadata_path":S,"csv_path":S,"report_path":S,"source_url":S,"join":{"type":"string","enum":["inner","left","right","full"]},"keys":{**STRINGS,"maxItems":2},"metadata_join":{"type":"string","enum":["inner","left"]}},["left_path","right_path","metadata_path","csv_path","report_path","source_url","join","keys","metadata_join"]))
 
@@ -107,6 +111,8 @@ def initial_tool_display(authorized, instruction, required):
         wanted.add("zip_verified"); covered.add(".zip")
     if ".pdf" in suffixes and "descriptive" in text and ("numeric" in text or "statistics" in text):
         wanted.add("numeric_pdf_verified");covered.add(".pdf")
+    if ".docx" in suffixes and "descriptive measurement memo" in text:
+        wanted.add("numeric_docx_verified");covered.add(".docx")
     specialists=[
         ("historical age-only regression","historical_regression_verified",{".csv",".json"}),
         ("historical hourly/daily count reconciliation","historical_reconciliation_verified",{".csv",".json"}),
@@ -345,7 +351,7 @@ class Runtime:
         if self.tool_calls>32:raise ValueError("tool call budget exceeded")
         if self.session.cancelled.is_set():raise ValueError("task cancelled")
         required=declared_outputs(self.session.instruction,self.session.workdir)
-        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
+        outputs_by_tool={"write_verified":("path",),"numeric_pdf_verified":("path",),"numeric_docx_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
         if required is not None and name in outputs_by_tool:
             for key in outputs_by_tool[name]:
                 if bounded_path(self.session.workdir,args[key]) not in required:raise ValueError("output not in declared contract")
@@ -379,6 +385,26 @@ class Runtime:
             self.record_verified(path,h)
             return {"status":"verified_bytes","path":path,"sha256":h,"size":len(got),
                     "semantic_validation":"not implied by byte readback"}
+        if name=="numeric_docx_verified" and DOCX_ENABLED:
+            from numeric_docx import render_numeric_docx, inspect_numeric_docx
+            cols=validate_manifest(args,["path","source_path","source_url"],"columns","columns_json",6)
+            path=bounded_path(self.session.workdir,args["path"])
+            source=bounded_path(self.session.workdir,args["source_path"])
+            if not explicitly_named(self.session.instruction,path,self.session.workdir) or not path.lower().endswith(".docx"):
+                raise ValueError("DOCX destination not explicitly requested")
+            if not explicitly_named(self.session.instruction,source,self.session.workdir) or not source.lower().endswith(".csv"):
+                raise ValueError("CSV source not explicitly authorized")
+            if args["source_url"] not in self.session.instruction or "descriptive measurement memo" not in self.session.instruction.lower():
+                raise ValueError("DOCX scope or source not authorized")
+            raw=await self.session.read_file(source)
+            payload,stats,digest=await asyncio.to_thread(render_numeric_docx,raw,cols,posixpath.basename(source),args["source_url"])
+            if self.session.cancelled.is_set():raise ValueError("task cancelled")
+            await self.checked_write(path,payload)
+            got=await self.session.read_file(path)
+            if got!=payload:raise ValueError("DOCX readback mismatch")
+            checks=inspect_numeric_docx(got,stats,digest,posixpath.basename(source),args["source_url"])
+            h=hashlib.sha256(got).hexdigest();self.record_verified(path,h)
+            return {"status":"verified_editable_docx_bytes","path":path,"size":len(got),"sha256":h,"source_sha256":digest,"statistics":stats,"table_and_provenance_checks":checks,"semantic_validation":"independent source audit required"}
         if name=="numeric_pdf_verified":
             cols=validate_manifest(args,["path","source_path","source_url"],"columns","columns_json",6)
             path=bounded_path(self.session.workdir,args["path"])
