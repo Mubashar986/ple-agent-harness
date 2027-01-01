@@ -1,0 +1,252 @@
+{
+  "experiment": "EXP037-R1",
+  "provider": "Gemini Helium Low / free signed-in AI Studio, no key selected, tools off",
+  "scope": "4 genuine UI responses in original counterbalanced order, clean chats; model settings held constant visibly; task profile same within each pair; manually relayed; no native API or official PLE result",
+  "actual_responses": 4,
+  "native_api_calls": 0,
+  "official_ple": false,
+  "sources": {
+    "control": {
+      "period": "2020:2022",
+      "left_indicator": "EG.ELC.LOSS.ZS",
+      "right_indicator": "EG.ELC.RNEW.ZS",
+      "left_unit": "electric power transmission and distribution losses (% of output)",
+      "right_unit": "renewable electricity output (% of total output)",
+      "sha256": {
+        "left.json": "969a5e0391dceda0a4f2c0697df4ff7bf97fa29c42633f0870795ede75b779c9",
+        "right.json": "b5b0c9dc726dda88fc598620d26896e2e07ed8dce72d700551fd8fcf3099b1e6",
+        "countries.json": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce"
+      }
+    },
+    "holdout": {
+      "period": "2021:2023",
+      "left_indicator": "EG.USE.ELEC.KH.PC",
+      "right_indicator": "EG.ELC.ACCS.ZS",
+      "left_unit": "electric power consumption (kWh per capita)",
+      "right_unit": "access to electricity (% of population)",
+      "sha256": {
+        "left.json": "67f84c18897b4f8842758457c50948d4be69146d209e0c435f1d889e95cdf175",
+        "right.json": "52080107d1110d458ecf0ac49b13370c1b45d2413771871ea77288e00028eaf8",
+        "countries.json": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce"
+      }
+    }
+  },
+  "verification": {
+    "sqlite_version": "3.55.0",
+    "results": {
+      "control-direct": {
+        "dataset": "control",
+        "variant": "direct",
+        "profile": {
+          "left": 447,
+          "right": 408,
+          "union": 567,
+          "intersection": 288,
+          "left_only": 159,
+          "right_only": 120,
+          "unique_country_year": true
+        },
+        "host_compiled": false,
+        "complete": true,
+        "verification": {
+          "complete": true,
+          "expected_keys": 567,
+          "actual_rows": 567,
+          "verified_cells": 2268,
+          "expected_cells": 2268,
+          "missing_keys": 0,
+          "duplicate_keys": 0,
+          "unexpected_keys": 0,
+          "mismatch_count": 0,
+          "ordered": true,
+          "actual_status_counts": {
+            "right_only": 120,
+            "both": 288,
+            "left_only": 159
+          },
+          "expected_status_counts": {
+            "right_only": 120,
+            "both": 288,
+            "left_only": 159
+          },
+          "missing_by_status": {},
+          "examples": []
+        },
+        "csv_sha256": "8ab4d0dfd55256bee6fb17cc4fa451a4710536ecbb7cb3ffea81a9f25dcf2d98",
+        "execution_seconds": 0.03747659099462908,
+        "seconds_displayed": 4.7,
+        "tokens_displayed": 526,
+        "response_bytes": 556
+      },
+      "control-typed": {
+        "dataset": "control",
+        "variant": "typed",
+        "profile": {
+          "left": 447,
+          "right": 408,
+          "union": 567,
+          "intersection": 288,
+          "left_only": 159,
+          "right_only": 120,
+          "unique_country_year": true
+        },
+        "host_compiled": true,
+        "complete": true,
+        "plan": {
+          "join": "full",
+          "keys": [
+            "country_id",
+            "year"
+          ],
+          "metadata_join": "left"
+        },
+        "verification": {
+          "complete": true,
+          "expected_keys": 567,
+          "actual_rows": 567,
+          "verified_cells": 2268,
+          "expected_cells": 2268,
+          "missing_keys": 0,
+          "duplicate_keys": 0,
+          "unexpected_keys": 0,
+          "mismatch_count": 0,
+          "ordered": true,
+          "actual_status_counts": {
+            "right_only": 120,
+            "both": 288,
+            "left_only": 159
+          },
+          "expected_status_counts": {
+            "right_only": 120,
+            "both": 288,
+            "left_only": 159
+          },
+          "missing_by_status": {},
+          "examples": []
+        },
+        "csv_sha256": "8ab4d0dfd55256bee6fb17cc4fa451a4710536ecbb7cb3ffea81a9f25dcf2d98",
+        "execution_seconds": 0.04686456399940653,
+        "seconds_displayed": 2.0,
+        "tokens_displayed": 420,
+        "response_bytes": 68
+      },
+      "holdout-typed": {
+        "dataset": "holdout",
+        "variant": "typed",
+        "profile": {
+          "left": 447,
+          "right": 645,
+          "union": 645,
+          "intersection": 447,
+          "left_only": 0,
+          "right_only": 198,
+          "unique_country_year": true
+        },
+        "host_compiled": true,
+        "complete": true,
+        "plan": {
+          "join": "full",
+          "keys": [
+            "country_id",
+            "year"
+          ],
+          "metadata_join": "left"
+        },
+        "verification": {
+          "complete": true,
+          "expected_keys": 645,
+          "actual_rows": 645,
+          "verified_cells": 2580,
+          "expected_cells": 2580,
+          "missing_keys": 0,
+          "duplicate_keys": 0,
+          "unexpected_keys": 0,
+          "mismatch_count": 0,
+          "ordered": true,
+          "actual_status_counts": {
+            "right_only": 198,
+            "both": 447
+          },
+          "expected_status_counts": {
+            "both": 447,
+            "right_only": 198
+          },
+          "missing_by_status": {},
+          "examples": []
+        },
+        "csv_sha256": "228f4f9c8c2c36b9dfacbf81a2dee46e087d5469430123bfb44b1a5d646ad110",
+        "execution_seconds": 0.019345696004165802,
+        "seconds_displayed": 3.5,
+        "tokens_displayed": 416,
+        "response_bytes": 68
+      },
+      "holdout-direct": {
+        "dataset": "holdout",
+        "variant": "direct",
+        "profile": {
+          "left": 447,
+          "right": 645,
+          "union": 645,
+          "intersection": 447,
+          "left_only": 0,
+          "right_only": 198,
+          "unique_country_year": true
+        },
+        "host_compiled": false,
+        "complete": true,
+        "verification": {
+          "complete": true,
+          "expected_keys": 645,
+          "actual_rows": 645,
+          "verified_cells": 2580,
+          "expected_cells": 2580,
+          "missing_keys": 0,
+          "duplicate_keys": 0,
+          "unexpected_keys": 0,
+          "mismatch_count": 0,
+          "ordered": true,
+          "actual_status_counts": {
+            "right_only": 198,
+            "both": 447
+          },
+          "expected_status_counts": {
+            "both": 447,
+            "right_only": 198
+          },
+          "missing_by_status": {},
+          "examples": []
+        },
+        "csv_sha256": "228f4f9c8c2c36b9dfacbf81a2dee46e087d5469430123bfb44b1a5d646ad110",
+        "execution_seconds": 0.021098238001286518,
+        "seconds_displayed": 2.4,
+        "tokens_displayed": 526,
+        "response_bytes": 561
+      }
+    },
+    "pair_identical": {
+      "control": true,
+      "holdout": true
+    }
+  },
+  "js_independent_coverage": {
+    "control": {
+      "left": 447,
+      "right": 408,
+      "union": 567,
+      "intersection": 288,
+      "left_only": 159,
+      "right_only": 120
+    },
+    "holdout": {
+      "left": 447,
+      "right": 645,
+      "union": 645,
+      "intersection": 447,
+      "left_only": 0,
+      "right_only": 198
+    }
+  },
+  "direct_displayed_tokens_total": 1052,
+  "typed_displayed_tokens_total": 836,
+  "note": "Both interfaces passed both datasets; no measured accuracy improvement. 20.53% lower displayed total tokens in typed arm, not completion-only or cost. Two correlated WDI datasets not broad generalization; no causal latency claim. Historical local model results retained only as prior, no local LLM used now."
+}
