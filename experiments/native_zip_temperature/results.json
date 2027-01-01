@@ -1,0 +1,145 @@
+{
+  "experiment": "EXP052",
+  "official_ple": false,
+  "model": "Qwen3-4B Q4_K_M local CPU",
+  "base_commit": "33e6f58669ee7139ad74fe9e5312000430a17758",
+  "source": "https://catalog.data.gov/dataset/data-from-collaborative-guarded-hot-plate-tests-between-the-laboratoire-national-de-metrol",
+  "original_sha256": "11264f12204ea3d3112791c7ba1fb18a7db9e854be9d3a5f63210717f183199f",
+  "member_sha256": "41c0aa5d168106273e64fda6ee6bc384d5cbda5b2b01f8e885238919dc290425",
+  "source_view_sha256": "c416b9c630bb603440ef8cf32397f711158e0ccd509f6c35d16b3f974e83985f",
+  "full_deterministic_replay_exact_cells": 126,
+  "attempts": [
+    {
+      "complete": false,
+      "error": "ValueError: unauthorized path",
+      "run": "baseline",
+      "variant": "baseline",
+      "peer_denial": "abort",
+      "provider_attempts": 2,
+      "provider_responses": 2,
+      "tool_calls": 2,
+      "prompt_tokens_observed": 1822,
+      "completion_tokens_observed": 63,
+      "write_operations": 0,
+      "read_operations": 1,
+      "original_read": false,
+      "independent_verification": null,
+      "task_elapsed_sec": null,
+      "raw_model_calls_elapsed_sec": 33.03398947000278,
+      "aborted_before_terminal": true,
+      "read_requests_denied_scope": 0,
+      "scope_error_observed": true
+    },
+    {
+      "complete": true,
+      "task_elapsed_sec": 40.274255121999886,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "tool_calls": 1,
+      "native_source_reads": [
+        {
+          "file": "original.zip",
+          "sha256": "11264f12204ea3d3112791c7ba1fb18a7db9e854be9d3a5f63210717f183199f"
+        }
+      ],
+      "read_operations": 7,
+      "write_operations": 2,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified",
+        "zip_temperature_consistency_verified"
+      ],
+      "prompt_tokens_observed": 1064,
+      "completion_tokens_observed": 66,
+      "source_unchanged": true,
+      "deterministic_inventory": true,
+      "independent_verification": {
+        "exact_cells": 30,
+        "total_cells": 30,
+        "shape": true,
+        "archive_exact": true,
+        "source_rows": 148,
+        "selected_rows": 40,
+        "expected_groups": 4,
+        "complete": true
+      },
+      "hashes": {
+        "consistency-results.zip": "3acdd8ddf1f16fac15aebf1cb4cb1801bb33e3abe209398db9cc4eae6623aefa",
+        "consistency.csv": "d8125cc2401cd4ba7e2ab652cb8488a3602c26ec5bcd6ef82d351f439786caa1"
+      },
+      "run": "typed",
+      "variant": "typed",
+      "peer_denial": "abort",
+      "read_requests_denied_scope": 0
+    },
+    {
+      "complete": false,
+      "task_elapsed_sec": 70.73649756099985,
+      "provider_attempts": 6,
+      "provider_responses": 6,
+      "tool_calls": 4,
+      "native_source_reads": [],
+      "read_operations": 4,
+      "write_operations": 0,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified"
+      ],
+      "prompt_tokens_observed": 6227,
+      "completion_tokens_observed": 247,
+      "source_unchanged": true,
+      "deterministic_inventory": false,
+      "run": "recovery-baseline",
+      "variant": "baseline",
+      "peer_denial": "deny",
+      "read_requests_denied_scope": 3,
+      "independent_verification": null
+    },
+    {
+      "complete": true,
+      "task_elapsed_sec": 39.62134495099963,
+      "provider_attempts": 1,
+      "provider_responses": 1,
+      "tool_calls": 1,
+      "native_source_reads": [
+        {
+          "file": "original.zip",
+          "sha256": "11264f12204ea3d3112791c7ba1fb18a7db9e854be9d3a5f63210717f183199f"
+        }
+      ],
+      "read_operations": 7,
+      "write_operations": 2,
+      "advertised_tools": [
+        "read_text",
+        "write_verified",
+        "zip_verified",
+        "zip_temperature_consistency_verified"
+      ],
+      "prompt_tokens_observed": 1064,
+      "completion_tokens_observed": 66,
+      "source_unchanged": true,
+      "deterministic_inventory": true,
+      "independent_verification": {
+        "exact_cells": 30,
+        "total_cells": 30,
+        "shape": true,
+        "archive_exact": true,
+        "source_rows": 148,
+        "selected_rows": 40,
+        "expected_groups": 4,
+        "complete": true
+      },
+      "hashes": {
+        "consistency-results.zip": "3acdd8ddf1f16fac15aebf1cb4cb1801bb33e3abe209398db9cc4eae6623aefa",
+        "consistency.csv": "d8125cc2401cd4ba7e2ab652cb8488a3602c26ec5bcd6ef82d351f439786caa1"
+      },
+      "run": "recovery-typed",
+      "variant": "typed",
+      "peer_denial": "deny",
+      "read_requests_denied_scope": 0
+    }
+  ],
+  "interpretation": "Two pairs on the same real selected data, initial peer aborted on an out-of-scope member request; recovery peer explicitly denied without expanding permissions. Both typed attempts succeeded and produced identical exact CSV and ZIP; both generic attempts produced no CSV, so no semantic score or matched latency/accuracy advantage. 10 actual responses; not ten independent experiments. Descriptive archival arithmetic only, no physical conformity, official scoring or model training."
+}

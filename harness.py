@@ -47,6 +47,7 @@ ODS_BINDING=parse_ods_binding(os.getenv("HARNESS_ODS_SOURCE_BINDING"))
 if ODS_BINDING is not None and not ODS_JOIN_ENABLED:
     raise ValueError("source binding requires enabled ODS join")
 ODS_GROUPED_ENABLED=os.getenv("HARNESS_ODS_GROUPED")=="1"
+ZIP_TEMPERATURE_ENABLED=os.getenv("HARNESS_ZIP_TEMPERATURE")=="1"
 MEASUREMENT_WORKBOOK_ENABLED=os.getenv("HARNESS_MEASUREMENT_WORKBOOK")=="1"
 ODS_REVISION_ENABLED=os.getenv("HARNESS_ODS_REVISION")=="1"
 MAX_TOOL_BYTES=100_000
@@ -105,6 +106,9 @@ if ODS_JOIN_ENABLED:
         fn["parameters"]["required"].remove("ods_path")
 
 
+
+if ZIP_TEMPERATURE_ENABLED:
+    TOOLS.append(schema("zip_temperature_consistency_verified","Read actual original native ZIP member LNE_NIST_InterlabData2016.csv. Historical descriptive mean temperature decimal consistency by exact Round/Material/Lab numeric labels. No certification, safety or design decisions. Write specified CSV.",{"source_path":S,"member":S,"round_number":{"type":"integer"},"materials":{"type":"array","items":{"type":"integer"},"minItems":1,"maxItems":9},"path":S},["source_path","member","round_number","materials","path"]))
 
 if MEASUREMENT_WORKBOOK_ENABLED:
     TOOLS.append(schema("measurement_workbook_verified","Build native editable historical descriptive measurement XLSX and CSV from exact original Machine/Energy (J) worksheet, grouped count/mean/sample SD/min/max. Not conformity or certification.",{"source_path":S,"sheet":S,"workbook_path":S,"csv_path":S,"source_url":S},["source_path","sheet","workbook_path","csv_path","source_url"]))
@@ -390,7 +394,7 @@ class Runtime:
         if self.tool_calls>32:raise ValueError("tool call budget exceeded")
         if self.session.cancelled.is_set():raise ValueError("task cancelled")
         required=declared_outputs(self.session.instruction,self.session.workdir)
-        outputs_by_tool={"measurement_workbook_verified":("workbook_path","csv_path"),"write_verified":("path",),"numeric_pdf_verified":("path",),"numeric_docx_verified":("path",),"docx_project_verified":("path",),"odt_project_verified":("path",),"ods_join_verified":("path",),"ods_grouped_verified":("path",),"ods_revision_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
+        outputs_by_tool={"zip_temperature_consistency_verified":("path",),"measurement_workbook_verified":("workbook_path","csv_path"),"write_verified":("path",),"numeric_pdf_verified":("path",),"numeric_docx_verified":("path",),"docx_project_verified":("path",),"odt_project_verified":("path",),"ods_join_verified":("path",),"ods_grouped_verified":("path",),"ods_revision_verified":("path",),"route_verified":("route_path","report_path"),"historical_regression_verified":("predictions_path","report_path"),"historical_reconciliation_verified":("monthly_path","report_path"),"measurement_audit_verified":("monthly_path","report_path"),"hourly_profile_verified":("profile_path","chart_path","report_path"),"annual_workbook_verified":("workbook_path","report_path"),"typed_relational_verified":("csv_path","report_path"),"zip_verified":("path",)}
         if required is not None and name in outputs_by_tool:
             for key in outputs_by_tool[name]:
                 if bounded_path(self.session.workdir,args[key]) not in required:raise ValueError("output not in declared contract")
@@ -443,6 +447,26 @@ class Runtime:
             if got!=payload:raise ValueError("CSV readback mismatch")
             h=hashlib.sha256(got).hexdigest();self.record_verified(path,h)
             return {"status":"verified_native_ODS_grouped_bytes","path":path,"size":len(got),"sha256":h,"audit":audit,"semantic_validation":"independent source audit required"}
+        if name=="zip_temperature_consistency_verified" and ZIP_TEMPERATURE_ENABLED:
+            from native_zip_temperature import calculate
+            keys={"source_path","member","round_number","materials","path"}
+            if type(args) is not dict or set(args)!=keys or any(type(args[k]) is not str for k in ("source_path","member","path")) or type(args["round_number"]) is not int or type(args["materials"]) is not list or any(type(x) is not int for x in args["materials"]):
+                raise ValueError("historical archive arguments")
+            ins=self.session.instruction
+            src,path=[bounded_path(self.session.workdir,args[k]) for k in ("source_path","path")]
+            if src==path or not src.endswith(".zip") or not path.endswith(".csv") or not all(explicitly_named(ins,p,self.session.workdir) for p in (src,path)):
+                raise ValueError("historical archive scope")
+            expected=[f'Original source: {args["source_path"]}',f'Member: {args["member"]}',f'Round: {args["round_number"]}',f'Materials: {json.dumps(args["materials"])}']
+            if "historical mean-temperature consistency" not in ins.lower() or any(ins.splitlines().count(x)!=1 for x in expected):
+                raise ValueError("source designation mismatch")
+            raw=await self.session.read_file(src)
+            payload,audit=await asyncio.to_thread(calculate,raw,args["member"],args["round_number"],args["materials"])
+            if self.session.cancelled.is_set():raise ValueError("task cancelled")
+            await self.checked_write(path,payload)
+            got=await self.session.read_file(path)
+            if got!=payload:raise ValueError("readback")
+            self.record_verified(path,hashlib.sha256(got).hexdigest())
+            return {"status":"verified_historical_zip_consistency_bytes","audit":audit,"semantic_validation":"independent source audit required"}
         if name=="measurement_workbook_verified" and MEASUREMENT_WORKBOOK_ENABLED:
             from native_measurement import build_measurement
             validate(args,["source_path","sheet","workbook_path","csv_path","source_url"])
