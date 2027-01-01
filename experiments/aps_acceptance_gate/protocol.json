@@ -1,0 +1,13 @@
+{
+ "experiment":"EXP041",
+ "source":"Scania CV AB (2016), APS Failure at Scania Trucks, UCI DOI 10.24432/C51S51. UCI page labels CC BY4.0, archive contains GPLv3-or-later notices. Raw archive not redistributed; source link and attribution preserved.",
+ "url":"https://archive.ics.uci.edu/static/public/421/aps+failure+at+scania+trucks.zip",
+ "source_sha256":"5504d0402f54faaf97ac0ca085a621645763f5cfea2eb29c592b057d43d4db89",
+ "scope":"Retrospective anonymized binary label benchmark only. Both classes consist of historical faults; no real-world truck diagnosis, safety or maintenance advice. Not PLE official.",
+ "split":"UCI prescribed original train 60000 and separate test 16000. Within original train, select first 20% per label by sorted SHA256('42:'+zero-based row index) as validation; remaining rows train. No known vehicle IDs or temporal split; no cross-vehicle independence claim. No test file parsed before decisions. Train-only median imputation/scaling and feature filter: keep columns with <=50% missing and >1 finite unique value.",
+ "candidate_models":"fixed training-only fits: balanced L2 logistic with median+scale, balanced histogram gradient boosting native missingness, constant train prior baseline. No sampling or synthetic data. Random state42, single thread.",
+ "policy":"For each candidate and prior, use actual validation scores, threshold grid .01.. .99 inclusive. Accuracy policy choose max accuracy, then max AP, then lexicographic model, then higher threshold. Research gate thresholds recall>=0.8 and FPR<=0.05; choose minimum published benchmark cost 10*FP+500*FN, then higher AP, then lexical model, then higher threshold. If no feasible candidate return reject; no test access for rejected gate. These thresholds are illustrative preregistered research constraints, not real safety/maintenance criteria.",
+ "agent":"Two actual independent free Studio Gemini 3.8 Flash and Gemini 4 Hydrogen calls, same compact validation summary and exact policy instructions, no raw values, no test labels. Return both exact model/threshold choices or gate rejection. Flash primary; if invalid, preserve error, no test access until independently compliant actual response. Hydrogen comparison no model re-fit. Do not change policy after test.",
+ "acceptance":"Actual selected policies locked before test; evaluate only distinct accepted model/threshold policies on heldout test exactly once; independent score/label, threshold, metric and validation-policy checks. Report failures, prior comparison and no operational claims. Replay fixed models after final result only; no tuning.",
+ "versions":{"sklearn":"1.8.0","numpy":"2.3.5","pandas":"2.2.3"}
+}

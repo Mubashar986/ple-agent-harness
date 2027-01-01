@@ -1,0 +1,245 @@
+{
+  "actual_gemini_calls": 2,
+  "benchmark_cost_reduction_fraction": 0.7628865979381443,
+  "experiment": "EXP041",
+  "independent": {
+    "actual_agent_choice_validity": {
+      "flash": true,
+      "hydrogen": true
+    },
+    "complete": true,
+    "note": "No independent estimator reimplementation; verifies actual scores and original labels. Reproduction separate.",
+    "selection_frozen": true,
+    "test_positive": 375,
+    "test_rows": 16000,
+    "train_feature_mask_recomputed": true,
+    "validation_rows": 12000,
+    "verified_metric_fields": 128
+  },
+  "miss_reduction": 89,
+  "models": [
+    {
+      "name": "gemini-3.8-flash",
+      "thinking": "Medium",
+      "ui_seconds": 9.6
+    },
+    {
+      "name": "gemini-4-hydrogen",
+      "thinking": "Medium",
+      "ui_seconds": 9.1
+    }
+  ],
+  "pdf_sha256": "1965192e06ec4dad9d2bd86403ba1c12444399d3fc04e486d4b509557ef13a33",
+  "primary_fits": 2,
+  "replay": {
+    "report.json": {
+      "exact": true,
+      "sha256": "48473265f45df6b6f848fe8c2cc11cc788c09ab4f8101d2fb21a3aae8f06e7aa"
+    },
+    "test_predictions.csv": {
+      "exact": true,
+      "sha256": "295bd98362dab7bc5e0cc7bc1094891b3c6b49b4aea1bcefe0448653cf69189f"
+    },
+    "trained.joblib": {
+      "exact": true,
+      "sha256": "10f57f1f88eb2e1162edd3583577bd0b575962a2d137730d2b991844fb31780d"
+    },
+    "validation.json": {
+      "exact": true,
+      "sha256": "d66efe8a0492ac5386885de0c1fdd7a41ca4a0feb30ecce0d414f876ea9b7417"
+    }
+  },
+  "reproduction_fits": 2,
+  "scope": "Retrospective anonymized binary label benchmark only. Both classes consist of historical faults; no real-world truck diagnosis, safety or maintenance advice. Not PLE official.",
+  "selection": {
+    "accuracy_choice": {
+      "model": "hist_gradient",
+      "threshold": 0.96
+    },
+    "gate_choice": {
+      "model": "hist_gradient",
+      "threshold": 0.39
+    }
+  },
+  "source_sha256": "5504d0402f54faaf97ac0ca085a621645763f5cfea2eb29c592b057d43d4db89",
+  "test": {
+    "accuracy_choice": {
+      "accuracy": 0.99125,
+      "ap": 0.8917123556149418,
+      "balanced_accuracy": 0.854976,
+      "benchmark_cost": 54320,
+      "fn": 108,
+      "fp": 32,
+      "fpr": 0.002048,
+      "model": "hist_gradient",
+      "negative": 15625,
+      "positive": 375,
+      "precision": 0.8929765886287625,
+      "recall": 0.712,
+      "rows": 16000,
+      "threshold": 0.96,
+      "tn": 15593,
+      "tp": 267
+    },
+    "gate_choice": {
+      "accuracy": 0.9776875,
+      "ap": 0.8917123556149418,
+      "balanced_accuracy": 0.9638506666666666,
+      "benchmark_cost": 12880,
+      "fn": 19,
+      "fp": 338,
+      "fpr": 0.021632,
+      "model": "hist_gradient",
+      "negative": 15625,
+      "positive": 375,
+      "precision": 0.5129682997118156,
+      "recall": 0.9493333333333334,
+      "rows": 16000,
+      "threshold": 0.39,
+      "tn": 15287,
+      "tp": 356
+    },
+    "prior_baseline": {
+      "accuracy": 0.9765625,
+      "ap": 0.0234375,
+      "balanced_accuracy": 0.5,
+      "benchmark_cost": 187500,
+      "fn": 375,
+      "fp": 0,
+      "fpr": 0.0,
+      "model": "prior",
+      "negative": 15625,
+      "positive": 375,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rows": 16000,
+      "threshold": 0.5,
+      "tn": 15625,
+      "tp": 0
+    }
+  },
+  "validation": {
+    "expected_selection": {
+      "accuracy_choice": {
+        "model": "hist_gradient",
+        "threshold": 0.96
+      },
+      "gate_choice": {
+        "model": "hist_gradient",
+        "threshold": 0.39
+      }
+    },
+    "fits": 2,
+    "raw_features": 170,
+    "retained_features": 161,
+    "source_train_rows": 60000,
+    "train_missing_fraction": 0.0835639705882353,
+    "train_positive": 800,
+    "train_rows": 48000,
+    "val_positive": 200,
+    "val_rows": 12000,
+    "validation": {
+      "hist_gradient": {
+        "accuracy_best": {
+          "accuracy": 0.9933333333333333,
+          "ap": 0.8628550268404263,
+          "balanced_accuracy": 0.8688135593220339,
+          "benchmark_cost": 26280,
+          "fn": 52,
+          "fp": 28,
+          "fpr": 0.0023728813559322033,
+          "model": "hist_gradient",
+          "negative": 11800,
+          "positive": 200,
+          "precision": 0.8409090909090909,
+          "recall": 0.74,
+          "rows": 12000,
+          "threshold": 0.96,
+          "tn": 11772,
+          "tp": 148
+        },
+        "feasible_thresholds": 86,
+        "gate_best": {
+          "accuracy": 0.97675,
+          "ap": 0.8628550268404263,
+          "balanced_accuracy": 0.9660593220338982,
+          "benchmark_cost": 7200,
+          "fn": 9,
+          "fp": 270,
+          "fpr": 0.02288135593220339,
+          "model": "hist_gradient",
+          "negative": 11800,
+          "positive": 200,
+          "precision": 0.41431670281995664,
+          "recall": 0.955,
+          "rows": 12000,
+          "threshold": 0.39,
+          "tn": 11530,
+          "tp": 191
+        }
+      },
+      "logistic": {
+        "accuracy_best": {
+          "accuracy": 0.9900833333333333,
+          "ap": 0.7699392260156062,
+          "balanced_accuracy": 0.886822033898305,
+          "benchmark_cost": 22750,
+          "fn": 44,
+          "fp": 75,
+          "fpr": 0.006355932203389831,
+          "model": "logistic",
+          "negative": 11800,
+          "positive": 200,
+          "precision": 0.6753246753246753,
+          "recall": 0.78,
+          "rows": 12000,
+          "threshold": 0.99,
+          "tn": 11725,
+          "tp": 156
+        },
+        "feasible_thresholds": 80,
+        "gate_best": {
+          "accuracy": 0.96025,
+          "ap": 0.7699392260156062,
+          "balanced_accuracy": 0.9453813559322034,
+          "benchmark_cost": 11630,
+          "fn": 14,
+          "fp": 463,
+          "fpr": 0.03923728813559322,
+          "model": "logistic",
+          "negative": 11800,
+          "positive": 200,
+          "precision": 0.28659476117103233,
+          "recall": 0.93,
+          "rows": 12000,
+          "threshold": 0.26,
+          "tn": 11337,
+          "tp": 186
+        }
+      },
+      "prior": {
+        "accuracy_best": {
+          "accuracy": 0.9833333333333333,
+          "ap": 0.016666666666666666,
+          "balanced_accuracy": 0.5,
+          "benchmark_cost": 100000,
+          "fn": 200,
+          "fp": 0,
+          "fpr": 0.0,
+          "model": "prior",
+          "negative": 11800,
+          "positive": 200,
+          "precision": 0.0,
+          "recall": 0.0,
+          "rows": 12000,
+          "threshold": 0.99,
+          "tn": 11800,
+          "tp": 0
+        },
+        "feasible_thresholds": 0,
+        "gate_best": null
+      }
+    }
+  },
+  "verifier_repair": "Independent checker local naming collision fixed; no estimator, selection or test output modified."
+}
