@@ -1,0 +1,22 @@
+{
+  "source": "retained Jan 1 actual Gemini API records",
+  "requests_recorded": 15,
+  "transport": {
+    "http_503": 4,
+    "response_observed": 7,
+    "response_unobserved": 3,
+    "transport_error": 1
+  },
+  "observed_response_gate": {
+    "complete_tool_turn": 6,
+    "incomplete_length": 1
+  },
+  "unchanged_message_objects": 6,
+  "tool_calls_preserved": 9,
+  "tool_calls_with_extra_content_preserved": 6,
+  "no_model_requests_by_audit": true,
+  "no_tool_dispatch_by_audit": true,
+  "official_ple": false,
+  "new_model_experiments": 0,
+  "limitations": "Pure gate on recorded actual metadata; no integrated controller error-path execution or live provider run."
+}
