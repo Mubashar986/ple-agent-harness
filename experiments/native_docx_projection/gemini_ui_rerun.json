@@ -1,0 +1,61 @@
+{
+  "experiment": "EXP043-R1",
+  "initial_error": "ValueError: invalid caption prefix",
+  "initial_typed_artifacts": 0,
+  "input_sha256": {
+    "direct": "4a6500f2096b33ccf5f78dc9b980804813ac722fcd51e25881c9007010cdbffc",
+    "docx": "c2c3d81f2b3dfa624a1bb556951967152fafbfc453e9c995b325a792f6e82953",
+    "initial": "1d0bf0ec67dfe514054a334920e680fb23127aa18a5244db4c5f6978dfdd5b6a",
+    "pdf": "c87def00099391b98837cd32ce785322bca498faf8f329ff6f9ea6c288295120",
+    "repair": "3d7292d72072ea3369d6b705f2dbecb69fb189615fa389042fc8fe5ba3192cc7"
+  },
+  "interpretation": "Direct first pass succeeded. Typed initial failed closed before creating artifacts; explicit grammar feedback repaired next response. Final same 65/65, 36 PDF numeric cells, 8 real merges, 1 blank. Typed cumulative UI token display is greater than baseline; no speed or reliability advantage proven. Expose grammar in tool schema next.",
+  "observed_ui": {
+    "direct": {
+      "displayed_conversation_tokens": 879,
+      "responses": 1,
+      "seconds": 7.8
+    },
+    "typed_initial": {
+      "displayed_conversation_tokens": 773,
+      "responses": 1,
+      "seconds": 4.1
+    },
+    "typed_repair": {
+      "displayed_conversation_tokens_cumulative": 999,
+      "responses": 1,
+      "seconds": 2.9
+    }
+  },
+  "output_sha256": {
+    "timeliness-results.zip": "d0027065fd8d03bb70463408e18e17d1a7534dfaaee0de28b544dc06c0fd3224",
+    "timeliness.csv": "4a6500f2096b33ccf5f78dc9b980804813ac722fcd51e25881c9007010cdbffc"
+  },
+  "scope": "Paired, actual free Studio Gemini Helium Medium UI responses, tools disabled, no selected API key. Same actual physical source view; UI-only direct text and manually relayed typed arguments. Not native API/controller execution. Historical source reused. Unmodified native deterministic parser executed locally. No training.",
+  "source": "UK Planning Inspectorate statistical release 24 June 2021, OGL v3.0 except where stated. https://www.gov.uk/government/statistics/planning-inspectorate-statistical-release-24-june-2021",
+  "source_view_sha256": "0fa4cf4947f15d906b40387e2f0c9b8f6eed507d8b7fa3b2ae0ba6922eacffba",
+  "verification": {
+    "direct": {
+      "archive_exact": true,
+      "complete": true,
+      "correct_cells": 65,
+      "expected_cells": 65,
+      "merge_continuations_raw_xml": 8,
+      "ordinary_empty_raw_xml": 1,
+      "pdf_numeric_cells": 36,
+      "shape_exact": true,
+      "wrong": []
+    },
+    "repaired": {
+      "archive_exact": true,
+      "complete": true,
+      "correct_cells": 65,
+      "expected_cells": 65,
+      "merge_continuations_raw_xml": 8,
+      "ordinary_empty_raw_xml": 1,
+      "pdf_numeric_cells": 36,
+      "shape_exact": true,
+      "wrong": []
+    }
+  }
+}
