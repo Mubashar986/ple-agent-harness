@@ -1,0 +1,134 @@
+{
+  "direct": {
+    "audit": {
+      "syntax_valid": true,
+      "shape_valid": true,
+      "semantic_pass": true,
+      "metric_correct": 264,
+      "metric_total": 264,
+      "identity_correct": 66,
+      "identity_total": 66,
+      "errors": []
+    },
+    "presence_gate": {
+      "pass": true,
+      "findings": [],
+      "action": "accept presence only"
+    },
+    "capture_sha256": "9196d91877229e07eed4d79da97cfce8ae88085bca1f8656eea5bcef2e88e89c"
+  },
+  "structured": {
+    "audit": {
+      "syntax_valid": true,
+      "shape_valid": true,
+      "semantic_pass": false,
+      "metric_correct": 256,
+      "metric_total": 264,
+      "identity_correct": 66,
+      "identity_total": 66,
+      "errors": [
+        {
+          "page": 4,
+          "state": "District of Columbia",
+          "field": "sep_stations",
+          "expected": null,
+          "actual": 0
+        },
+        {
+          "page": 4,
+          "state": "District of Columbia",
+          "field": "sep_2026",
+          "expected": null,
+          "actual": 0
+        },
+        {
+          "page": 4,
+          "state": "District of Columbia",
+          "field": "sep_2025",
+          "expected": null,
+          "actual": 0
+        },
+        {
+          "page": 4,
+          "state": "District of Columbia",
+          "field": "sep_pct",
+          "expected": null,
+          "actual": 0
+        },
+        {
+          "page": 4,
+          "state": "District of Columbia",
+          "field": "aug_stations",
+          "expected": null,
+          "actual": 0
+        },
+        {
+          "page": 4,
+          "state": "District of Columbia",
+          "field": "aug_2026",
+          "expected": null,
+          "actual": 0
+        },
+        {
+          "page": 4,
+          "state": "District of Columbia",
+          "field": "aug_2025",
+          "expected": null,
+          "actual": 0
+        },
+        {
+          "page": 4,
+          "state": "District of Columbia",
+          "field": "aug_pct",
+          "expected": null,
+          "actual": 0
+        }
+      ]
+    },
+    "presence_gate": {
+      "pass": false,
+      "findings": [
+        {
+          "page": 4,
+          "state": "District of Columbia",
+          "reason": "values supplied for absent printed row"
+        }
+      ],
+      "action": "quarantine for review; no value rewriting"
+    },
+    "capture_sha256": "998d72561bb6f46f328289a292bef60251f1782ac06f7f63f17ef69b9f4b1885"
+  },
+  "experiment": "EXP016",
+  "access": "free signed-in AI Studio UI, manually captured actual rendered output",
+  "model": "gemini-helium",
+  "thinking": "High",
+  "actual_responses": 2,
+  "image_order": {
+    "direct": [
+      4,
+      5,
+      6
+    ],
+    "structured": [
+      4,
+      5,
+      6
+    ]
+  },
+  "render_dpi": 180,
+  "displayed_response_seconds": {
+    "direct": 21.5,
+    "structured": 25.2
+  },
+  "displayed_conversation_tokens": {
+    "direct": 5203,
+    "structured": 5218
+  },
+  "image_sha256": {
+    "page-04.png": "d8e8761ffb30e35f5dcd1afb1d7dc2121ecbd03559e289ee8acd792ca7a2cfde",
+    "page-05.png": "214adf4d0e470672badb1f0dc016385f6ab9801c509cc44f9ad165bf993b707f",
+    "page-06.png": "b74a9145a0166eb95e02d9fc75339a40e156096be520ae1f18cd6783bf94f0c1"
+  },
+  "source_conflict_rows": 2,
+  "official_artifacts": 0
+}
