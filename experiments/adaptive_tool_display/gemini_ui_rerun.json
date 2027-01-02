@@ -1,0 +1,188 @@
+{
+  "experiment": "EXP032",
+  "scope": "Real public data, two fresh matched Gemini 4 Hydrogen High free Studio UI chats, full then adaptive; 3 visible completed responses per arm. Real local historical Runtime executed actual proposals; genuine source receipt and PDF receipt relayed to model, normalized JSON manually transcribed. Separate local sessions per UI action; full replay uses one real session. Original historical native ABBA 4 runs, new UI pair only 2 runs; no complete replicated ABBA, native API token usage or official score. Display computed with pinned original initial_tool_display; authorization remains nine tools. No natural fallback observed; no injected failure. Model read data naturally before PDF proposal in both arms.",
+  "source_doi": "https://doi.org/10.24432/C5FG7D",
+  "source_archive_sha256": "68d6a6813261bf8ecf79d8d7cc82b665bd5e9e6800c7705a16e671688c78e491",
+  "historical_commit": "fb85616",
+  "harness_sha256": "f66c62947054d5c54fbda13a033043c22206b5d3fd93d7b975aa364841d45623",
+  "source_projection_sha256": "b0fd6eb33ed69d046362854ca88de3ff5498bca3d4e398e11d2be24681a758fd",
+  "runs": [
+    {
+      "variant": "full",
+      "authorized_tools": 9,
+      "displayed_tools": [
+        "read_text",
+        "csv_aggregate",
+        "write_verified",
+        "numeric_pdf_verified",
+        "route_verified",
+        "historical_regression_verified",
+        "historical_reconciliation_verified",
+        "measurement_audit_verified",
+        "zip_verified"
+      ],
+      "accepted_proposals": [
+        "read_text",
+        "numeric_pdf_verified",
+        "zip_verified"
+      ],
+      "normalized_proposal_sha256": [
+        "bc52012c7a9b2defbd24b5dd8b9d2546d68fb70e972d99b58d0b1a308803e358",
+        "5ec04b86f7cbfbe53a70c36bb5b8f2c5403c9de067015c49bc96da6b53bad6a0",
+        "7f29f536e87af35dadd37cddad9e2c0556704fdc6309f2d70e90b989f5115d62"
+      ],
+      "model_responses": 3,
+      "ui_response_seconds": [
+        3.8,
+        2.8,
+        2.0
+      ],
+      "final_ui_conversation_tokens": 3740,
+      "reads": 5,
+      "writes": 2,
+      "verified": {
+        "archive_bytes": 1991,
+        "archive_members": 1,
+        "archive_sha256": "54544167ef0941f3530542a29ded03c3277a0a573aa4de1c23683aa461158f83",
+        "pdf_bytes": 2900,
+        "pdf_pages": 1,
+        "pdf_sha256": "febb39a11fee664a4c56f71fbc5c9b722d40b6e39b5f5bb736e24f5ad6d45d5a",
+        "source_cells_verified": 309,
+        "source_csv_sha256": "b0fd6eb33ed69d046362854ca88de3ff5498bca3d4e398e11d2be24681a758fd",
+        "source_rows": 103,
+        "statistics": {
+          "flow_cm": {
+            "count": "103",
+            "max": "78.000000",
+            "mean": "49.610680",
+            "min": "20.000000",
+            "sample_sd": "17.568610"
+          },
+          "slump_cm": {
+            "count": "103",
+            "max": "29.000000",
+            "mean": "18.048544",
+            "min": "0.000000",
+            "sample_sd": "8.750844"
+          },
+          "strength_28d_mpa": {
+            "count": "103",
+            "max": "58.530000",
+            "mean": "36.039417",
+            "min": "17.190000",
+            "sample_sd": "7.838232"
+          }
+        },
+        "statistics_fields_verified": 15
+      }
+    },
+    {
+      "variant": "adaptive",
+      "authorized_tools": 9,
+      "displayed_tools": [
+        "read_text",
+        "csv_aggregate",
+        "numeric_pdf_verified",
+        "zip_verified"
+      ],
+      "accepted_proposals": [
+        "read_text",
+        "numeric_pdf_verified",
+        "zip_verified"
+      ],
+      "normalized_proposal_sha256": [
+        "bc52012c7a9b2defbd24b5dd8b9d2546d68fb70e972d99b58d0b1a308803e358",
+        "5ec04b86f7cbfbe53a70c36bb5b8f2c5403c9de067015c49bc96da6b53bad6a0",
+        "7f29f536e87af35dadd37cddad9e2c0556704fdc6309f2d70e90b989f5115d62"
+      ],
+      "model_responses": 3,
+      "ui_response_seconds": [
+        2.1,
+        1.9,
+        1.6
+      ],
+      "final_ui_conversation_tokens": 3231,
+      "reads": 5,
+      "writes": 2,
+      "verified": {
+        "archive_bytes": 1991,
+        "archive_members": 1,
+        "archive_sha256": "54544167ef0941f3530542a29ded03c3277a0a573aa4de1c23683aa461158f83",
+        "pdf_bytes": 2900,
+        "pdf_pages": 1,
+        "pdf_sha256": "febb39a11fee664a4c56f71fbc5c9b722d40b6e39b5f5bb736e24f5ad6d45d5a",
+        "source_cells_verified": 309,
+        "source_csv_sha256": "b0fd6eb33ed69d046362854ca88de3ff5498bca3d4e398e11d2be24681a758fd",
+        "source_rows": 103,
+        "statistics": {
+          "flow_cm": {
+            "count": "103",
+            "max": "78.000000",
+            "mean": "49.610680",
+            "min": "20.000000",
+            "sample_sd": "17.568610"
+          },
+          "slump_cm": {
+            "count": "103",
+            "max": "29.000000",
+            "mean": "18.048544",
+            "min": "0.000000",
+            "sample_sd": "8.750844"
+          },
+          "strength_28d_mpa": {
+            "count": "103",
+            "max": "58.530000",
+            "mean": "36.039417",
+            "min": "17.190000",
+            "sample_sd": "7.838232"
+          }
+        },
+        "statistics_fields_verified": 15
+      }
+    }
+  ],
+  "verified_pair": "2/2",
+  "prompt_text_bytes": [
+    6586,
+    4146
+  ],
+  "prompt_byte_reduction_percent": 37.04828423929548,
+  "final_ui_conversation_tokens_reduction_percent": 13.609625668449198,
+  "observed_model_response_seconds_sum": [
+    8.6,
+    5.6
+  ],
+  "timing_scope": "UI response times only, not end-to-end or reliable general speedup; one matched pair. UI conversation count not provider total/billing.",
+  "js_verification": {
+    "sourceRecords": 103,
+    "fieldsPerVerifiedRun": 15,
+    "checkedRuns": [
+      "01-full",
+      "02-adaptive"
+    ],
+    "computed": {
+      "slump_cm": {
+        "count": "103",
+        "mean": "18.048544",
+        "min": "0.000000",
+        "max": "29.000000",
+        "sample_sd": "8.750844"
+      },
+      "flow_cm": {
+        "count": "103",
+        "mean": "49.610680",
+        "min": "20.000000",
+        "max": "78.000000",
+        "sample_sd": "17.568610"
+      },
+      "strength_28d_mpa": {
+        "count": "103",
+        "mean": "36.039417",
+        "min": "17.190000",
+        "max": "58.530000",
+        "sample_sd": "7.838232"
+      }
+    }
+  },
+  "byte_identical_with_archival_outputs": true
+}
