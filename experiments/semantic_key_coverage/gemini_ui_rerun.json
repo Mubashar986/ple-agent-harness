@@ -1,0 +1,24 @@
+{
+  "experiment": "EXP039",
+  "model": "gemini-4-hydrogen",
+  "condition": "High thinking; fresh free UI chats; no API key or built-in tools selected",
+  "actual_model_responses": 4,
+  "provider_route": "UI-assisted (manual transcribed action; real local deterministic executor and independent verifier)",
+  "data": "original World Bank WDI snapshot hashes verified for both indicator pairs; 2020\u201322",
+  "verified_cells_per_variant": 4912,
+  "plain_pass": 2,
+  "guarded_pass": 2,
+  "same_plan_all_four": true,
+  "same_artifacts_within_each_pair": true,
+  "replay_exact": true,
+  "displayed_response_seconds": {
+    "water_plain": null,
+    "water_coverage": 3.7,
+    "air_coverage": 4.4,
+    "air_plain": 2.9
+  },
+  "historical_plain_pass": 1,
+  "historical_guarded_pass": 2,
+  "historical_water_plain_missing_keys": 99,
+  "scope": "No improvement on two matched Gemini UI cases; historical local results are not a same-provider causal comparison. No native tool/API run or official PLE score."
+}
