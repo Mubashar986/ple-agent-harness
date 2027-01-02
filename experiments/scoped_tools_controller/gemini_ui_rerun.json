@@ -1,0 +1,107 @@
+{
+  "experiment": "EXP031",
+  "scope": "Same real public development task; signed-in free Google AI Studio Gemini Helium High, tools off, ABBA fresh chats; schemas relayed as prompt text and ordered proposals manually transcribed from visible completed output into JSON. Actual pinned Runtime and WebSocket filesystem execution, not native API/tool-call IDs, no model training or official score. No raw provider payload. Task names both desired tools, so this is overhead not blind tool discovery. Prompt save warning did not prevent actual responses.",
+  "source_doi": "https://doi.org/10.24432/C59K5F",
+  "source_archive_sha256": "d4a64013fb385288a8a48d9d193ca7079b2e1bbddf6f8d458feb8c08ab2b8a2a",
+  "historical_commit": "719b148",
+  "harness_sha256": "f710c9f0e293b0c0c1bfb18a3d69d07fea2a9a41264f9b562dfd16c0847c10d3",
+  "record_rows": 9357,
+  "blank_rows": 114,
+  "metrics": 13,
+  "group_rows": 182,
+  "sentinel_cells": 16701,
+  "runs": [
+    {
+      "run": "01-full",
+      "variant": "full",
+      "ui_response_seconds": 13.2,
+      "ui_displayed_conversation_tokens": 1573,
+      "tools": 9,
+      "captured_proposal_sha256": "25fcd65cc0f1e37d403998b3a3dd92f7bfd9077ec52a57cda75fa627e077ae90",
+      "accepted_actions": 2,
+      "reads": 9,
+      "writes": 3,
+      "pandas_checks": 1305,
+      "js_count_checks": 728,
+      "source_unchanged": true,
+      "output_sha256": {
+        "air-audit.json": "86c90eea843e3a3a730fec05554ef175d648c487c4aa2b30f26ecf5d6855618d",
+        "air-monthly.csv": "ee40b42bb386c055e8b27790a2c50a8066ef38d72aa2404d14668cd9c75538bb",
+        "air-results.zip": "ec1e4b871c2c44c6bdeb343491d563da58c26d6b305b402db6bcd4ea6d8856d6"
+      }
+    },
+    {
+      "run": "02-scoped",
+      "variant": "scoped",
+      "ui_response_seconds": 3.7,
+      "ui_displayed_conversation_tokens": 881,
+      "tools": 2,
+      "captured_proposal_sha256": "25fcd65cc0f1e37d403998b3a3dd92f7bfd9077ec52a57cda75fa627e077ae90",
+      "accepted_actions": 2,
+      "reads": 9,
+      "writes": 3,
+      "pandas_checks": 1305,
+      "js_count_checks": 728,
+      "source_unchanged": true,
+      "output_sha256": {
+        "air-audit.json": "86c90eea843e3a3a730fec05554ef175d648c487c4aa2b30f26ecf5d6855618d",
+        "air-monthly.csv": "ee40b42bb386c055e8b27790a2c50a8066ef38d72aa2404d14668cd9c75538bb",
+        "air-results.zip": "ec1e4b871c2c44c6bdeb343491d563da58c26d6b305b402db6bcd4ea6d8856d6"
+      }
+    },
+    {
+      "run": "03-scoped",
+      "variant": "scoped",
+      "ui_response_seconds": 3.4,
+      "ui_displayed_conversation_tokens": 881,
+      "tools": 2,
+      "captured_proposal_sha256": "25fcd65cc0f1e37d403998b3a3dd92f7bfd9077ec52a57cda75fa627e077ae90",
+      "accepted_actions": 2,
+      "reads": 9,
+      "writes": 3,
+      "pandas_checks": 1305,
+      "js_count_checks": 728,
+      "source_unchanged": true,
+      "output_sha256": {
+        "air-audit.json": "86c90eea843e3a3a730fec05554ef175d648c487c4aa2b30f26ecf5d6855618d",
+        "air-monthly.csv": "ee40b42bb386c055e8b27790a2c50a8066ef38d72aa2404d14668cd9c75538bb",
+        "air-results.zip": "ec1e4b871c2c44c6bdeb343491d563da58c26d6b305b402db6bcd4ea6d8856d6"
+      }
+    },
+    {
+      "run": "04-full",
+      "variant": "full",
+      "ui_response_seconds": 3.1,
+      "ui_displayed_conversation_tokens": 1573,
+      "tools": 9,
+      "captured_proposal_sha256": "25fcd65cc0f1e37d403998b3a3dd92f7bfd9077ec52a57cda75fa627e077ae90",
+      "accepted_actions": 2,
+      "reads": 9,
+      "writes": 3,
+      "pandas_checks": 1305,
+      "js_count_checks": 728,
+      "source_unchanged": true,
+      "output_sha256": {
+        "air-audit.json": "86c90eea843e3a3a730fec05554ef175d648c487c4aa2b30f26ecf5d6855618d",
+        "air-monthly.csv": "ee40b42bb386c055e8b27790a2c50a8066ef38d72aa2404d14668cd9c75538bb",
+        "air-results.zip": "ec1e4b871c2c44c6bdeb343491d563da58c26d6b305b402db6bcd4ea6d8856d6"
+      }
+    }
+  ],
+  "full_success": "2/2",
+  "scoped_success": "2/2",
+  "prompt_bytes_full": 6519,
+  "prompt_bytes_scoped": 3309,
+  "prompt_text_byte_reduction_percent": 49.24068108605614,
+  "displayed_token_reduction_percent": 43.99237126509854,
+  "full_ui_response_seconds": [
+    13.2,
+    3.1
+  ],
+  "scoped_ui_response_seconds": [
+    3.7,
+    3.4
+  ],
+  "scope_note": "UI total displayed token count, not API usage or billing. Large variation across two full runs; no latency significance or generalization. Independent semantic checks cover this dataset only. Four repeats are not four different tasks. No fault injection, no simulated outcomes, no local LLM.",
+  "output_matches_archival_result": true
+}
