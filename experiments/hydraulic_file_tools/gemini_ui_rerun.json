@@ -1,0 +1,31 @@
+{
+  "experiment": "EXP012",
+  "model": "gemini-helium",
+  "thinking": "High",
+  "access": "free signed-in AI Studio UI; manual relay of actual local tool outputs; no API key selected",
+  "actual_responses": 4,
+  "actual_actions": 6,
+  "successful_actions": 6,
+  "displayed_conversation_tokens": 1899,
+  "displayed_response_seconds": [
+    2.3,
+    1.1,
+    3.4,
+    2.6
+  ],
+  "source_doi": "10.24432/C5CW21",
+  "source_sha256": "24128aad2ee45eea7e6b63ebbd9992cdf25d0483a2cebefbfc13bc69079af1f2",
+  "source_cycles": 2205,
+  "stable_cycles": 1449,
+  "balanced_cycles": 1440,
+  "strata": 48,
+  "selected_recorded_values": 9590400,
+  "verified_fields": 18,
+  "total_fields": 18,
+  "report_sha256": "7847d1375ba69ec97d73350a725f3d4b80dba02f65c8cb36946d754d9112814f",
+  "report_byte_identical_to_historical": true,
+  "recomputed_oracle_equal": true,
+  "replay_equal": true,
+  "scope": "Retrospective public archival measurement analysis; not causal, not live machinery reliability or native API inference. Historical run also passed 18/18. No controlled matched native pair.",
+  "official_artifacts": 0
+}
