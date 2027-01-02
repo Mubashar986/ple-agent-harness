@@ -1,0 +1,96 @@
+{
+  "artifact_sha256": {
+    "report.json": "48473265f45df6b6f848fe8c2cc11cc788c09ab4f8101d2fb21a3aae8f06e7aa",
+    "test_predictions.csv": "295bd98362dab7bc5e0cc7bc1094891b3c6b49b4aea1bcefe0448653cf69189f",
+    "validation.json": "d66efe8a0492ac5386885de0c1fdd7a41ca4a0feb30ecce0d414f876ea9b7417"
+  },
+  "experiment": "EXP041-R1",
+  "observed_ui": {
+    "helium": {
+      "displayed_total_tokens": 530,
+      "seconds": 3.7
+    },
+    "hydrogen": {
+      "displayed_total_tokens": 504,
+      "seconds": 4.7
+    }
+  },
+  "responses": {
+    "helium": "{\n   \"accuracy_choice\" : {\n     \"model\" :  \"hist_gradient\" ,\n     \"threshold\" :  0.96 \n  },\n   \"gate_choice\" : {\n     \"model\" :  \"hist_gradient\" ,\n     \"threshold\" :  0.39 \n  }\n}\n",
+    "hydrogen": "{\"accuracy_choice\": {\"model\": \"hist_gradient\", \"threshold\": 0.96}, \"gate_choice\": {\"model\": \"hist_gradient\", \"threshold\": 0.39}}\n"
+  },
+  "route": "actual signed-in free Google AI Studio UI; manual relay; no native API/tool calls; historical split reused",
+  "scope": "Retrospective binary label classification only, no deployment or actual safety claims. Both models selected identical choices; no claim of superiority. Not official PLE.",
+  "settings": "Medium, no selected key, optional tools all off; identical validation-only prompt; separate chats",
+  "source": "UCI DOI 10.24432/C51S51",
+  "test": {
+    "accuracy_choice": {
+      "accuracy": 0.99125,
+      "ap": 0.8917123556149418,
+      "balanced_accuracy": 0.854976,
+      "benchmark_cost": 54320,
+      "fn": 108,
+      "fp": 32,
+      "fpr": 0.002048,
+      "model": "hist_gradient",
+      "negative": 15625,
+      "positive": 375,
+      "precision": 0.8929765886287625,
+      "recall": 0.712,
+      "rows": 16000,
+      "threshold": 0.96,
+      "tn": 15593,
+      "tp": 267
+    },
+    "gate_choice": {
+      "accuracy": 0.9776875,
+      "ap": 0.8917123556149418,
+      "balanced_accuracy": 0.9638506666666666,
+      "benchmark_cost": 12880,
+      "fn": 19,
+      "fp": 338,
+      "fpr": 0.021632,
+      "model": "hist_gradient",
+      "negative": 15625,
+      "positive": 375,
+      "precision": 0.5129682997118156,
+      "recall": 0.9493333333333334,
+      "rows": 16000,
+      "threshold": 0.39,
+      "tn": 15287,
+      "tp": 356
+    },
+    "prior_baseline": {
+      "accuracy": 0.9765625,
+      "ap": 0.0234375,
+      "balanced_accuracy": 0.5,
+      "benchmark_cost": 187500,
+      "fn": 375,
+      "fp": 0,
+      "fpr": 0.0,
+      "model": "prior",
+      "negative": 15625,
+      "positive": 375,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rows": 16000,
+      "threshold": 0.5,
+      "tn": 15625,
+      "tp": 0
+    }
+  },
+  "verification": {
+    "actual_agent_choice_validity": {
+      "helium": true,
+      "hydrogen": true
+    },
+    "complete": true,
+    "note": "No independent estimator reimplementation; verifies actual scores and original labels. Reproduction separate.",
+    "selection_frozen": true,
+    "test_positive": 375,
+    "test_rows": 16000,
+    "train_feature_mask_recomputed": true,
+    "validation_rows": 12000,
+    "verified_metric_fields": 128
+  }
+}
