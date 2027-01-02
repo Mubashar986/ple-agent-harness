@@ -1,0 +1,96 @@
+{
+  "scope": "actual source rows and frozen captured responses only; no new model calls, no official PLE artifact",
+  "pdf_sha256": "bb19d8ed7226982052cec4213802b5a14bf865e8c35ff24aba372e97dc8e4834",
+  "source_controls": [
+    {
+      "page": 4,
+      "state": "District of Columbia",
+      "row_status": "not_printed",
+      "field_statuses": {
+        "sep_stations": "row_absent",
+        "sep_2026": "row_absent",
+        "sep_2025": "row_absent",
+        "sep_pct": "row_absent",
+        "aug_stations": "row_absent",
+        "aug_2026": "row_absent",
+        "aug_2025": "row_absent",
+        "aug_pct": "row_absent"
+      }
+    },
+    {
+      "page": 5,
+      "state": "District of Columbia",
+      "row_status": "printed",
+      "field_statuses": {
+        "sep_stations": "printed_numeric",
+        "sep_2026": "printed_numeric",
+        "sep_2025": "printed_numeric",
+        "sep_pct": "printed_numeric",
+        "aug_stations": "printed_numeric",
+        "aug_2026": "printed_numeric",
+        "aug_2025": "printed_numeric",
+        "aug_pct": "printed_numeric"
+      }
+    },
+    {
+      "page": 4,
+      "state": "Utah",
+      "row_status": "printed",
+      "field_statuses": {
+        "sep_stations": "printed_dash",
+        "sep_2026": "printed_numeric",
+        "sep_2025": "printed_numeric",
+        "sep_pct": "printed_numeric",
+        "aug_stations": "printed_numeric",
+        "aug_2026": "printed_numeric",
+        "aug_2025": "printed_numeric",
+        "aug_pct": "printed_numeric"
+      }
+    },
+    {
+      "page": 5,
+      "state": "Utah",
+      "row_status": "printed",
+      "field_statuses": {
+        "sep_stations": "printed_dash",
+        "sep_2026": "printed_numeric",
+        "sep_2025": "printed_numeric",
+        "sep_pct": "printed_numeric",
+        "aug_stations": "printed_numeric",
+        "aug_2026": "printed_numeric",
+        "aug_2025": "printed_numeric",
+        "aug_pct": "printed_numeric"
+      }
+    },
+    {
+      "page": 5,
+      "state": "South Dakota",
+      "row_status": "printed",
+      "field_statuses": {
+        "sep_stations": "printed_dash",
+        "sep_2026": "printed_numeric",
+        "sep_2025": "printed_numeric",
+        "sep_pct": "printed_numeric",
+        "aug_stations": "printed_numeric",
+        "aug_2026": "printed_numeric",
+        "aug_2025": "printed_numeric",
+        "aug_pct": "printed_numeric"
+      }
+    }
+  ],
+  "captured_response_checks": {
+    "direct": {
+      "cells": 264,
+      "correct": 264,
+      "real_zero_cells_preserved": 4,
+      "verdict": "accept scoped source evidence"
+    },
+    "structured": {
+      "cells": 264,
+      "correct": 256,
+      "real_zero_cells_preserved": 4,
+      "verdict": "quarantine"
+    }
+  },
+  "limitation": "Utah and South Dakota are source-only controls, not requested in either model response. This parser applies only to pinned text-layer report; unknown layouts require abstention. No value rewriting or inference about unavailable underlying traffic data."
+}

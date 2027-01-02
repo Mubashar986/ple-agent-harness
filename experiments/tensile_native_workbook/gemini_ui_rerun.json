@@ -1,0 +1,152 @@
+{
+  "experiment": "EXP018",
+  "source_doi": "10.5281/zenodo.4033353",
+  "source_hashes": {
+    "Carbon 20 mm Results.xlsx": "cbff65ba9240ba85ccf05c24d0a5fc8f86930dc5a7a3d4f409fc6fa7354d574f",
+    "Carbon 30 mm Results.xlsx": "b47bc588f0791a865edad075d255b96e3499d0bec343481c54a3c25c4379efab"
+  },
+  "source_scope": "304 archived specimens in 2 published measurement-summary workbooks, 153 and 151; descriptive only",
+  "route": "free signed-in AI Studio UI; no selected key; tools off; manually captured rendered text",
+  "model": "gemini-helium",
+  "thinking": "High",
+  "new_actual_responses": 1,
+  "displayed_seconds": 6.3,
+  "displayed_conversation_tokens": 737,
+  "initial_plan_valid": true,
+  "repairs": 0,
+  "plan_sha256": "8210ab9bde70de87b2b33491831041e9d04335c5aa509ae4a6000ef69101b222",
+  "historical_comparison": {
+    "model": "gemini-4-hydrogen",
+    "actual_prior_responses": 1,
+    "same_original_prompt": true,
+    "same_plan_except_scope_note": true,
+    "correct": 1650,
+    "total": 1650,
+    "displayed_seconds": 6.8,
+    "caveat": "historical single response; no randomized or repeated timing comparison"
+  },
+  "validation": {
+    "groups": {
+      "counts": {
+        "correct": 6,
+        "total": 6
+      },
+      "formula_refs": {
+        "correct": 46,
+        "total": 46
+      },
+      "provenance": {
+        "correct": 10,
+        "total": 10
+      },
+      "source_cells": {
+        "correct": 1520,
+        "total": 1520
+      },
+      "structure": {
+        "correct": 8,
+        "total": 8
+      },
+      "summary_labels": {
+        "correct": 18,
+        "total": 18
+      },
+      "summary_values": {
+        "correct": 42,
+        "total": 42
+      }
+    },
+    "correct": 1650,
+    "total": 1650,
+    "failures": [],
+    "summaries": [
+      {
+        "gauge_mm": 20,
+        "property": "E-modulus",
+        "unit": "GPa",
+        "n": 153,
+        "mean": 222.13367065111584,
+        "sample_sd": 12.096470590255132,
+        "median": 224.31711154563482,
+        "min": 97.32953260074979,
+        "max": 229.64813171980845,
+        "cv_pct": 5.445581732295733
+      },
+      {
+        "gauge_mm": 20,
+        "property": "Max stress",
+        "unit": "MPa",
+        "n": 153,
+        "mean": 4167.265057297278,
+        "sample_sd": 821.3128364079693,
+        "median": 4200.342477216912,
+        "min": 1327.005362870043,
+        "max": 5898.195751916133,
+        "cv_pct": 19.70867763666178
+      },
+      {
+        "gauge_mm": 20,
+        "property": "Uniform strain",
+        "unit": "%",
+        "n": 153,
+        "mean": 1.6906405887351121,
+        "sample_sd": 0.29782454534535313,
+        "median": 1.696053297310229,
+        "min": 0.7946469296621951,
+        "max": 2.2909467048324137,
+        "cv_pct": 17.61607684860901
+      },
+      {
+        "gauge_mm": 30,
+        "property": "E-modulus",
+        "unit": "GPa",
+        "n": 151,
+        "mean": 219.64605015128924,
+        "sample_sd": 5.651385684049126,
+        "median": 220.90125736006325,
+        "min": 200.1732766679659,
+        "max": 228.96064881693965,
+        "cv_pct": 2.5729512004229202
+      },
+      {
+        "gauge_mm": 30,
+        "property": "Max stress",
+        "unit": "MPa",
+        "n": 151,
+        "mean": 4166.978812322148,
+        "sample_sd": 683.4868427273675,
+        "median": 4155.688215963506,
+        "min": 2304.130342931484,
+        "max": 5631.959388636182,
+        "cv_pct": 16.402455436207948
+      },
+      {
+        "gauge_mm": 30,
+        "property": "Uniform strain",
+        "unit": "%",
+        "n": 151,
+        "mean": 1.6902736595701449,
+        "sample_sd": 0.2526086331414219,
+        "median": 1.7005457225780964,
+        "min": 0.9743228408299671,
+        "max": 2.2190365484035484,
+        "cv_pct": 14.944836400376909
+      }
+    ],
+    "workbook_sha256": "f3b75f8ed8fa58023acf393f17c6217758253558af212a8e2cea57f34526a723"
+  },
+  "replay": {
+    "all_checks_passed": true,
+    "logical_data_and_formulas_identical": true,
+    "sha256": "45bdadfca9ce87b8a7c012d4c7d51578fbdd5df2691035565cd8c21a3cf0767e"
+  },
+  "render_review": "Summary and first 10 rows of both source sheets rendered and visually reviewed",
+  "limitations": [
+    "model receives schema, not measurements; local deterministic renderer builds workbook",
+    "not native tool execution",
+    "only one new response",
+    "no blank cells in selected actual measurements; no generalized missing handling claim",
+    "no design allowables or causality",
+    "not official PLE data and official artifacts 0/29"
+  ]
+}
