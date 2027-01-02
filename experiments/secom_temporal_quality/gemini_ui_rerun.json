@@ -1,0 +1,205 @@
+{
+  "experiment": "EXP040-R1",
+  "model": "Gemini Helium Medium; free signed-in AI Studio UI, no API key selected, tools off",
+  "actual_model_responses": 3,
+  "native_api_calls": 0,
+  "ui_seconds": [
+    4.6,
+    2.8,
+    4.2
+  ],
+  "ui_displayed_cumulative_tokens": [
+    316,
+    659,
+    1179
+  ],
+  "source_url": "https://archive.ics.uci.edu/static/public/179/secom.zip",
+  "source_doi": "10.24432/C54305",
+  "scope": "Historical UCI SECOM; same pinned split reused, not pristine independent evaluation or official PLE; models fit locally are conventional sklearn estimators, no local LLM; test scores revealed to Gemini only after frozen selection",
+  "actual_plan": {
+    "models": [
+      "logistic",
+      "random_forest",
+      "hist_gradient"
+    ],
+    "missing_cutoff": 0.5
+  },
+  "actual_selection": {
+    "model": "hist_gradient",
+    "threshold": 0.9
+  },
+  "actual_verdict": {
+    "verdict": "reject_operational_use",
+    "missed_failures": 16,
+    "false_alarms": 0,
+    "selected_ap": 0.047064063086705576,
+    "prior_ap": 0.05211726384364821,
+    "selected_balanced_accuracy": 0.5,
+    "explanation": "On the 307-row historical test set (16 recorded failures, 291 passes), the locked hist_gradient model at threshold 0.9 predicted zero failures (TP 0, TN 291, FP 0, FN 16; recall 0; accuracy 0.9478827361563518; balanced accuracy 0.5). Its test average precision (0.047064063086705576) was lower than the constant training prior baseline (0.05211726384364821), which also achieved balanced accuracy 0.5. Because it missed all 16 failures and underperformed the trivial prior on AP, operational use is rejected. Historical research only."
+  },
+  "report": {
+    "caution": "historical held-out line-test labels; no operational screening, causal or future-factory claim",
+    "fit_count": 3,
+    "profile": {
+      "eligible_features_by_missing_cutoff": {
+        "0.3": 440,
+        "0.5": 444,
+        "1.0": 468
+      },
+      "measured_features": 590,
+      "raw_columns_note": "actual matrix has 590 feature columns; labels file supplies target and timestamp separately",
+      "source_documentation_features": 591,
+      "source_rows": 1567,
+      "split_ranges": [
+        {
+          "first": "2008-07-19",
+          "label": "train",
+          "last": "2008-09-20",
+          "rows": 969
+        },
+        {
+          "first": "2008-09-21",
+          "label": "validation",
+          "last": "2008-10-02",
+          "rows": 291
+        },
+        {
+          "first": "2008-10-03",
+          "label": "test",
+          "last": "2008-10-17",
+          "rows": 307
+        }
+      ],
+      "test_rows": 307,
+      "train_all_null_columns": 0,
+      "train_constant_or_all_null_columns": 122,
+      "train_fail": 76,
+      "train_missing_fraction": 0.05092267058473702,
+      "train_pass": 893,
+      "train_rows": 969,
+      "validation_rows": 291
+    },
+    "retained_features": 444,
+    "selection": {
+      "model": "hist_gradient",
+      "threshold": 0.9
+    },
+    "source_sha256": "eea568baf3c2229096d7d294cf0b096b5502bd96d92c0b80a65b84714059be8e",
+    "test_prior": {
+      "accuracy": 0.9478827361563518,
+      "average_precision": 0.05211726384364821,
+      "balanced_accuracy": 0.5,
+      "fail": 16,
+      "false_positive_rate": 0.0,
+      "fn": 16,
+      "fp": 0,
+      "pass": 291,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rows": 307,
+      "threshold": 0.5,
+      "tn": 291,
+      "tp": 0
+    },
+    "test_selected": {
+      "accuracy": 0.9478827361563518,
+      "average_precision": 0.047064063086705576,
+      "balanced_accuracy": 0.5,
+      "fail": 16,
+      "false_positive_rate": 0.0,
+      "fn": 16,
+      "fp": 0,
+      "pass": 291,
+      "precision": 0.0,
+      "recall": 0.0,
+      "rows": 307,
+      "threshold": 0.9,
+      "tn": 291,
+      "tp": 0
+    },
+    "validation": {
+      "hist_gradient": {
+        "accuracy": 0.9587628865979382,
+        "average_precision": 0.06267633330286328,
+        "balanced_accuracy": 0.5,
+        "fail": 12,
+        "false_positive_rate": 0.0,
+        "fn": 12,
+        "fp": 0,
+        "pass": 279,
+        "precision": 0.0,
+        "recall": 0.0,
+        "rows": 291,
+        "threshold": 0.9,
+        "tn": 279,
+        "tp": 0
+      },
+      "logistic": {
+        "accuracy": 0.9175257731958762,
+        "average_precision": 0.03458795149983677,
+        "balanced_accuracy": 0.478494623655914,
+        "fail": 12,
+        "false_positive_rate": 0.043010752688172046,
+        "fn": 12,
+        "fp": 12,
+        "pass": 279,
+        "precision": 0.0,
+        "recall": 0.0,
+        "rows": 291,
+        "threshold": 0.9,
+        "tn": 267,
+        "tp": 0
+      },
+      "prior": {
+        "accuracy": 0.9587628865979382,
+        "average_precision": 0.041237113402061855,
+        "balanced_accuracy": 0.5,
+        "fail": 12,
+        "false_positive_rate": 0.0,
+        "fn": 12,
+        "fp": 0,
+        "pass": 279,
+        "precision": 0.0,
+        "recall": 0.0,
+        "rows": 291,
+        "threshold": 0.5,
+        "tn": 279,
+        "tp": 0
+      },
+      "random_forest": {
+        "accuracy": 0.23711340206185566,
+        "average_precision": 0.06186564877914891,
+        "balanced_accuracy": 0.5622759856630825,
+        "fail": 12,
+        "false_positive_rate": 0.7921146953405018,
+        "fn": 1,
+        "fp": 221,
+        "pass": 279,
+        "precision": 0.04741379310344827,
+        "recall": 0.9166666666666666,
+        "rows": 291,
+        "threshold": 0.1,
+        "tn": 58,
+        "tp": 11
+      }
+    }
+  },
+  "independent_verification": {
+    "complete": true,
+    "note": "Does not independently reimplement fitted estimators; checks recorded predictions and independent raw labels/metrics. Replay of estimators handled separately.",
+    "retained_features": 444,
+    "selection_frozen": true,
+    "test_days": 15,
+    "test_rows": 307,
+    "train_days": 59,
+    "train_rows": 969,
+    "validation_days": 12,
+    "validation_rows": 291,
+    "verified_metric_fields": 84,
+    "verified_test_prediction_rows": 307,
+    "verified_verdict_fields": 6
+  },
+  "primary_fits": 3,
+  "official_ple": false,
+  "pdf_sha256": "e38ecc88ad6cf7a5a0d6fc45847b0869fa0be3b5a2f1fba3fb0b84303031f816"
+}
